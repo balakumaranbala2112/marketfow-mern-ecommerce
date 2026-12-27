@@ -80,15 +80,6 @@ async function loginUser(req, res, next) {
     );
   }
 
-  if (user.isDemo) {
-    return next(
-      new AppError(
-        StatusCodes.FORBIDDEN,
-        "Demo accounts cannot reset passwords",
-      ),
-    );
-  }
-
   const isPasswordCorrect = await user.comparePassword(password);
 
   if (!isPasswordCorrect) {

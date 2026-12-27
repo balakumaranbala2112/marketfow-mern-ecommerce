@@ -1,28 +1,26 @@
 import { PackageOpen } from "lucide-react";
 import { Link } from "react-router";
+import { Button } from "@/components/ui/button.jsx";
 
 function EmptyState({ icon: Icon = PackageOpen, title, message, actionLabel, actionTo }) {
   return (
-    <div className="animate-fade-in flex min-h-[45vh] flex-col items-center justify-center px-6 py-16 text-center">
-      <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-primary-50">
-        <Icon className="h-8 w-8 text-primary-500" />
+    <div className="animate-fade-in flex min-h-[38vh] flex-col items-center justify-center rounded-xl border border-dashed border-border bg-surface px-6 py-14 text-center">
+      <div className="flex size-14 items-center justify-center rounded-xl bg-primary-tint text-primary">
+        <Icon className="size-7" />
       </div>
 
-      <h3 className="mt-5 text-lg font-bold text-primary-950">{title}</h3>
+      <h3 className="mt-4 text-base font-semibold text-text">{title}</h3>
 
       {message && (
-        <p className="mt-2 max-w-sm text-sm leading-relaxed text-text-muted">
+        <p className="mt-1.5 max-w-sm text-sm leading-6 text-text-muted">
           {message}
         </p>
       )}
 
       {actionLabel && actionTo && (
-        <Link
-          to={actionTo}
-          className="mt-7 inline-flex items-center rounded-lg bg-primary-950 px-5 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-primary-900"
-        >
-          {actionLabel}
-        </Link>
+        <Button asChild className="mt-6">
+          <Link to={actionTo}>{actionLabel}</Link>
+        </Button>
       )}
     </div>
   );

@@ -1,6 +1,7 @@
 import { StrictMode } from "react";
 import { BrowserRouter } from "react-router";
 import { createRoot } from "react-dom/client";
+import "@fontsource-variable/geist";
 
 import App from "./App.jsx";
 import AppProviders from "./app/AppProviders.jsx";

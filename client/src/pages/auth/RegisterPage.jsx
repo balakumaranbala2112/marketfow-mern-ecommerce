@@ -6,50 +6,48 @@ import {
   CheckCircle2,
   Eye,
   EyeOff,
-  Gift,
   Heart,
   LoaderCircle,
   LockKeyhole,
   Mail,
-  PackageCheck,
+  Package,
   ShieldCheck,
-  ShoppingBag,
-  Sparkles,
-  UserRound,
+  User,
 } from "lucide-react";
 
 import { useRegister } from "../../features/auth/hooks/useAuth.js";
 import useAuthStore from "../../stores/authStore.js";
 import useToastStore from "../../stores/toastStore.js";
 import routePaths from "../../routes/routePaths.js";
-import Button from "../../components/common/Button.jsx";
+import BrandMark from "../../components/common/BrandMark.jsx";
+import { Button } from "@/components/ui/button.jsx";
+import { Input } from "@/components/ui/input.jsx";
+import { Badge } from "@/components/ui/badge.jsx";
 
 const memberBenefits = [
   {
+    icon: Package,
+    title: "Fast order history",
+    description: "Revisit receipts and check delivery progress anytime",
+  },
+  {
     icon: Heart,
-    title: "Save favourites",
-    description: "Build a wishlist across devices",
+    title: "Personal wishlist",
+    description: "Save favorite items and move them to cart when ready",
   },
   {
-    icon: PackageCheck,
-    title: "Track orders",
-    description: "View order and delivery progress",
-  },
-  {
-    icon: Gift,
-    title: "Discover offers",
-    description: "Access relevant shopping promotions",
+    icon: ShieldCheck,
+    title: "Protected checkout",
+    description: "Verified payment and address validation on every order",
   },
 ];
 
 function RegisterPage() {
   const navigate = useNavigate();
-
   const setAuth = useAuthStore((state) => state.setAuth);
   const addToast = useToastStore((state) => state.addToast);
 
   const registerMutation = useRegister();
-
   const [showPassword, setShowPassword] = useState(false);
 
   const {
@@ -69,21 +67,15 @@ function RegisterPage() {
       onSuccess: (response) => {
         const { user, accessToken } = response.data.data;
 
-        setAuth({
-          user,
-          accessToken,
-        });
+        setAuth({ user, accessToken });
 
         addToast({
           type: "success",
-          message: `Welcome, ${user.name}! Account created.`,
+          message: "Account created successfully",
         });
 
-        navigate(routePaths.home, {
-          replace: true,
-        });
+        navigate(routePaths.home, { replace: true });
       },
-
       onError: (error) => {
         addToast({
           type: "error",
@@ -94,164 +86,127 @@ function RegisterPage() {
   }
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-primary-950">
-      <div
-        className="pointer-events-none absolute -right-28 -top-28 h-96 w-96 rounded-full bg-accent-400/20 blur-3xl"
-        aria-hidden="true"
-      />
+    <main className="grid min-h-screen bg-background lg:grid-cols-12">
+      <section className="hidden flex-col justify-between border-r border-border bg-primary-tint p-10 lg:col-span-5 lg:flex xl:p-14">
+        <BrandMark />
 
-      <div
-        className="pointer-events-none absolute -bottom-32 left-0 h-96 w-96 rounded-full bg-primary-500/25 blur-3xl"
-        aria-hidden="true"
-      />
+        <div className="max-w-md">
+          <Badge variant="primary" className="bg-surface">
+            Create Account
+          </Badge>
 
-      <div className="relative mx-auto flex min-h-screen max-w-[1600px] items-stretch">
-        <section className="hidden w-[46%] flex-col justify-between px-10 py-10 lg:flex xl:px-16 xl:py-14">
-          <Link
-            to={routePaths.home}
-            className="inline-flex w-fit items-center gap-3 rounded-xl focus-visible:outline-offset-4"
-          >
-            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-accent-400 text-primary-950 shadow-sm">
-              <ShoppingBag size={22} strokeWidth={2.2} aria-hidden="true" />
-            </span>
+          <h1 className="mt-4 text-3xl font-semibold tracking-tight text-text xl:text-4xl">
+            One account for a smoother buying experience.
+          </h1>
 
-            <span className="text-xl font-extrabold tracking-[-0.03em] text-white">
-              MarketFlow
-            </span>
-          </Link>
+          <p className="mt-3 text-sm leading-6 text-text-muted">
+            Save products, manage delivery addresses, and track every order
+            from checkout to doorstep.
+          </p>
 
-          <div className="max-w-xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-accent-300/25 bg-accent-400/10 px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.16em] text-accent-200">
-              <Sparkles size={13} aria-hidden="true" />
-              Built around your shopping
-            </span>
-
-            <h1 className="mt-6 text-4xl font-extrabold leading-[1.08] tracking-[-0.045em] text-white xl:text-6xl">
-              Create one account for a smoother buying journey.
-            </h1>
-
-            <p className="mt-5 max-w-lg text-base leading-8 text-primary-200 xl:text-lg">
-              Save products, review orders, and keep your MarketFlow experience
-              connected from discovery to delivery.
-            </p>
-
-            <div className="mt-10 space-y-4">
-              {memberBenefits.map((item) => {
-                const Icon = item.icon;
-
-                return (
-                  <div
-                    key={item.title}
-                    className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.055] px-4 py-4 backdrop-blur-sm"
-                  >
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-accent-300/20 bg-accent-400/10 text-accent-200">
-                      <Icon size={20} strokeWidth={1.8} aria-hidden="true" />
-                    </span>
-
-                    <div>
-                      <h2 className="text-sm font-extrabold text-white">
-                        {item.title}
-                      </h2>
-
-                      <p className="mt-1 text-xs leading-5 text-primary-300">
-                        {item.description}
-                      </p>
-                    </div>
+          <div className="mt-8 flex flex-col gap-3">
+            {memberBenefits.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  className="flex items-start gap-3.5 rounded-xl border border-border bg-surface p-4 shadow-xs"
+                >
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary-tint text-primary">
+                    <Icon className="size-4" />
+                  </span>
+                  <div>
+                    <h2 className="text-sm font-semibold text-text">
+                      {item.title}
+                    </h2>
+                    <p className="mt-0.5 text-xs leading-5 text-text-muted">
+                      {item.description}
+                    </p>
                   </div>
-                );
-              })}
-            </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        <p className="text-xs text-text-muted">
+          MarketFlow commerce platform
+        </p>
+      </section>
+
+      <section className="flex flex-col justify-center px-4 py-8 sm:px-6 lg:col-span-7 lg:px-12">
+        <div className="mx-auto w-full max-w-md">
+          <div className="mb-6 flex items-center justify-between lg:hidden">
+            <BrandMark />
+            <Badge variant="primary">Register</Badge>
           </div>
 
-          <p className="text-xs leading-5 text-primary-400">
-            MarketFlow member experience
-          </p>
-        </section>
-
-        <section className="flex min-h-screen w-full items-center justify-center bg-surface-muted px-4 py-6 sm:px-6 lg:w-[54%] lg:rounded-l-[2.5rem] lg:px-10 xl:px-16">
-          <div className="w-full max-w-[540px]">
-            <div className="mb-8 flex items-center justify-between lg:hidden">
-              <Link
-                to={routePaths.home}
-                className="inline-flex items-center gap-2.5 rounded-lg"
-              >
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-950 text-accent-300">
-                  <ShoppingBag size={20} aria-hidden="true" />
-                </span>
-
-                <span className="text-lg font-extrabold tracking-[-0.03em] text-primary-950">
-                  MarketFlow
-                </span>
-              </Link>
-
-              <span className="rounded-full border border-accent-200 bg-accent-50 px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.12em] text-accent-700">
-                New member
-              </span>
+          <div className="rounded-xl border border-border bg-surface p-6 shadow-xs sm:p-8">
+            <div>
+              <h2 className="text-2xl font-semibold tracking-tight text-text">
+                Create your account
+              </h2>
+              <p className="mt-1.5 text-sm text-text-muted">
+                Enter your details below to get started.
+              </p>
             </div>
 
-            <div className="rounded-[1.75rem] border border-border bg-white p-5 shadow-[0_30px_80px_-50px_rgba(20,34,49,0.7)] sm:p-8 lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none">
-              <div>
-                <span className="inline-flex items-center gap-2 rounded-full border border-primary-100 bg-primary-50 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.14em] text-primary-700 sm:text-[11px]">
-                  <UserRound size={13} aria-hidden="true" />
-                  Create your profile
-                </span>
-
-                <h2 className="mt-4 text-3xl font-extrabold tracking-[-0.04em] text-primary-950 sm:text-4xl">
-                  Join MarketFlow
-                </h2>
-
-                <p className="mt-3 text-sm leading-6 text-text-muted sm:text-base">
-                  Create your account and keep your shopping activity in one
-                  place.
-                </p>
-              </div>
-
-              <form
-                onSubmit={handleSubmit(onSubmit)}
-                className="mt-8 space-y-5"
-                noValidate
-              >
-                <Field
-                  label="Full name"
-                  id="register-name"
-                  icon={UserRound}
-                  error={errors.name?.message}
+            <form
+              onSubmit={handleSubmit(onSubmit)}
+              className="mt-6 flex flex-col gap-4"
+              noValidate
+            >
+              <div className="flex flex-col gap-1.5">
+                <label
+                  htmlFor="register-name"
+                  className="text-[13px] font-medium text-text"
                 >
-                  <input
+                  Full name
+                </label>
+                <div className="relative">
+                  <User className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-text-soft" />
+                  <Input
                     id="register-name"
                     type="text"
                     autoComplete="name"
-                    placeholder="Enter your full name"
+                    placeholder="Alex Morgan"
                     disabled={registerMutation.isPending}
-                    className={getInputClass(Boolean(errors.name))}
+                    aria-invalid={Boolean(errors.name)}
+                    className="pl-9"
                     {...register("name", {
-                      required: "Name is required",
+                      required: "Full name is required",
                       minLength: {
                         value: 2,
                         message: "Name must contain at least 2 characters",
                       },
-                      maxLength: {
-                        value: 80,
-                        message: "Name must not exceed 80 characters",
-                      },
                     })}
                   />
-                </Field>
+                </div>
+                {errors.name && (
+                  <p className="text-xs font-medium text-danger" role="alert">
+                    {errors.name.message}
+                  </p>
+                )}
+              </div>
 
-                <Field
-                  label="Email address"
-                  id="register-email"
-                  icon={Mail}
-                  error={errors.email?.message}
+              <div className="flex flex-col gap-1.5">
+                <label
+                  htmlFor="register-email"
+                  className="text-[13px] font-medium text-text"
                 >
-                  <input
+                  Email address
+                </label>
+                <div className="relative">
+                  <Mail className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-text-soft" />
+                  <Input
                     id="register-email"
                     type="email"
                     inputMode="email"
                     autoComplete="email"
                     placeholder="you@example.com"
                     disabled={registerMutation.isPending}
-                    className={getInputClass(Boolean(errors.email))}
+                    aria-invalid={Boolean(errors.email)}
+                    className="pl-9"
                     {...register("email", {
                       required: "Email is required",
                       pattern: {
@@ -260,23 +215,31 @@ function RegisterPage() {
                       },
                     })}
                   />
-                </Field>
+                </div>
+                {errors.email && (
+                  <p className="text-xs font-medium text-danger" role="alert">
+                    {errors.email.message}
+                  </p>
+                )}
+              </div>
 
-                <Field
-                  label="Password"
-                  id="register-password"
-                  icon={LockKeyhole}
-                  error={errors.password?.message}
+              <div className="flex flex-col gap-1.5">
+                <label
+                  htmlFor="register-password"
+                  className="text-[13px] font-medium text-text"
                 >
-                  <input
+                  Password
+                </label>
+                <div className="relative">
+                  <LockKeyhole className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-text-soft" />
+                  <Input
                     id="register-password"
                     type={showPassword ? "text" : "password"}
                     autoComplete="new-password"
-                    placeholder="Use at least 6 characters"
+                    placeholder="Create a password"
                     disabled={registerMutation.isPending}
-                    className={`${getInputClass(
-                      Boolean(errors.password),
-                    )} pr-12`}
+                    aria-invalid={Boolean(errors.password)}
+                    className="pl-9 pr-10"
                     {...register("password", {
                       required: "Password is required",
                       minLength: {
@@ -285,139 +248,79 @@ function RegisterPage() {
                       },
                     })}
                   />
-
                   <button
                     type="button"
                     onClick={() => setShowPassword((current) => !current)}
                     disabled={registerMutation.isPending}
-                    className="absolute right-2 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-xl text-primary-400 transition hover:bg-primary-50 hover:text-accent-700 disabled:cursor-not-allowed disabled:opacity-50"
-                    aria-label={
-                      showPassword ? "Hide password" : "Show password"
-                    }
+                    className="absolute right-2 top-1/2 flex size-7 -translate-y-1/2 items-center justify-center rounded-md text-text-muted transition hover:bg-surface-subtle hover:text-text"
+                    aria-label={showPassword ? "Hide password" : "Show password"}
                     aria-pressed={showPassword}
                   >
                     {showPassword ? (
-                      <EyeOff size={18} aria-hidden="true" />
+                      <EyeOff className="size-4" />
                     ) : (
-                      <Eye size={18} aria-hidden="true" />
+                      <Eye className="size-4" />
                     )}
                   </button>
-                </Field>
-
-                <div className="grid gap-2 sm:grid-cols-2">
-                  <Requirement text="At least 6 characters" />
-                  <Requirement text="Use a unique password" />
                 </div>
+                {errors.password && (
+                  <p className="text-xs font-medium text-danger" role="alert">
+                    {errors.password.message}
+                  </p>
+                )}
+              </div>
 
-                <Button
-                  type="submit"
-                  size="lg"
-                  disabled={registerMutation.isPending}
-                  className="group min-h-12 w-full rounded-xl"
+              <div className="grid gap-2 sm:grid-cols-2">
+                <div className="flex items-center gap-2 rounded-lg border border-border bg-background px-3 py-2">
+                  <CheckCircle2 className="size-3.5 shrink-0 text-primary" />
+                  <span className="text-xs text-text-muted">
+                    At least 6 characters
+                  </span>
+                </div>
+                <div className="flex items-center gap-2 rounded-lg border border-border bg-background px-3 py-2">
+                  <CheckCircle2 className="size-3.5 shrink-0 text-primary" />
+                  <span className="text-xs text-text-muted">
+                    Use a unique password
+                  </span>
+                </div>
+              </div>
+
+              <Button
+                type="submit"
+                size="lg"
+                disabled={registerMutation.isPending}
+                className="mt-2 w-full"
+              >
+                {registerMutation.isPending ? (
+                  <>
+                    <LoaderCircle className="size-4 animate-spin" />
+                    Creating account...
+                  </>
+                ) : (
+                  <>
+                    Create account
+                    <ArrowRight className="size-4" />
+                  </>
+                )}
+              </Button>
+            </form>
+
+            <div className="mt-6 border-t border-border pt-5 text-center">
+              <p className="text-sm text-text-muted">
+                Already have an account?{" "}
+                <Link
+                  to={routePaths.login}
+                  className="font-medium text-primary hover:text-primary-hover hover:underline"
                 >
-                  {registerMutation.isPending ? (
-                    <>
-                      <LoaderCircle
-                        size={18}
-                        className="animate-spin"
-                        aria-hidden="true"
-                      />
-                      Creating account
-                    </>
-                  ) : (
-                    <>
-                      Create account
-                      <ArrowRight
-                        size={17}
-                        className="transition-transform duration-200 group-hover:translate-x-1"
-                        aria-hidden="true"
-                      />
-                    </>
-                  )}
-                </Button>
-              </form>
-
-              <div className="mt-7 flex items-start gap-3 rounded-2xl border border-accent-100 bg-accent-50/70 px-4 py-3.5">
-                <ShieldCheck
-                  size={18}
-                  className="mt-0.5 shrink-0 text-accent-700"
-                  aria-hidden="true"
-                />
-
-                <p className="text-xs leading-5 text-primary-700">
-                  By creating an account, you agree to use MarketFlow according
-                  to its terms and privacy policy.
-                </p>
-              </div>
-
-              <div className="mt-8 border-t border-border pt-6 text-center">
-                <p className="text-sm text-text-muted">
-                  Already have an account?{" "}
-                  <Link
-                    to={routePaths.login}
-                    className="font-extrabold text-accent-700 transition hover:text-accent-800"
-                  >
-                    Sign in
-                  </Link>
-                </p>
-              </div>
+                  Sign in
+                </Link>
+              </p>
             </div>
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
     </main>
   );
-}
-
-function Field({ label, id, icon: Icon, error, children }) {
-  return (
-    <div>
-      <label
-        htmlFor={id}
-        className="mb-2 block text-sm font-extrabold text-primary-900"
-      >
-        {label}
-      </label>
-
-      <div className="relative">
-        <Icon
-          size={18}
-          className="pointer-events-none absolute left-4 top-1/2 z-10 -translate-y-1/2 text-primary-400"
-          aria-hidden="true"
-        />
-
-        {children}
-      </div>
-
-      {error && (
-        <p className="mt-2 text-xs font-semibold text-red-600" role="alert">
-          {error}
-        </p>
-      )}
-    </div>
-  );
-}
-
-function Requirement({ text }) {
-  return (
-    <div className="flex items-center gap-2 rounded-xl border border-primary-100 bg-primary-50/70 px-3 py-2.5">
-      <CheckCircle2
-        size={15}
-        className="shrink-0 text-accent-700"
-        aria-hidden="true"
-      />
-
-      <span className="text-[11px] font-semibold text-primary-700">{text}</span>
-    </div>
-  );
-}
-
-function getInputClass(hasError) {
-  return `min-h-12 w-full rounded-xl border bg-surface py-3 pl-11 pr-4 text-sm font-semibold text-primary-950 outline-none transition placeholder:font-medium placeholder:text-text-soft disabled:cursor-not-allowed disabled:bg-primary-50 ${
-    hasError
-      ? "border-red-300 focus:border-red-500 focus:ring-2 focus:ring-red-500/15"
-      : "border-border focus:border-accent-500 focus:ring-2 focus:ring-accent-500/20"
-  }`;
 }
 
 export default RegisterPage;

@@ -103,11 +103,11 @@ function AdminUsersPage() {
     <div className="space-y-6">
       <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-accent-700">
+          <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-primary">
             Account administration
           </p>
 
-          <h1 className="mt-2 text-2xl font-extrabold tracking-[-0.03em] text-primary-950 sm:text-3xl">
+          <h1 className="mt-2 text-2xl font-extrabold tracking-[-0.03em] text-text sm:text-3xl">
             Users
           </h1>
 
@@ -116,9 +116,9 @@ function AdminUsersPage() {
           </p>
         </div>
 
-        <span className="inline-flex w-fit items-center gap-2 rounded-md border border-border bg-white px-3 py-2 text-sm text-text-muted">
-          <Users size={16} className="text-accent-700" aria-hidden="true" />
-          <strong className="font-extrabold text-primary-950">
+        <span className="inline-flex w-fit items-center gap-2 rounded-md border border-border bg-surface px-3 py-2 text-sm text-text-muted">
+          <Users size={16} className="text-primary" aria-hidden="true" />
+          <strong className="font-extrabold text-text">
             {userList.length}
           </strong>{" "}
           users
@@ -148,9 +148,9 @@ function AdminUsersPage() {
         />
       </section>
 
-      <section className="overflow-hidden rounded-lg border border-border bg-white shadow-[0_1px_4px_rgba(15,24,32,0.06)]">
+      <section className="overflow-hidden rounded-lg border border-border bg-surface shadow-[0_1px_4px_rgba(15,24,32,0.06)]">
         <div className="border-b border-border bg-surface-subtle px-5 py-4">
-          <h2 className="text-lg font-extrabold text-primary-950">
+          <h2 className="text-lg font-extrabold text-text">
             User directory
           </h2>
 
@@ -163,7 +163,7 @@ function AdminUsersPage() {
           <>
             <div className="hidden overflow-x-auto md:block">
               <table className="w-full min-w-[900px] text-left text-sm">
-                <thead className="border-b border-border bg-white">
+                <thead className="border-b border-border bg-surface">
                   <tr className="text-xs font-bold uppercase tracking-[0.08em] text-text-soft">
                     <th className="px-5 py-3.5">User</th>
                     <th className="px-5 py-3.5">Role</th>
@@ -178,7 +178,7 @@ function AdminUsersPage() {
                   {userList.map((user) => (
                     <tr
                       key={user._id}
-                      className="transition hover:bg-primary-50/50"
+                      className="transition hover:bg-primary-tint/50"
                     >
                       <td className="px-5 py-4">
                         <UserIdentity user={user} />
@@ -256,7 +256,7 @@ function AdminUsersPage() {
                   </dl>
 
                   {user.role === "admin" ? (
-                    <div className="mt-4 rounded-md border border-border bg-primary-50 px-3 py-2.5 text-center text-xs font-semibold text-text-muted">
+                    <div className="mt-4 rounded-md border border-border bg-primary-tint px-3 py-2.5 text-center text-xs font-semibold text-text-muted">
                       Administrator account is protected.
                     </div>
                   ) : (
@@ -292,13 +292,13 @@ function UserIdentity({ user }) {
           className="h-10 w-10 shrink-0 rounded-full border border-border object-cover"
         />
       ) : (
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-100 text-sm font-extrabold text-primary-700">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface-subtle text-sm font-extrabold text-text-muted">
           {getInitial(user.name)}
         </span>
       )}
 
       <div className="min-w-0">
-        <p className="truncate font-extrabold text-primary-950">
+        <p className="truncate font-extrabold text-text">
           {user.name || "Unnamed user"}
         </p>
 
@@ -330,7 +330,7 @@ function UserActionButton({
         type="button"
         onClick={() => onUnblock(user._id)}
         disabled={Boolean(activeUserAction)}
-        className={`inline-flex min-h-[38px] items-center justify-center gap-2 rounded-md border border-green-200 bg-green-50 px-3 text-xs font-bold text-green-700 transition hover:bg-green-100 disabled:cursor-not-allowed disabled:opacity-50 ${
+        className={`inline-flex min-h-[38px] items-center justify-center gap-2 rounded-md border border-success-border bg-success-tint px-3 text-xs font-bold text-success transition hover:bg-success-tint disabled:cursor-not-allowed disabled:opacity-50 ${
           fullWidth ? "w-full" : ""
         }`}
       >
@@ -349,7 +349,7 @@ function UserActionButton({
       type="button"
       onClick={() => onBlock(user._id)}
       disabled={Boolean(activeUserAction)}
-      className={`inline-flex min-h-[38px] items-center justify-center gap-2 rounded-md border border-red-200 bg-red-50 px-3 text-xs font-bold text-red-600 transition hover:bg-red-100 disabled:cursor-not-allowed disabled:opacity-50 ${
+      className={`inline-flex min-h-[38px] items-center justify-center gap-2 rounded-md border border-danger-border bg-danger-tint px-3 text-xs font-bold text-danger transition hover:bg-danger-tint disabled:cursor-not-allowed disabled:opacity-50 ${
         fullWidth ? "w-full" : ""
       }`}
     >
@@ -365,13 +365,13 @@ function UserActionButton({
 
 function SummaryCard({ label, value, icon: Icon, tone }) {
   const tones = {
-    success: "bg-green-50 text-green-700",
-    danger: "bg-red-50 text-red-600",
-    default: "bg-primary-50 text-primary-700",
+    success: "bg-success-tint text-success",
+    danger: "bg-danger-tint text-danger",
+    default: "bg-primary-tint text-text-muted",
   };
 
   return (
-    <article className="rounded-lg border border-border bg-white p-4 shadow-[0_1px_4px_rgba(15,24,32,0.05)]">
+    <article className="rounded-lg border border-border bg-surface p-4 shadow-[0_1px_4px_rgba(15,24,32,0.05)]">
       <div className="flex items-center gap-3">
         <span
           className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-md ${tones[tone]}`}
@@ -384,7 +384,7 @@ function SummaryCard({ label, value, icon: Icon, tone }) {
             {label}
           </p>
 
-          <p className="mt-1 text-xl font-extrabold text-primary-950">
+          <p className="mt-1 text-xl font-extrabold text-text">
             {Number(value || 0).toLocaleString("en-IN")}
           </p>
         </div>
@@ -400,7 +400,7 @@ function InfoStat({ label, value }) {
         {label}
       </dt>
 
-      <dd className="mt-1 font-bold text-primary-950">{value}</dd>
+      <dd className="mt-1 font-bold text-text">{value}</dd>
     </div>
   );
 }
@@ -408,11 +408,11 @@ function InfoStat({ label, value }) {
 function EmptyUsers() {
   return (
     <div className="px-5 py-16 text-center">
-      <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary-50 text-primary-400">
+      <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary-tint text-text-soft">
         <Users size={25} aria-hidden="true" />
       </span>
 
-      <h3 className="mt-4 text-base font-extrabold text-primary-950">
+      <h3 className="mt-4 text-base font-extrabold text-text">
         No users found
       </h3>
 

@@ -40,7 +40,7 @@ const isProduction = process.env.NODE_ENV === "production";
 
 if (isFresh && isProduction) {
   console.error(
-    "❌  Refusing to run `seed --fresh` in production (NODE_ENV=production).",
+    "[ERR]  Refusing to run `seed --fresh` in production (NODE_ENV=production).",
   );
   process.exit(1);
 }
@@ -52,7 +52,7 @@ const seedCustomerPassword =
 
 if (isProduction && (!seedAdminPassword || !seedCustomerPassword)) {
   console.error(
-    "❌  SEED_ADMIN_PASSWORD and SEED_CUSTOMER_PASSWORD are required in production.",
+    "[ERR]  SEED_ADMIN_PASSWORD and SEED_CUSTOMER_PASSWORD are required in production.",
   );
   process.exit(1);
 }
@@ -687,11 +687,11 @@ async function seed() {
     const mongoUri =
       process.env.MONGO_URI || "mongodb://127.0.0.1:27017/marketflow_dev";
     await mongoose.connect(mongoUri);
-    console.log(`✅  Connected to MongoDB: ${mongoUri}`);
+    console.log(`[OK]  Connected to MongoDB: ${mongoUri}`);
 
     // ── Fresh mode: drop everything ────────────────────────
     if (isFresh) {
-      console.log("🗑️   --fresh flag detected. Dropping all collections...");
+      console.log("[FRESH]   --fresh flag detected. Dropping all collections...");
       const collections = [
         User,
         Category,
@@ -709,7 +709,7 @@ async function seed() {
     }
 
     // ── 1. Seed Users ──────────────────────────────────────
-    console.log("👤  Seeding users...");
+    console.log("[USERS]  Seeding users...");
     const existingUsers = await User.countDocuments();
     let users;
 
@@ -718,14 +718,14 @@ async function seed() {
       users = await User.find({});
     } else {
       users = await User.create(usersData);
-      console.log(`    ✔ Created ${users.length} users.`);
+      console.log(`    [OK] Created ${users.length} users.`);
     }
 
     const adminUser = users.find((u) => u.role === "admin");
     const customers = users.filter((u) => u.role === "customer");
 
     // ── 2. Seed Categories ─────────────────────────────────
-    console.log("📁  Seeding categories...");
+    console.log("[CATS]  Seeding categories...");
     const existingCategories = await Category.countDocuments();
     let categories;
 
@@ -741,7 +741,7 @@ async function seed() {
         image: getRealOrPlaceholderImage(c.name, "category"),
       }));
       categories = await Category.create(categoryDocs);
-      console.log(`    ✔ Created ${categories.length} categories.`);
+      console.log(`    [OK] Created ${categories.length} categories.`);
     }
 
     // Build a lookup map: "Electronics" → ObjectId
@@ -751,7 +751,7 @@ async function seed() {
     }
 
     // ── 3. Seed Products ───────────────────────────────────
-    console.log("📦  Seeding products...");
+    console.log("[PRODUCTS]  Seeding products...");
     const existingProducts = await Product.countDocuments();
     let products;
 
@@ -763,11 +763,11 @@ async function seed() {
     } else {
       const productDocs = buildProducts(categoryMap, adminUser._id);
       products = await Product.create(productDocs);
-      console.log(`    ✔ Created ${products.length} products.`);
+      console.log(`    [OK] Created ${products.length} products.`);
     }
 
     // ── 4. Seed Coupons ────────────────────────────────────
-    console.log("🎟️   Seeding coupons...");
+    console.log("[COUPONS]   Seeding coupons...");
     const existingCoupons = await Coupon.countDocuments();
     let coupons;
 
@@ -776,11 +776,11 @@ async function seed() {
       coupons = await Coupon.find({});
     } else {
       coupons = await Coupon.create(buildCoupons(adminUser._id));
-      console.log(`    ✔ Created ${coupons.length} coupons.`);
+      console.log(`    [OK] Created ${coupons.length} coupons.`);
     }
 
     // ── 5. Seed Reviews ────────────────────────────────────
-    console.log("⭐  Seeding reviews...");
+    console.log("[REVIEWS]  Seeding reviews...");
     const existingReviews = await Review.countDocuments();
 
     if (existingReviews > 0 && !isFresh) {
@@ -813,7 +813,7 @@ async function seed() {
       }
 
       const reviews = await Review.create(reviewDocs);
-      console.log(`    ✔ Created ${reviews.length} reviews.`);
+      console.log(`    [OK] Created ${reviews.length} reviews.`);
 
       // Update product rating averages
       for (const product of products) {
@@ -830,11 +830,11 @@ async function seed() {
           });
         }
       }
-      console.log("    ✔ Updated product rating averages.");
+      console.log("    [OK] Updated product rating averages.");
     }
 
     // ── 6. Seed Wishlists ──────────────────────────────────
-    console.log("💖  Seeding wishlists...");
+    console.log("[WISHLISTS]  Seeding wishlists...");
     const existingWishlists = await Wishlist.countDocuments();
 
     if (existingWishlists > 0 && !isFresh) {
@@ -847,11 +847,11 @@ async function seed() {
         products: pickRandom(products, randomInt(2, 5)).map((p) => p._id),
       }));
       const wishlists = await Wishlist.create(wishlistDocs);
-      console.log(`    ✔ Created ${wishlists.length} wishlists.`);
+      console.log(`    [OK] Created ${wishlists.length} wishlists.`);
     }
 
     // ── 7. Seed Carts ──────────────────────────────────────
-    console.log("🛒  Seeding carts...");
+    console.log("[CARTS]  Seeding carts...");
     const existingCarts = await Cart.countDocuments();
 
     if (existingCarts > 0 && !isFresh) {
@@ -890,11 +890,11 @@ async function seed() {
       }
 
       const carts = await Cart.create(cartsToCreate);
-      console.log(`    ✔ Created ${carts.length} carts.`);
+      console.log(`    [OK] Created ${carts.length} carts.`);
     }
 
     // ── 8. Seed Orders ─────────────────────────────────────
-    console.log("📋  Seeding orders...");
+    console.log("[ORDERS]  Seeding orders...");
     const existingOrders = await Order.countDocuments();
 
     if (existingOrders > 0 && !isFresh) {
@@ -990,12 +990,12 @@ async function seed() {
       }
 
       const orders = await Order.create(orderDocs);
-      console.log(`    ✔ Created ${orders.length} orders.`);
+      console.log(`    [OK] Created ${orders.length} orders.`);
     }
 
     // ── Summary ────────────────────────────────────────────
     console.log("\n" + "=".repeat(55));
-    console.log("  🌱  SEED COMPLETE!");
+    console.log("  [SEED]  SEED COMPLETE!");
     console.log("=".repeat(55));
     console.log(`  Users        : ${await User.countDocuments()}`);
     console.log(`  Categories   : ${await Category.countDocuments()}`);
@@ -1006,17 +1006,17 @@ async function seed() {
     console.log(`  Carts        : ${await Cart.countDocuments()}`);
     console.log(`  Orders       : ${await Order.countDocuments()}`);
     console.log("=".repeat(55));
-    console.log("\n  📌  Login credentials:");
+    console.log("\n  [CREDS]  Login credentials:");
     console.log("  ─────────────────────────────────────────");
     console.log("  Admin    : admin@marketflow.com  /  Admin@1234");
     console.log("  Customer : rahul@example.com     /  Customer@123");
     console.log("  (All customers share password: Customer@123)\n");
   } catch (error) {
-    console.error("❌  Seed failed:", error);
+    console.error("[ERR]  Seed failed:", error);
     process.exitCode = 1;
   } finally {
     await mongoose.disconnect();
-    console.log("🔌  Disconnected from MongoDB.");
+    console.log("[DB]  Disconnected from MongoDB.");
   }
 }
 

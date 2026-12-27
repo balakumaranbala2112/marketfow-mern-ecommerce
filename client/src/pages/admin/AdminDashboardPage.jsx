@@ -28,20 +28,20 @@ function AdminDashboardPage() {
 
   if (error) {
     return (
-      <section className="rounded-lg border border-red-200 bg-red-50 p-5 sm:p-6">
+      <section className="rounded-lg border border-danger-border bg-danger-tint p-5 sm:p-6">
         <div className="flex items-start gap-3">
           <AlertTriangle
             size={21}
-            className="mt-0.5 shrink-0 text-red-600"
+            className="mt-0.5 shrink-0 text-danger"
             aria-hidden="true"
           />
 
           <div>
-            <h1 className="text-lg font-extrabold text-red-800">
+            <h1 className="text-lg font-extrabold text-danger">
               Dashboard analytics could not be loaded
             </h1>
 
-            <p className="mt-1 text-sm leading-6 text-red-700">
+            <p className="mt-1 text-sm leading-6 text-danger">
               {error.message || "Please try again later."}
             </p>
           </div>
@@ -98,17 +98,17 @@ function AdminDashboardPage() {
     {
       label: "Successful payments",
       value: payments?.successful ?? payments?.paid ?? payments?.completed ?? 0,
-      tone: "text-green-700",
+      tone: "text-success",
     },
     {
       label: "Pending payments",
       value: payments?.pending ?? payments?.awaiting ?? 0,
-      tone: "text-accent-800",
+      tone: "text-primary-hover",
     },
     {
       label: "Failed payments",
       value: payments?.failed ?? 0,
-      tone: "text-red-600",
+      tone: "text-danger",
     },
   ];
 
@@ -135,11 +135,11 @@ function AdminDashboardPage() {
     <div className="space-y-6">
       <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-accent-700">
+          <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-primary">
             Store operations
           </p>
 
-          <h1 className="mt-2 text-2xl font-extrabold tracking-[-0.03em] text-primary-950 sm:text-3xl">
+          <h1 className="mt-2 text-2xl font-extrabold tracking-[-0.03em] text-text sm:text-3xl">
             Dashboard overview
           </h1>
 
@@ -148,7 +148,7 @@ function AdminDashboardPage() {
           </p>
         </div>
 
-        <span className="inline-flex w-fit items-center gap-2 rounded-md border border-green-100 bg-green-50 px-3 py-2 text-sm font-bold text-green-700">
+        <span className="inline-flex w-fit items-center gap-2 rounded-md border border-success-border bg-success-tint px-3 py-2 text-sm font-bold text-success">
           <CheckCircle2 size={16} aria-hidden="true" />
           Live summary
         </span>
@@ -179,7 +179,7 @@ function AdminDashboardPage() {
 
             <Link
               to={routePaths.adminOrders}
-              className="mt-5 inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-md border border-border-strong bg-white px-4 text-sm font-bold text-primary-900 transition hover:bg-primary-50"
+              className="mt-5 inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-md border border-border-strong bg-surface px-4 text-sm font-bold text-text transition hover:bg-primary-tint"
             >
               Manage orders
               <ArrowRight size={16} aria-hidden="true" />
@@ -207,16 +207,16 @@ function AdminDashboardPage() {
         <section
           className={`rounded-lg border p-5 shadow-[0_1px_4px_rgba(15,24,32,0.06)] ${
             Number(products?.lowStockProducts) > 0
-              ? "border-amber-200 bg-amber-50"
-              : "border-green-100 bg-green-50"
+              ? "border-warning-border bg-warning-tint"
+              : "border-success-border bg-success-tint"
           }`}
         >
           <div className="flex items-start gap-3">
             <span
               className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-md ${
                 Number(products?.lowStockProducts) > 0
-                  ? "bg-white text-amber-700"
-                  : "bg-white text-green-700"
+                  ? "bg-surface text-warning"
+                  : "bg-surface text-success"
               }`}
             >
               {Number(products?.lowStockProducts) > 0 ? (
@@ -227,7 +227,7 @@ function AdminDashboardPage() {
             </span>
 
             <div>
-              <h2 className="text-lg font-extrabold text-primary-950">
+              <h2 className="text-lg font-extrabold text-text">
                 Inventory status
               </h2>
 
@@ -240,21 +240,21 @@ function AdminDashboardPage() {
           <div className="mt-6">
             {Number(products?.lowStockProducts) > 0 ? (
               <>
-                <p className="text-4xl font-extrabold tracking-[-0.04em] text-amber-800">
+                <p className="text-4xl font-extrabold tracking-[-0.04em] text-warning">
                   {formatNumber(products.lowStockProducts)}
                 </p>
 
-                <p className="mt-2 text-sm leading-6 text-amber-900">
+                <p className="mt-2 text-sm leading-6 text-warning">
                   Products need inventory review.
                 </p>
               </>
             ) : (
               <>
-                <p className="text-lg font-extrabold text-green-700">
+                <p className="text-lg font-extrabold text-success">
                   Inventory levels look healthy
                 </p>
 
-                <p className="mt-2 text-sm leading-6 text-green-800">
+                <p className="mt-2 text-sm leading-6 text-success">
                   No products are currently below the configured threshold.
                 </p>
               </>
@@ -263,7 +263,7 @@ function AdminDashboardPage() {
 
           <Link
             to={routePaths.adminProducts}
-            className="mt-6 inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-md border border-primary-950 bg-primary-950 px-4 text-sm font-bold text-white transition hover:bg-primary-800"
+            className="mt-6 inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-md border border-primary bg-primary px-4 text-sm font-bold text-white transition hover:bg-primary-hover"
           >
             Review products
             <ArrowRight size={16} aria-hidden="true" />
@@ -271,10 +271,10 @@ function AdminDashboardPage() {
         </section>
       </section>
 
-      <section className="overflow-hidden rounded-lg border border-border bg-white shadow-[0_1px_4px_rgba(15,24,32,0.06)]">
+      <section className="overflow-hidden rounded-lg border border-border bg-surface shadow-[0_1px_4px_rgba(15,24,32,0.06)]">
         <div className="flex flex-col gap-3 border-b border-border bg-surface-subtle px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="text-lg font-extrabold text-primary-950">
+            <h2 className="text-lg font-extrabold text-text">
               Recent orders
             </h2>
 
@@ -285,7 +285,7 @@ function AdminDashboardPage() {
 
           <Link
             to={routePaths.adminOrders}
-            className="inline-flex w-fit items-center gap-1.5 text-sm font-bold text-accent-700 hover:text-accent-800 hover:underline"
+            className="inline-flex w-fit items-center gap-1.5 text-sm font-bold text-primary hover:text-primary-hover hover:underline"
           >
             View all orders
             <ArrowRight size={16} aria-hidden="true" />
@@ -296,7 +296,7 @@ function AdminDashboardPage() {
           <>
             <div className="hidden overflow-x-auto md:block">
               <table className="w-full min-w-[820px] text-left text-sm">
-                <thead className="border-b border-border bg-white">
+                <thead className="border-b border-border bg-surface">
                   <tr className="text-xs font-bold uppercase tracking-[0.08em] text-text-soft">
                     <th className="px-5 py-3.5">Order</th>
                     <th className="px-5 py-3.5">Customer</th>
@@ -311,19 +311,19 @@ function AdminDashboardPage() {
                   {recentOrders.map((order) => (
                     <tr
                       key={order._id}
-                      className="transition hover:bg-primary-50/50"
+                      className="transition hover:bg-primary-tint/50"
                     >
                       <td className="px-5 py-4">
                         <Link
                           to={`/admin/orders/${order._id}`}
-                          className="font-mono text-xs font-bold text-accent-700 hover:text-accent-800 hover:underline"
+                          className="font-mono text-xs font-bold text-primary hover:text-primary-hover hover:underline"
                         >
                           #{order._id.slice(-8).toUpperCase()}
                         </Link>
                       </td>
 
                       <td className="px-5 py-4">
-                        <p className="font-extrabold text-primary-950">
+                        <p className="font-extrabold text-text">
                           {order.user?.name || "Deleted user"}
                         </p>
 
@@ -332,7 +332,7 @@ function AdminDashboardPage() {
                         </p>
                       </td>
 
-                      <td className="px-5 py-4 font-extrabold text-primary-950">
+                      <td className="px-5 py-4 font-extrabold text-text">
                         {formatCurrency(order.totalPrice)}
                       </td>
 
@@ -364,12 +364,12 @@ function AdminDashboardPage() {
                     <div className="min-w-0">
                       <Link
                         to={`/admin/orders/${order._id}`}
-                        className="font-mono text-xs font-bold text-accent-700 hover:underline"
+                        className="font-mono text-xs font-bold text-primary hover:underline"
                       >
                         #{order._id.slice(-8).toUpperCase()}
                       </Link>
 
-                      <h3 className="mt-1 truncate font-extrabold text-primary-950">
+                      <h3 className="mt-1 truncate font-extrabold text-text">
                         {order.user?.name || "Deleted user"}
                       </h3>
 
@@ -378,7 +378,7 @@ function AdminDashboardPage() {
                       </p>
                     </div>
 
-                    <p className="shrink-0 font-extrabold text-primary-950">
+                    <p className="shrink-0 font-extrabold text-text">
                       {formatCurrency(order.totalPrice)}
                     </p>
                   </div>
@@ -400,11 +400,11 @@ function AdminDashboardPage() {
           <div className="px-5 py-14 text-center">
             <ShoppingBag
               size={28}
-              className="mx-auto text-primary-300"
+              className="mx-auto text-text-soft"
               aria-hidden="true"
             />
 
-            <h3 className="mt-3 font-extrabold text-primary-950">
+            <h3 className="mt-3 font-extrabold text-text">
               No orders recorded yet
             </h3>
 
@@ -420,14 +420,14 @@ function AdminDashboardPage() {
 
 function StatCard({ title, value, description, icon: Icon, tone }) {
   const toneClasses = {
-    success: "bg-green-50 text-green-700",
-    amber: "bg-amber-50 text-amber-700",
-    blue: "bg-primary-100 text-primary-800",
-    violet: "bg-accent-50 text-accent-700",
+    success: "bg-success-tint text-success",
+    amber: "bg-warning-tint text-warning",
+    blue: "bg-surface-subtle text-text",
+    violet: "bg-primary-tint text-primary",
   };
 
   return (
-    <article className="rounded-lg border border-border bg-white p-5 shadow-[0_1px_4px_rgba(15,24,32,0.06)]">
+    <article className="rounded-lg border border-border bg-surface p-5 shadow-[0_1px_4px_rgba(15,24,32,0.06)]">
       <div className="flex items-start justify-between gap-4">
         <p className="text-sm font-semibold text-text-muted">{title}</p>
 
@@ -440,7 +440,7 @@ function StatCard({ title, value, description, icon: Icon, tone }) {
         </span>
       </div>
 
-      <p className="mt-5 text-3xl font-extrabold tracking-[-0.04em] text-primary-950">
+      <p className="mt-5 text-3xl font-extrabold tracking-[-0.04em] text-text">
         {value}
       </p>
 
@@ -451,14 +451,14 @@ function StatCard({ title, value, description, icon: Icon, tone }) {
 
 function SummaryPanel({ title, description, icon: Icon, children }) {
   return (
-    <section className="rounded-lg border border-border bg-white p-5 shadow-[0_1px_4px_rgba(15,24,32,0.06)]">
+    <section className="rounded-lg border border-border bg-surface p-5 shadow-[0_1px_4px_rgba(15,24,32,0.06)]">
       <div className="flex items-start gap-3">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-primary-50 text-primary-700">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-primary-tint text-text-muted">
           <Icon size={18} aria-hidden="true" />
         </span>
 
         <div>
-          <h2 className="text-lg font-extrabold text-primary-950">{title}</h2>
+          <h2 className="text-lg font-extrabold text-text">{title}</h2>
 
           <p className="mt-1 text-xs leading-5 text-text-muted">
             {description}
@@ -471,7 +471,7 @@ function SummaryPanel({ title, description, icon: Icon, children }) {
   );
 }
 
-function MetricRow({ label, value, valueClassName = "text-primary-950" }) {
+function MetricRow({ label, value, valueClassName = "text-text" }) {
   return (
     <div className="flex items-center justify-between gap-4 border-b border-border pb-3 last:border-0 last:pb-0">
       <span className="text-sm text-text-muted">{label}</span>

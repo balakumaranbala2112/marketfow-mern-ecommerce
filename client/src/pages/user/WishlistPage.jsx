@@ -31,7 +31,7 @@ function WishlistPage() {
 
   if (isLoading) {
     return (
-      <main className="min-h-[65vh] bg-surface-muted">
+      <main className="min-h-[65vh] bg-background">
         <div className="mx-auto max-w-[1440px] px-4 py-20 sm:px-6 lg:px-8">
           <PageLoader />
         </div>
@@ -43,9 +43,9 @@ function WishlistPage() {
 
   if (products.length === 0) {
     return (
-      <main className="min-h-[70vh] bg-surface-muted">
+      <main className="min-h-[70vh] bg-background">
         <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-8">
-          <div className="rounded-lg border border-border bg-white py-8 shadow-[0_2px_8px_rgba(15,24,32,0.06)]">
+          <div className="rounded-lg border border-border bg-surface py-8 shadow-xs">
             <EmptyState
               icon={Heart}
               title="Your wishlist is empty"
@@ -122,16 +122,16 @@ function WishlistPage() {
   }
 
   return (
-    <main className="min-h-screen bg-surface-muted">
-      <section className="border-b border-border bg-white">
+    <main className="min-h-screen bg-background">
+      <section className="border-b border-border bg-surface">
         <div className="mx-auto max-w-[1440px] px-4 py-7 sm:px-6 sm:py-9 lg:px-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-accent-700">
+              <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-primary">
                 Saved products
               </p>
 
-              <h1 className="mt-2 text-3xl font-extrabold tracking-[-0.035em] text-primary-950 sm:text-4xl">
+              <h1 className="mt-2 text-3xl font-extrabold tracking-[-0.035em] text-text sm:text-4xl">
                 Your wishlist
               </h1>
 
@@ -143,13 +143,13 @@ function WishlistPage() {
             <div className="inline-flex w-fit items-center gap-2 rounded-md border border-border bg-surface-subtle px-3 py-2 text-sm text-text-muted">
               <Heart
                 size={16}
-                className="text-red-600"
+                className="text-danger"
                 fill="currentColor"
                 aria-hidden="true"
               />
 
               <span>
-                <strong className="font-extrabold text-primary-950">
+                <strong className="font-extrabold text-text">
                   {products.length}
                 </strong>{" "}
                 {products.length === 1 ? "saved item" : "saved items"}
@@ -167,7 +167,7 @@ function WishlistPage() {
 
           <Link
             to={routePaths.products}
-            className="hidden shrink-0 items-center gap-1.5 text-sm font-bold text-blue-700 hover:text-blue-800 hover:underline sm:inline-flex"
+            className="hidden shrink-0 items-center gap-1.5 text-sm font-bold text-primary hover:text-primary-hover hover:underline sm:inline-flex"
           >
             Continue shopping
             <ArrowRight size={16} aria-hidden="true" />
@@ -189,7 +189,7 @@ function WishlistPage() {
 
         <Link
           to={routePaths.products}
-          className="mt-6 inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-md border border-border-strong bg-white px-5 text-sm font-semibold text-primary-900 shadow-[0_1px_2px_rgba(15,24,32,0.05)] transition hover:bg-primary-50 sm:hidden"
+          className="mt-6 inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-md border border-border-strong bg-surface px-5 text-sm font-semibold text-text shadow-[0_1px_2px_rgba(15,24,32,0.05)] transition hover:bg-primary-tint sm:hidden"
         >
           Continue shopping
           <ArrowRight size={16} aria-hidden="true" />
@@ -225,10 +225,10 @@ function WishlistProductCard({
   const isBusy = isRemoving || isAddingToCart;
 
   return (
-    <article className="group flex min-w-0 flex-col overflow-hidden rounded-lg border border-border bg-white shadow-[0_1px_4px_rgba(15,24,32,0.06)] transition hover:border-border-strong hover:shadow-[0_3px_10px_rgba(15,24,32,0.09)]">
+    <article className="group flex min-w-0 flex-col overflow-hidden rounded-lg border border-border bg-surface shadow-[0_1px_4px_rgba(15,24,32,0.06)] transition hover:border-border-strong hover:shadow-[0_3px_10px_rgba(15,24,32,0.09)]">
       <Link
         to={`/products/${product._id}`}
-        className="relative block aspect-[4/3] overflow-hidden border-b border-border bg-white"
+        className="relative block aspect-[4/3] overflow-hidden border-b border-border bg-surface"
         aria-label={`View ${product.name}`}
       >
         {image ? (
@@ -240,19 +240,19 @@ function WishlistProductCard({
             className="h-full w-full object-contain p-3 transition duration-300 group-hover:scale-[1.025]"
           />
         ) : (
-          <div className="flex h-full items-center justify-center bg-primary-50 text-primary-300">
+          <div className="flex h-full items-center justify-center bg-primary-tint text-text-soft">
             <ShoppingBag size={42} strokeWidth={1.3} aria-hidden="true" />
           </div>
         )}
 
         {hasDiscount && (
-          <span className="absolute left-3 top-3 rounded-md bg-red-600 px-2 py-1 text-[10px] font-extrabold text-white">
+          <span className="absolute left-3 top-3 rounded-md bg-danger px-2 py-1 text-[10px] font-extrabold text-white">
             {discountPercent}% off
           </span>
         )}
 
         {!inStock && (
-          <span className="absolute bottom-3 left-3 rounded-md bg-primary-950/90 px-2.5 py-1 text-[10px] font-bold text-white">
+          <span className="absolute bottom-3 left-3 rounded-md bg-primary/90 px-2.5 py-1 text-[10px] font-bold text-white">
             Unavailable
           </span>
         )}
@@ -260,7 +260,7 @@ function WishlistProductCard({
 
       <div className="flex flex-1 flex-col p-4">
         <Link to={`/products/${product._id}`} className="rounded-sm">
-          <h2 className="line-clamp-2 min-h-11 text-sm font-bold leading-[1.4rem] text-primary-950 transition hover:text-blue-700">
+          <h2 className="line-clamp-2 min-h-11 text-sm font-bold leading-[1.4rem] text-text transition hover:text-primary">
             {product.name}
           </h2>
         </Link>
@@ -274,7 +274,7 @@ function WishlistProductCard({
         </div>
 
         <div className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1">
-          <span className="text-lg font-extrabold tracking-[-0.02em] text-primary-950">
+          <span className="text-lg font-extrabold tracking-[-0.02em] text-text">
             ₹{finalPrice?.toLocaleString("en-IN")}
           </span>
 
@@ -287,7 +287,7 @@ function WishlistProductCard({
 
         <p
           className={`mt-2 text-xs font-semibold ${
-            inStock ? "text-green-700" : "text-red-600"
+            inStock ? "text-success" : "text-danger"
           }`}
         >
           {inStock ? "In stock" : "Currently unavailable"}
@@ -298,7 +298,7 @@ function WishlistProductCard({
             type="button"
             onClick={() => onMoveToCart(product)}
             disabled={isBusy || !inStock}
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md border border-accent-600 bg-accent-400 px-3 text-xs font-extrabold text-primary-950 transition hover:bg-accent-300 disabled:cursor-not-allowed disabled:border-border disabled:bg-primary-100 disabled:text-primary-500 sm:text-sm"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md border border-primary bg-primary text-primary-foreground px-3 text-xs font-extrabold text-text transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:border-border disabled:bg-surface-subtle disabled:text-text-muted sm:text-sm"
           >
             {isAddingToCart ? (
               <LoaderCircle
@@ -317,7 +317,7 @@ function WishlistProductCard({
             type="button"
             onClick={() => onRemove(product._id)}
             disabled={isBusy}
-            className="flex min-h-[44px] items-center justify-center rounded-md border border-border-strong bg-white text-primary-600 transition hover:border-red-300 hover:bg-red-50 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-50"
+            className="flex min-h-[44px] items-center justify-center rounded-md border border-border-strong bg-surface text-text-muted transition hover:border-danger-border hover:bg-danger-tint hover:text-danger disabled:cursor-not-allowed disabled:opacity-50"
             aria-label={`Remove ${product.name} from wishlist`}
           >
             {isRemoving ? (

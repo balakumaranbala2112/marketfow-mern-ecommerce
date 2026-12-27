@@ -162,10 +162,10 @@ function AdminCategoriesPage() {
       />
 
       <div className="grid gap-6 xl:grid-cols-[360px_minmax(0,1fr)]">
-        <section className="h-fit overflow-hidden rounded-lg border border-border bg-white shadow-[0_1px_4px_rgba(15,24,32,0.06)] xl:sticky xl:top-24">
+        <section className="h-fit overflow-hidden rounded-lg border border-border bg-surface shadow-[0_1px_4px_rgba(15,24,32,0.06)] xl:sticky xl:top-24">
           <div className="flex items-center justify-between border-b border-border bg-surface-subtle px-5 py-4">
             <div>
-              <h2 className="text-lg font-extrabold text-primary-950">
+              <h2 className="text-lg font-extrabold text-text">
                 {editingCategory ? "Edit category" : "Create category"}
               </h2>
 
@@ -176,7 +176,7 @@ function AdminCategoriesPage() {
               </p>
             </div>
 
-            <span className="flex h-10 w-10 items-center justify-center rounded-md bg-primary-950 text-accent-300">
+            <span className="flex h-10 w-10 items-center justify-center rounded-md bg-primary text-primary">
               {editingCategory ? (
                 <Edit3 size={18} aria-hidden="true" />
               ) : (
@@ -219,7 +219,7 @@ function AdminCategoriesPage() {
               <div className="relative">
                 <Image
                   size={17}
-                  className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-primary-500"
+                  className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-text-muted"
                   aria-hidden="true"
                 />
 
@@ -243,7 +243,7 @@ function AdminCategoriesPage() {
                 id="category-description"
                 rows={4}
                 placeholder="Describe which products belong here"
-                className="w-full resize-y rounded-md border border-border-strong bg-white px-3.5 py-3 text-sm leading-6 text-text outline-none placeholder:text-text-soft focus:border-accent-500 focus:shadow-[0_0_0_3px_rgba(245,154,0,0.16)]"
+                className="w-full resize-y rounded-md border border-border-strong bg-surface px-3.5 py-3 text-sm leading-6 text-text outline-none placeholder:text-text-soft focus:border-primary focus:ring-2 focus:ring-primary/20"
                 {...register("description", {
                   maxLength: {
                     value: 300,
@@ -258,7 +258,7 @@ function AdminCategoriesPage() {
                 <button
                   type="button"
                   onClick={cancelEdit}
-                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md border border-border-strong bg-white px-4 text-sm font-semibold text-primary-900 transition hover:bg-primary-50"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md border border-border-strong bg-surface px-4 text-sm font-semibold text-text transition hover:bg-primary-tint"
                 >
                   <X size={16} aria-hidden="true" />
                   Cancel
@@ -268,7 +268,7 @@ function AdminCategoriesPage() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md border border-accent-600 bg-accent-400 px-4 text-sm font-extrabold text-primary-950 transition hover:bg-accent-300 disabled:cursor-not-allowed disabled:opacity-60 ${
+                className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md border border-primary bg-primary text-primary-foreground px-4 text-sm font-extrabold text-text transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60 ${
                   editingCategory ? "" : "col-span-2"
                 }`}
               >
@@ -296,10 +296,10 @@ function AdminCategoriesPage() {
           </form>
         </section>
 
-        <section className="min-w-0 overflow-hidden rounded-lg border border-border bg-white shadow-[0_1px_4px_rgba(15,24,32,0.06)]">
+        <section className="min-w-0 overflow-hidden rounded-lg border border-border bg-surface shadow-[0_1px_4px_rgba(15,24,32,0.06)]">
           <div className="flex items-center justify-between border-b border-border bg-surface-subtle px-5 py-4">
             <div>
-              <h2 className="text-lg font-extrabold text-primary-950">
+              <h2 className="text-lg font-extrabold text-text">
                 Category list
               </h2>
 
@@ -308,7 +308,7 @@ function AdminCategoriesPage() {
               </p>
             </div>
 
-            <span className="rounded-md border border-border bg-white px-2.5 py-1 text-xs font-bold text-primary-700">
+            <span className="rounded-md border border-border bg-surface px-2.5 py-1 text-xs font-bold text-text-muted">
               {categories?.length || 0} total
             </span>
           </div>
@@ -321,7 +321,7 @@ function AdminCategoriesPage() {
             <>
               <div className="hidden overflow-x-auto md:block">
                 <table className="w-full min-w-[680px] text-left text-sm">
-                  <thead className="border-b border-border bg-white">
+                  <thead className="border-b border-border bg-surface">
                     <tr className="text-xs font-bold uppercase tracking-[0.08em] text-text-soft">
                       <th className="px-5 py-3.5">Category</th>
                       <th className="px-5 py-3.5">Description</th>
@@ -333,14 +333,14 @@ function AdminCategoriesPage() {
                     {categories.map((category) => (
                       <tr
                         key={category._id}
-                        className="transition hover:bg-primary-50/50"
+                        className="transition hover:bg-primary-tint/50"
                       >
                         <td className="px-5 py-4">
                           <div className="flex items-center gap-3">
                             <CategoryImage category={category} />
 
                             <div className="min-w-0">
-                              <p className="truncate font-extrabold text-primary-950">
+                              <p className="truncate font-extrabold text-text">
                                 {category.name}
                               </p>
 
@@ -388,7 +388,7 @@ function AdminCategoriesPage() {
                       <CategoryImage category={category} />
 
                       <div className="min-w-0 flex-1">
-                        <h3 className="font-extrabold text-primary-950">
+                        <h3 className="font-extrabold text-text">
                           {category.name}
                         </h3>
 
@@ -402,7 +402,7 @@ function AdminCategoriesPage() {
                       <button
                         type="button"
                         onClick={() => startEdit(category)}
-                        className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-md border border-border-strong bg-white text-sm font-semibold text-primary-900"
+                        className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-md border border-border-strong bg-surface text-sm font-semibold text-text"
                       >
                         <Edit3 size={15} aria-hidden="true" />
                         Edit
@@ -411,7 +411,7 @@ function AdminCategoriesPage() {
                       <button
                         type="button"
                         onClick={() => setCategoryIdToDelete(category._id)}
-                        className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-md border border-red-200 bg-red-50 text-sm font-semibold text-red-600"
+                        className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-md border border-danger-border bg-danger-tint text-sm font-semibold text-danger"
                       >
                         <Trash2 size={15} aria-hidden="true" />
                         Delete
@@ -445,20 +445,20 @@ function PageHeading({ title, description, count }) {
   return (
     <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-accent-700">
+        <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-primary">
           Catalog management
         </p>
 
-        <h1 className="mt-2 text-2xl font-extrabold tracking-[-0.03em] text-primary-950 sm:text-3xl">
+        <h1 className="mt-2 text-2xl font-extrabold tracking-[-0.03em] text-text sm:text-3xl">
           {title}
         </h1>
 
         <p className="mt-2 text-sm leading-6 text-text-muted">{description}</p>
       </div>
 
-      <span className="inline-flex w-fit items-center gap-2 rounded-md border border-border bg-white px-3 py-2 text-sm text-text-muted">
-        <Tag size={16} className="text-accent-700" aria-hidden="true" />
-        <strong className="font-extrabold text-primary-950">
+      <span className="inline-flex w-fit items-center gap-2 rounded-md border border-border bg-surface px-3 py-2 text-sm text-text-muted">
+        <Tag size={16} className="text-primary" aria-hidden="true" />
+        <strong className="font-extrabold text-text">
           {count}
         </strong>{" "}
         categories
@@ -469,7 +469,7 @@ function PageHeading({ title, description, count }) {
 
 function CategoryImage({ category }) {
   return (
-    <div className="h-12 w-12 shrink-0 overflow-hidden rounded-md border border-border bg-primary-50">
+    <div className="h-12 w-12 shrink-0 overflow-hidden rounded-md border border-border bg-primary-tint">
       {category.image?.url ? (
         <img
           src={category.image.url}
@@ -477,7 +477,7 @@ function CategoryImage({ category }) {
           className="h-full w-full object-cover"
         />
       ) : (
-        <div className="flex h-full items-center justify-center text-primary-400">
+        <div className="flex h-full items-center justify-center text-text-soft">
           <Tag size={18} aria-hidden="true" />
         </div>
       )}
@@ -492,8 +492,8 @@ function ActionButton({ label, icon: Icon, onClick, danger = false }) {
       onClick={onClick}
       className={`flex h-9 w-9 items-center justify-center rounded-md border transition ${
         danger
-          ? "border-red-200 bg-red-50 text-red-600 hover:bg-red-100"
-          : "border-border-strong bg-white text-primary-700 hover:bg-primary-50 hover:text-primary-950"
+          ? "border-danger-border bg-danger-tint text-danger hover:bg-danger-tint"
+          : "border-border-strong bg-surface text-text-muted hover:bg-primary-tint hover:text-text"
       }`}
       aria-label={label}
       title={label}
@@ -507,7 +507,7 @@ function Field({ id, label, error, optional = false, children }) {
   return (
     <div>
       <div className="mb-1.5 flex items-center justify-between gap-3">
-        <label htmlFor={id} className="text-sm font-semibold text-primary-950">
+        <label htmlFor={id} className="text-sm font-semibold text-text">
           {label}
         </label>
 
@@ -517,7 +517,7 @@ function Field({ id, label, error, optional = false, children }) {
       {children}
 
       {error && (
-        <p className="mt-1.5 text-xs font-medium text-red-600" role="alert">
+        <p className="mt-1.5 text-xs font-medium text-danger" role="alert">
           {error}
         </p>
       )}
@@ -526,21 +526,21 @@ function Field({ id, label, error, optional = false, children }) {
 }
 
 function getInputClasses(hasError) {
-  return `min-h-[44px] w-full rounded-md border bg-white px-3.5 text-sm text-text outline-none placeholder:text-text-soft ${
+  return `min-h-[44px] w-full rounded-md border bg-surface px-3.5 text-sm text-text outline-none placeholder:text-text-soft ${
     hasError
-      ? "border-red-500 focus:border-red-500 focus:shadow-[0_0_0_3px_rgba(220,38,38,0.12)]"
-      : "border-border-strong focus:border-accent-500 focus:shadow-[0_0_0_3px_rgba(245,154,0,0.16)]"
+      ? "border-danger focus:border-danger focus:shadow-[0_0_0_3px_rgba(220,38,38,0.12)]"
+      : "border-border-strong focus:border-primary focus:ring-2 focus:ring-primary/20"
   }`;
 }
 
 function EmptyCategories() {
   return (
     <div className="px-5 py-16 text-center">
-      <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary-50 text-primary-400">
+      <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary-tint text-text-soft">
         <Tag size={25} aria-hidden="true" />
       </span>
 
-      <h3 className="mt-4 text-base font-extrabold text-primary-950">
+      <h3 className="mt-4 text-base font-extrabold text-text">
         No categories found
       </h3>
 

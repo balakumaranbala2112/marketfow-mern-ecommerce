@@ -101,11 +101,11 @@ function AdminCouponsPage() {
     <div className="space-y-6">
       <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-accent-700">
+          <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-primary">
             Promotion management
           </p>
 
-          <h1 className="mt-2 text-2xl font-extrabold tracking-[-0.03em] text-primary-950 sm:text-3xl">
+          <h1 className="mt-2 text-2xl font-extrabold tracking-[-0.03em] text-text sm:text-3xl">
             Coupons
           </h1>
 
@@ -114,13 +114,13 @@ function AdminCouponsPage() {
           </p>
         </div>
 
-        <span className="inline-flex w-fit items-center gap-2 rounded-md border border-border bg-white px-3 py-2 text-sm text-text-muted">
+        <span className="inline-flex w-fit items-center gap-2 rounded-md border border-border bg-surface px-3 py-2 text-sm text-text-muted">
           <TicketPercent
             size={16}
-            className="text-accent-700"
+            className="text-primary"
             aria-hidden="true"
           />
-          <strong className="font-extrabold text-primary-950">
+          <strong className="font-extrabold text-text">
             {coupons?.length || 0}
           </strong>{" "}
           coupons
@@ -128,10 +128,10 @@ function AdminCouponsPage() {
       </header>
 
       <div className="grid gap-6 xl:grid-cols-[390px_minmax(0,1fr)]">
-        <section className="h-fit overflow-hidden rounded-lg border border-border bg-white shadow-[0_1px_4px_rgba(15,24,32,0.06)] xl:sticky xl:top-24">
+        <section className="h-fit overflow-hidden rounded-lg border border-border bg-surface shadow-[0_1px_4px_rgba(15,24,32,0.06)] xl:sticky xl:top-24">
           <div className="flex items-center justify-between border-b border-border bg-surface-subtle px-5 py-4">
             <div>
-              <h2 className="text-lg font-extrabold text-primary-950">
+              <h2 className="text-lg font-extrabold text-text">
                 Create coupon
               </h2>
 
@@ -140,7 +140,7 @@ function AdminCouponsPage() {
               </p>
             </div>
 
-            <span className="flex h-10 w-10 items-center justify-center rounded-md bg-primary-950 text-accent-300">
+            <span className="flex h-10 w-10 items-center justify-center rounded-md bg-primary text-primary">
               <Plus size={18} aria-hidden="true" />
             </span>
           </div>
@@ -158,7 +158,7 @@ function AdminCouponsPage() {
               <div className="relative">
                 <Tag
                   size={17}
-                  className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-primary-500"
+                  className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-text-muted"
                   aria-hidden="true"
                 />
 
@@ -232,7 +232,7 @@ function AdminCouponsPage() {
                     })}
                   />
 
-                  <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm font-semibold text-primary-600">
+                  <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm font-semibold text-text-muted">
                     {discountType === "percentage" ? "%" : "₹"}
                   </span>
                 </div>
@@ -324,7 +324,7 @@ function AdminCouponsPage() {
                 id="coupon-description"
                 rows={3}
                 placeholder="Internal description for this campaign"
-                className="w-full resize-y rounded-md border border-border-strong bg-white px-3.5 py-3 text-sm leading-6 text-text outline-none placeholder:text-text-soft focus:border-accent-500 focus:shadow-[0_0_0_3px_rgba(245,154,0,0.16)]"
+                className="w-full resize-y rounded-md border border-border-strong bg-surface px-3.5 py-3 text-sm leading-6 text-text outline-none placeholder:text-text-soft focus:border-primary focus:ring-2 focus:ring-primary/20"
                 {...register("description", {
                   maxLength: {
                     value: 300,
@@ -336,7 +336,7 @@ function AdminCouponsPage() {
 
             <label className="flex min-h-[44px] cursor-pointer items-center justify-between rounded-md border border-border bg-surface-subtle px-3.5">
               <div>
-                <p className="text-sm font-semibold text-primary-950">
+                <p className="text-sm font-semibold text-text">
                   Active campaign
                 </p>
 
@@ -347,7 +347,7 @@ function AdminCouponsPage() {
 
               <input
                 type="checkbox"
-                className="h-4 w-4 rounded border-border-strong accent-accent-500"
+                className="h-4 w-4 rounded border-border-strong accent-primary"
                 {...register("isActive")}
               />
             </label>
@@ -355,7 +355,7 @@ function AdminCouponsPage() {
             <button
               type="submit"
               disabled={createCouponMutation.isPending}
-              className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-md border border-accent-600 bg-accent-400 px-5 text-sm font-extrabold text-primary-950 transition hover:bg-accent-300 disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-md border border-primary bg-primary text-primary-foreground px-5 text-sm font-extrabold text-text transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
             >
               {createCouponMutation.isPending ? (
                 <>
@@ -376,10 +376,10 @@ function AdminCouponsPage() {
           </form>
         </section>
 
-        <section className="min-w-0 overflow-hidden rounded-lg border border-border bg-white shadow-[0_1px_4px_rgba(15,24,32,0.06)]">
+        <section className="min-w-0 overflow-hidden rounded-lg border border-border bg-surface shadow-[0_1px_4px_rgba(15,24,32,0.06)]">
           <div className="flex items-center justify-between border-b border-border bg-surface-subtle px-5 py-4">
             <div>
-              <h2 className="text-lg font-extrabold text-primary-950">
+              <h2 className="text-lg font-extrabold text-text">
                 Coupon campaigns
               </h2>
 
@@ -397,7 +397,7 @@ function AdminCouponsPage() {
             <>
               <div className="hidden overflow-x-auto md:block">
                 <table className="w-full min-w-[760px] text-left text-sm">
-                  <thead className="border-b border-border bg-white">
+                  <thead className="border-b border-border bg-surface">
                     <tr className="text-xs font-bold uppercase tracking-[0.08em] text-text-soft">
                       <th className="px-5 py-3.5">Code</th>
                       <th className="px-5 py-3.5">Discount</th>
@@ -412,16 +412,16 @@ function AdminCouponsPage() {
                     {coupons.map((coupon) => (
                       <tr
                         key={coupon._id}
-                        className="transition hover:bg-primary-50/50"
+                        className="transition hover:bg-primary-tint/50"
                       >
                         <td className="px-5 py-4">
                           <div className="flex items-center gap-2.5">
-                            <span className="flex h-9 w-9 items-center justify-center rounded-md bg-accent-50 text-accent-700">
+                            <span className="flex h-9 w-9 items-center justify-center rounded-md bg-primary-tint text-primary">
                               <Tag size={16} aria-hidden="true" />
                             </span>
 
                             <div>
-                              <p className="font-extrabold text-primary-950">
+                              <p className="font-extrabold text-text">
                                 {coupon.code}
                               </p>
 
@@ -434,7 +434,7 @@ function AdminCouponsPage() {
                           </div>
                         </td>
 
-                        <td className="px-5 py-4 font-bold text-primary-950">
+                        <td className="px-5 py-4 font-bold text-text">
                           {formatDiscount(coupon)}
                         </td>
 
@@ -474,16 +474,16 @@ function AdminCouponsPage() {
                         <div className="flex items-center gap-2">
                           <Tag
                             size={15}
-                            className="text-accent-700"
+                            className="text-primary"
                             aria-hidden="true"
                           />
 
-                          <h3 className="truncate font-extrabold text-primary-950">
+                          <h3 className="truncate font-extrabold text-text">
                             {coupon.code}
                           </h3>
                         </div>
 
-                        <p className="mt-2 text-xl font-extrabold text-primary-950">
+                        <p className="mt-2 text-xl font-extrabold text-text">
                           {formatDiscount(coupon)}
                         </p>
                       </div>
@@ -538,7 +538,7 @@ function AdminCouponsPage() {
 function MoneyInput({ id, placeholder, register }) {
   return (
     <div className="relative">
-      <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm font-semibold text-primary-600">
+      <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm font-semibold text-text-muted">
         ₹
       </span>
 
@@ -559,7 +559,7 @@ function Field({ id, label, error, optional = false, children }) {
   return (
     <div>
       <div className="mb-1.5 flex items-center justify-between gap-3">
-        <label htmlFor={id} className="text-sm font-semibold text-primary-950">
+        <label htmlFor={id} className="text-sm font-semibold text-text">
           {label}
         </label>
 
@@ -569,7 +569,7 @@ function Field({ id, label, error, optional = false, children }) {
       {children}
 
       {error && (
-        <p className="mt-1.5 text-xs font-medium text-red-600" role="alert">
+        <p className="mt-1.5 text-xs font-medium text-danger" role="alert">
           {error}
         </p>
       )}
@@ -584,7 +584,7 @@ function MobileStat({ label, value }) {
         {label}
       </dt>
 
-      <dd className="mt-1 font-bold text-primary-950">{value}</dd>
+      <dd className="mt-1 font-bold text-text">{value}</dd>
     </div>
   );
 }
@@ -592,11 +592,11 @@ function MobileStat({ label, value }) {
 function EmptyCoupons() {
   return (
     <div className="px-5 py-16 text-center">
-      <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary-50 text-primary-400">
+      <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary-tint text-text-soft">
         <TicketPercent size={25} aria-hidden="true" />
       </span>
 
-      <h3 className="mt-4 text-base font-extrabold text-primary-950">
+      <h3 className="mt-4 text-base font-extrabold text-text">
         No coupons found
       </h3>
 
@@ -628,10 +628,10 @@ function formatExpiry(dateValue) {
 }
 
 function getInputClasses(hasError) {
-  return `min-h-[44px] w-full rounded-md border bg-white px-3.5 text-sm text-text outline-none placeholder:text-text-soft ${
+  return `min-h-[44px] w-full rounded-md border bg-surface px-3.5 text-sm text-text outline-none placeholder:text-text-soft ${
     hasError
-      ? "border-red-500 focus:border-red-500 focus:shadow-[0_0_0_3px_rgba(220,38,38,0.12)]"
-      : "border-border-strong focus:border-accent-500 focus:shadow-[0_0_0_3px_rgba(245,154,0,0.16)]"
+      ? "border-danger focus:border-danger focus:shadow-[0_0_0_3px_rgba(220,38,38,0.12)]"
+      : "border-border-strong focus:border-primary focus:ring-2 focus:ring-primary/20"
   }`;
 }
 

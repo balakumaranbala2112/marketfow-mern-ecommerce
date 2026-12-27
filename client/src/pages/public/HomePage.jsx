@@ -10,20 +10,20 @@ import NewsletterSection from "../../components/home/NewsletterSection.jsx";
 import BenefitsRow from "../../components/home/BenefitsRow.jsx";
 
 function HomePage() {
-  const { data: featuredData } = useProducts({
+  const { data: featuredData, isLoading: featuredLoading } = useProducts({
     isFeatured: "true",
     limit: 8,
     isActive: "true",
   });
 
-  const { data: newData } = useProducts({
+  const { data: newData, isLoading: newLoading } = useProducts({
     sort: "createdAt",
     order: "desc",
     limit: 8,
     isActive: "true",
   });
 
-  const { data: topRatedData } = useProducts({
+  const { data: topRatedData, isLoading: topRatedLoading } = useProducts({
     sort: "ratingsAverage",
     order: "desc",
     limit: 4,
@@ -37,61 +37,51 @@ function HomePage() {
   const topRatedProducts = topRatedData?.products || [];
 
   return (
-    <main className="home-page">
-      {/* Hero */}
-      <div className="relative z-10 pt-3 sm:pt-5 lg:pt-7">
+    <main className="bg-background">
+      <div className="py-6 sm:py-8">
         <HeroCarousel />
       </div>
 
-      {/* Categories */}
-      <div className="relative z-10 mt-2 sm:mt-4">
-        <CategorySection categories={categories} />
-      </div>
+      <CategorySection categories={categories} />
 
-      {/* Promotional content */}
-      <div className="relative z-10">
-        <PromoBanner />
-      </div>
+      <PromoBanner />
 
-      {/* Main product discovery area */}
-      <div className="home-surface-band relative z-10 mt-2">
+      <div className="border-y border-border bg-surface">
         <ProductSection
           title="Featured Picks"
           subtitle="Carefully selected products worth discovering"
-          linkText="View All"
+          linkText="View all"
           linkTo={`${routePaths.products}?isFeatured=true`}
           products={featuredProducts}
+          isLoading={featuredLoading}
         />
 
-        <div className="mx-auto h-px max-w-7xl bg-gradient-to-r from-transparent via-border to-transparent" />
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+          <div className="h-px bg-border" />
+        </div>
 
         <ProductSection
           title="New Arrivals"
           subtitle="Fresh products recently added to MarketFlow"
-          linkText="View All"
+          linkText="View all"
           linkTo={`${routePaths.products}?sort=-createdAt`}
           products={newProducts}
+          isLoading={newLoading}
         />
       </div>
 
-      {/* Top-rated products */}
-      <div className="relative z-10 bg-gradient-to-b from-transparent via-accent-50/45 to-transparent">
-        <ProductSection
-          title="Top Rated"
-          subtitle="Products with the highest customer ratings"
-          linkText="Explore Products"
-          linkTo={routePaths.products}
-          products={topRatedProducts}
-        />
-      </div>
+      <ProductSection
+        title="Top Rated"
+        subtitle="Products with the highest customer ratings"
+        linkText="Explore products"
+        linkTo={routePaths.products}
+        products={topRatedProducts}
+        isLoading={topRatedLoading}
+      />
 
-      {/* Newsletter */}
-      <div className="relative z-10 px-0 sm:px-2">
-        <NewsletterSection />
-      </div>
+      <NewsletterSection />
 
-      {/* Store benefits */}
-      <div className="relative z-10 border-t border-border bg-surface">
+      <div className="border-t border-border bg-surface">
         <BenefitsRow />
       </div>
     </main>

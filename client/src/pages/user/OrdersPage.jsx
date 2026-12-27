@@ -21,7 +21,7 @@ function OrdersPage() {
 
   if (isLoading) {
     return (
-      <main className="min-h-[65vh] bg-surface-muted">
+      <main className="min-h-[65vh] bg-background">
         <div className="mx-auto max-w-[1440px] px-4 py-20 sm:px-6 lg:px-8">
           <PageLoader />
         </div>
@@ -31,9 +31,9 @@ function OrdersPage() {
 
   if (!orders || orders.length === 0) {
     return (
-      <main className="min-h-[70vh] bg-surface-muted">
+      <main className="min-h-[70vh] bg-background">
         <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-8">
-          <div className="rounded-lg border border-border bg-white py-8 shadow-[0_2px_8px_rgba(15,24,32,0.06)]">
+          <div className="rounded-lg border border-border bg-surface py-8 shadow-xs">
             <EmptyState
               icon={Package}
               title="No orders yet"
@@ -53,16 +53,16 @@ function OrdersPage() {
   );
 
   return (
-    <main className="min-h-screen bg-surface-muted">
-      <section className="border-b border-border bg-white">
+    <main className="min-h-screen bg-background">
+      <section className="border-b border-border bg-surface">
         <div className="mx-auto max-w-[1440px] px-4 py-7 sm:px-6 sm:py-9 lg:px-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-accent-700">
+              <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-primary">
                 Account activity
               </p>
 
-              <h1 className="mt-2 text-3xl font-extrabold tracking-[-0.035em] text-primary-950 sm:text-4xl">
+              <h1 className="mt-2 text-3xl font-extrabold tracking-[-0.035em] text-text sm:text-4xl">
                 Your orders
               </h1>
 
@@ -74,16 +74,16 @@ function OrdersPage() {
             <div className="inline-flex w-fit items-center gap-2 rounded-md border border-border bg-surface-subtle px-3 py-2 text-sm text-text-muted">
               <ShoppingBag
                 size={16}
-                className="text-accent-600"
+                className="text-primary"
                 aria-hidden="true"
               />
 
               <span>
-                <strong className="font-extrabold text-primary-950">
+                <strong className="font-extrabold text-text">
                   {orders.length}
                 </strong>{" "}
                 {orders.length === 1 ? "order" : "orders"} ·{" "}
-                <strong className="font-extrabold text-primary-950">
+                <strong className="font-extrabold text-text">
                   {totalItems}
                 </strong>{" "}
                 {totalItems === 1 ? "item" : "items"}
@@ -101,7 +101,7 @@ function OrdersPage() {
 
           <Link
             to={routePaths.products}
-            className="hidden items-center gap-1.5 text-sm font-bold text-accent-700 hover:text-accent-800 hover:underline sm:inline-flex"
+            className="hidden items-center gap-1.5 text-sm font-bold text-primary hover:text-primary-hover hover:underline sm:inline-flex"
           >
             Continue shopping
             <ArrowRight size={16} aria-hidden="true" />
@@ -116,7 +116,7 @@ function OrdersPage() {
 
         <Link
           to={routePaths.products}
-          className="mt-6 inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-md border border-border-strong bg-white px-5 text-sm font-semibold text-primary-900 transition hover:bg-primary-50 sm:hidden"
+          className="mt-6 inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-md border border-border-strong bg-surface px-5 text-sm font-semibold text-text transition hover:bg-primary-tint sm:hidden"
         >
           Continue shopping
           <ArrowRight size={16} aria-hidden="true" />
@@ -131,7 +131,7 @@ function OrderCard({ order }) {
   const orderItems = order.orderItems || [];
 
   return (
-    <article className="overflow-hidden rounded-lg border border-border bg-white shadow-[0_1px_4px_rgba(15,24,32,0.06)] transition hover:border-border-strong hover:shadow-[0_3px_10px_rgba(15,24,32,0.08)]">
+    <article className="overflow-hidden rounded-lg border border-border bg-surface shadow-[0_1px_4px_rgba(15,24,32,0.06)] transition hover:border-border-strong hover:shadow-[0_3px_10px_rgba(15,24,32,0.08)]">
       <div className="border-b border-border bg-surface-subtle px-4 py-4 sm:px-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div>
@@ -171,7 +171,7 @@ function OrderCard({ order }) {
               {orderItems.slice(0, 4).map((item, index) => (
                 <div
                   key={`${item.name}-${index}`}
-                  className="h-14 w-14 overflow-hidden rounded-md border border-border bg-white sm:h-16 sm:w-16"
+                  className="h-14 w-14 overflow-hidden rounded-md border border-border bg-surface sm:h-16 sm:w-16"
                 >
                   {item.image ? (
                     <img
@@ -180,7 +180,7 @@ function OrderCard({ order }) {
                       className="h-full w-full object-contain p-1"
                     />
                   ) : (
-                    <div className="flex h-full items-center justify-center bg-primary-50 text-primary-300">
+                    <div className="flex h-full items-center justify-center bg-primary-tint text-text-soft">
                       <ShoppingBag
                         size={22}
                         strokeWidth={1.4}
@@ -192,7 +192,7 @@ function OrderCard({ order }) {
               ))}
 
               {orderItems.length > 4 && (
-                <div className="flex h-14 w-14 items-center justify-center rounded-md border border-border bg-primary-50 text-xs font-extrabold text-primary-700 sm:h-16 sm:w-16">
+                <div className="flex h-14 w-14 items-center justify-center rounded-md border border-border bg-primary-tint text-xs font-extrabold text-text-muted sm:h-16 sm:w-16">
                   +{orderItems.length - 4}
                 </div>
               )}
@@ -210,14 +210,14 @@ function OrderCard({ order }) {
                 Order total
               </p>
 
-              <p className="mt-1 text-xl font-extrabold tracking-[-0.025em] text-primary-950">
+              <p className="mt-1 text-xl font-extrabold tracking-[-0.025em] text-text">
                 ₹{Number(order.totalPrice || 0).toLocaleString("en-IN")}
               </p>
             </div>
 
             <Link
               to={`/orders/${order._id}`}
-              className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-md border border-border-strong bg-white px-4 text-sm font-bold text-primary-900 transition hover:bg-primary-50 sm:mt-4"
+              className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-md border border-border-strong bg-surface px-4 text-sm font-bold text-text transition hover:bg-primary-tint sm:mt-4"
             >
               <Eye size={16} aria-hidden="true" />
               View details

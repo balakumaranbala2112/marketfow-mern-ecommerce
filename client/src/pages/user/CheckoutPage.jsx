@@ -183,22 +183,45 @@ function CheckoutPage() {
   const isBusy = createOrderMutation.isPending || isPaymentProcessing;
 
   return (
-    <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-      <div>
-        <p className="text-xs font-bold uppercase tracking-widest text-accent-700">
-          Checkout
-        </p>
-        <h1 className="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-primary-950">
-          Complete Your Order
-        </h1>
+    <main className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-8">
+      <div className="flex flex-col gap-4 border-b border-border pb-6 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className="text-xs font-medium text-primary">Checkout</p>
+          <h1 className="mt-1 text-2xl font-semibold tracking-tight text-text sm:text-3xl">
+            Complete your order
+          </h1>
+        </div>
+
+        <ol className="flex flex-wrap items-center gap-2 text-xs font-medium">
+          <li className="inline-flex items-center gap-1.5 rounded-full bg-primary-tint px-3 py-1 text-primary">
+            <span className="flex size-4 items-center justify-center rounded-full bg-primary text-[10px] text-primary-foreground">
+              1
+            </span>
+            Shipping
+          </li>
+          <li className="text-text-soft">/</li>
+          <li className="inline-flex items-center gap-1.5 rounded-full bg-primary-tint px-3 py-1 text-primary">
+            <span className="flex size-4 items-center justify-center rounded-full bg-primary text-[10px] text-primary-foreground">
+              2
+            </span>
+            Payment
+          </li>
+          <li className="text-text-soft">/</li>
+          <li className="inline-flex items-center gap-1.5 rounded-full bg-surface-subtle px-3 py-1 text-text-muted">
+            <span className="flex size-4 items-center justify-center rounded-full bg-border-strong text-[10px] text-text">
+              3
+            </span>
+            Confirm
+          </li>
+        </ol>
       </div>
 
       <form onSubmit={handleSubmit(onSubmit)} className="mt-8 grid gap-8 lg:grid-cols-[1fr_380px]">
         {/* Shipping Form */}
         <div className="space-y-6">
-          <div className="rounded-xl border border-border bg-surface p-5 sm:p-6">
-            <div className="flex items-center gap-2.5 text-base font-bold text-primary-950">
-              <Truck size={20} className="text-accent-600" /> Shipping Address
+          <div className="rounded-xl border border-border bg-surface p-5 shadow-xs sm:p-6">
+            <div className="flex items-center gap-2.5 text-base font-semibold text-text">
+              <Truck className="size-5 text-primary" /> Shipping Address
             </div>
             <div className="mt-6 grid gap-5 md:grid-cols-2">
               <FormInput label="Full Name" id="co-fullName" register={register("fullName", { required: "Required" })} error={errors.fullName?.message} />
@@ -217,20 +240,20 @@ function CheckoutPage() {
           </div>
 
           {/* Payment Method */}
-          <div className="rounded-xl border border-border bg-surface p-5 sm:p-6">
-            <div className="flex items-center gap-2.5 text-base font-bold text-primary-950">
-              <CreditCard size={20} className="text-accent-600" /> Payment Method
+          <div className="rounded-xl border border-border bg-surface p-5 shadow-xs sm:p-6">
+            <div className="flex items-center gap-2.5 text-base font-semibold text-text">
+              <CreditCard className="size-5 text-primary" /> Payment Method
             </div>
             <div className="mt-5 space-y-3">
-              <label className="flex cursor-pointer items-center gap-3 rounded-lg border border-border px-4 py-3.5 transition-all hover:border-border-strong has-[:checked]:border-accent-500 has-[:checked]:bg-accent-50/60">
-                <input type="radio" value="cod" {...register("paymentMethod")} className="accent-accent-600" />
+              <label className="flex cursor-pointer items-center gap-3 rounded-lg border border-border px-4 py-3.5 transition-all hover:border-border-strong has-[:checked]:border-primary has-[:checked]:bg-primary-tint/50">
+                <input type="radio" value="cod" {...register("paymentMethod")} className="accent-primary" />
                 <span className="text-sm font-medium text-text">Cash on Delivery (COD)</span>
               </label>
-              <label className="flex cursor-pointer items-center gap-3 rounded-lg border border-border px-4 py-3.5 transition-all hover:border-border-strong has-[:checked]:border-accent-500 has-[:checked]:bg-accent-50/60">
-                <input type="radio" value="online" {...register("paymentMethod")} className="accent-accent-600" />
+              <label className="flex cursor-pointer items-center gap-3 rounded-lg border border-border px-4 py-3.5 transition-all hover:border-border-strong has-[:checked]:border-primary has-[:checked]:bg-primary-tint/50">
+                <input type="radio" value="online" {...register("paymentMethod")} className="accent-primary" />
                 <div className="flex flex-1 items-center justify-between">
                   <span className="text-sm font-medium text-text">Pay Online (UPI / Card / Netbanking)</span>
-                  <ShieldCheck size={16} className="text-emerald-600" />
+                  <ShieldCheck className="size-4 text-success" />
                 </div>
               </label>
             </div>
@@ -238,20 +261,20 @@ function CheckoutPage() {
         </div>
 
         {/* Order Summary */}
-        <div className="h-fit rounded-xl border border-border bg-surface p-6">
-          <h2 className="text-lg font-bold text-primary-950">Order Summary</h2>
+        <div className="h-fit rounded-xl border border-border bg-surface p-6 shadow-xs lg:sticky lg:top-20">
+          <h2 className="text-lg font-semibold text-text">Order Summary</h2>
 
           <div className="mt-4 max-h-64 space-y-3 overflow-auto">
             {items.map((item) => (
               <div key={item._id} className="flex items-center gap-3">
-                <div className="h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-primary-100">
+                <div className="size-12 shrink-0 overflow-hidden rounded-lg bg-surface-subtle">
                   {item.image && <img src={item.image} alt="" className="h-full w-full object-cover" />}
                 </div>
-                <div className="flex-1 text-xs min-w-0">
-                  <p className="font-semibold text-primary-950 line-clamp-1">{item.name}</p>
+                <div className="min-w-0 flex-1 text-xs">
+                  <p className="line-clamp-1 font-medium text-text">{item.name}</p>
                   <p className="text-text-muted">Qty: {item.quantity}</p>
                 </div>
-                <span className="text-xs font-bold text-primary-950 shrink-0">₹{item.subtotal?.toLocaleString("en-IN")}</span>
+                <span className="shrink-0 text-xs font-semibold text-text">₹{item.subtotal?.toLocaleString("en-IN")}</span>
               </div>
             ))}
           </div>
@@ -262,17 +285,17 @@ function CheckoutPage() {
               <span className="font-medium text-text">₹{cart.cartTotal?.toLocaleString("en-IN")}</span>
             </div>
             {cart.discountPrice > 0 && (
-              <div className="flex justify-between text-emerald-700">
+              <div className="flex justify-between text-success">
                 <span>Discount</span>
                 <span className="font-medium">−₹{cart.discountPrice?.toLocaleString("en-IN")}</span>
               </div>
             )}
             <div className="flex justify-between text-text-muted">
               <span>Shipping</span>
-              <span className="font-medium text-text">{shippingPrice === 0 ? <span className="text-emerald-700">Free</span> : `₹${shippingPrice}`}</span>
+              <span className="font-medium text-text">{shippingPrice === 0 ? <span className="text-success">Free</span> : `₹${shippingPrice}`}</span>
             </div>
             <div className="border-t border-border pt-3">
-              <div className="flex justify-between text-base font-bold text-primary-950">
+              <div className="flex justify-between text-base font-semibold text-text">
                 <span>Total</span>
                 <span>₹{totalPrice?.toLocaleString("en-IN")}</span>
               </div>
@@ -282,7 +305,7 @@ function CheckoutPage() {
           <button
             type="submit"
             disabled={isBusy}
-            className="mt-6 w-full rounded-lg bg-primary-950 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-primary-900 disabled:opacity-60"
+            className="mt-6 w-full rounded-lg bg-primary py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover disabled:opacity-60"
           >
             {isBusy ? (
               <span className="inline-flex items-center gap-2">

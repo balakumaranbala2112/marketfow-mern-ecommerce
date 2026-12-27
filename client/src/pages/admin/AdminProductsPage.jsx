@@ -112,11 +112,11 @@ function AdminProductsPage() {
     <div className="space-y-6">
       <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-accent-700">
+          <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-primary">
             Catalog management
           </p>
 
-          <h1 className="mt-2 text-2xl font-extrabold tracking-[-0.03em] text-primary-950 sm:text-3xl">
+          <h1 className="mt-2 text-2xl font-extrabold tracking-[-0.03em] text-text sm:text-3xl">
             Products
           </h1>
 
@@ -127,7 +127,7 @@ function AdminProductsPage() {
 
         <Link
           to="/admin/products/new"
-          className="inline-flex min-h-[44px] w-fit items-center justify-center gap-2 rounded-md border border-accent-600 bg-accent-400 px-4 text-sm font-extrabold text-primary-950 transition hover:bg-accent-300"
+          className="inline-flex min-h-[44px] w-fit items-center justify-center gap-2 rounded-md border border-primary bg-primary text-primary-foreground px-4 text-sm font-extrabold text-text transition hover:bg-primary-hover"
         >
           <Plus size={16} aria-hidden="true" />
           Add product
@@ -138,23 +138,23 @@ function AdminProductsPage() {
         <SummaryCard
           label="Catalog total"
           value={Number(totalProducts).toLocaleString("en-IN")}
-          dotClassName="bg-primary-700"
+          dotClassName="bg-primary-hover"
         />
 
         <SummaryCard
           label="Active on page"
           value={activeProducts.toLocaleString("en-IN")}
-          dotClassName="bg-green-600"
+          dotClassName="bg-success"
         />
 
         <SummaryCard
           label="Low stock on page"
           value={lowStockProducts.toLocaleString("en-IN")}
-          dotClassName="bg-amber-500"
+          dotClassName="bg-warning"
         />
       </section>
 
-      <section className="overflow-hidden rounded-lg border border-border bg-white shadow-[0_1px_4px_rgba(15,24,32,0.06)]">
+      <section className="overflow-hidden rounded-lg border border-border bg-surface shadow-[0_1px_4px_rgba(15,24,32,0.06)]">
         <div className="border-b border-border bg-surface-subtle p-4 sm:p-5">
           <form
             onSubmit={handleSearch}
@@ -164,7 +164,7 @@ function AdminProductsPage() {
             <div className="relative min-w-0 flex-1">
               <Search
                 size={17}
-                className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-primary-500"
+                className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-text-muted"
                 aria-hidden="true"
               />
 
@@ -173,14 +173,14 @@ function AdminProductsPage() {
                 value={searchInput}
                 onChange={(event) => setSearchInput(event.target.value)}
                 placeholder="Search by product name, SKU, or brand"
-                className="min-h-[44px] w-full rounded-md border border-border-strong bg-white py-2.5 pl-10 pr-10 text-sm text-text outline-none placeholder:text-text-soft focus:border-accent-500 focus:shadow-[0_0_0_3px_rgba(245,154,0,0.16)]"
+                className="min-h-[44px] w-full rounded-md border border-border-strong bg-surface py-2.5 pl-10 pr-10 text-sm text-text outline-none placeholder:text-text-soft focus:border-primary focus:ring-2 focus:ring-primary/20"
               />
 
               {searchInput && (
                 <button
                   type="button"
                   onClick={() => setSearchInput("")}
-                  className="absolute right-1.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-md text-primary-500 transition hover:bg-primary-50 hover:text-primary-950"
+                  className="absolute right-1.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-md text-text-muted transition hover:bg-primary-tint hover:text-text"
                   aria-label="Clear search input"
                 >
                   <X size={15} aria-hidden="true" />
@@ -190,7 +190,7 @@ function AdminProductsPage() {
 
             <button
               type="submit"
-              className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-primary-950 bg-primary-950 px-5 text-sm font-bold text-white transition hover:bg-primary-800"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-primary bg-primary px-5 text-sm font-bold text-white transition hover:bg-primary-hover"
             >
               Search
             </button>
@@ -199,7 +199,7 @@ function AdminProductsPage() {
               <button
                 type="button"
                 onClick={clearSearch}
-                className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-border-strong bg-white px-4 text-sm font-semibold text-primary-900 transition hover:bg-primary-50"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-border-strong bg-surface px-4 text-sm font-semibold text-text transition hover:bg-primary-tint"
               >
                 Clear results
               </button>
@@ -215,7 +215,7 @@ function AdminProductsPage() {
           <>
             <div className="hidden overflow-x-auto md:block">
               <table className="w-full min-w-[850px] text-left text-sm">
-                <thead className="border-b border-border bg-white">
+                <thead className="border-b border-border bg-surface">
                   <tr className="text-xs font-bold uppercase tracking-[0.08em] text-text-soft">
                     <th className="px-5 py-3.5">Product</th>
                     <th className="px-5 py-3.5">SKU</th>
@@ -230,14 +230,14 @@ function AdminProductsPage() {
                   {products.map((product) => (
                     <tr
                       key={product._id}
-                      className="transition hover:bg-primary-50/50"
+                      className="transition hover:bg-primary-tint/50"
                     >
                       <td className="px-5 py-4">
                         <div className="flex items-center gap-3">
                           <ProductImage product={product} />
 
                           <div className="min-w-0">
-                            <p className="max-w-[260px] truncate font-extrabold text-primary-950">
+                            <p className="max-w-[260px] truncate font-extrabold text-text">
                               {product.name}
                             </p>
 
@@ -248,7 +248,7 @@ function AdminProductsPage() {
                         </div>
                       </td>
 
-                      <td className="px-5 py-4 font-mono text-xs font-semibold text-primary-700">
+                      <td className="px-5 py-4 font-mono text-xs font-semibold text-text-muted">
                         {product.sku || "—"}
                       </td>
 
@@ -268,7 +268,7 @@ function AdminProductsPage() {
                         <div className="flex justify-end gap-2">
                           <Link
                             to={`/admin/products/${product._id}/edit`}
-                            className="flex h-9 w-9 items-center justify-center rounded-md border border-border-strong bg-white text-primary-700 transition hover:bg-primary-50 hover:text-primary-950"
+                            className="flex h-9 w-9 items-center justify-center rounded-md border border-border-strong bg-surface text-text-muted transition hover:bg-primary-tint hover:text-text"
                             aria-label={`Edit ${product.name}`}
                             title={`Edit ${product.name}`}
                           >
@@ -278,7 +278,7 @@ function AdminProductsPage() {
                           <button
                             type="button"
                             onClick={() => setProductIdToDelete(product._id)}
-                            className="flex h-9 w-9 items-center justify-center rounded-md border border-red-200 bg-red-50 text-red-600 transition hover:bg-red-100"
+                            className="flex h-9 w-9 items-center justify-center rounded-md border border-danger-border bg-danger-tint text-danger transition hover:bg-danger-tint"
                             aria-label={`Delete ${product.name}`}
                             title={`Delete ${product.name}`}
                           >
@@ -299,7 +299,7 @@ function AdminProductsPage() {
                     <ProductImage product={product} />
 
                     <div className="min-w-0 flex-1">
-                      <h2 className="line-clamp-2 font-extrabold text-primary-950">
+                      <h2 className="line-clamp-2 font-extrabold text-text">
                         {product.name}
                       </h2>
 
@@ -345,7 +345,7 @@ function AdminProductsPage() {
                   <div className="mt-4 grid grid-cols-2 gap-2">
                     <Link
                       to={`/admin/products/${product._id}/edit`}
-                      className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-md border border-border-strong bg-white text-sm font-semibold text-primary-900"
+                      className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-md border border-border-strong bg-surface text-sm font-semibold text-text"
                     >
                       <Edit3 size={15} aria-hidden="true" />
                       Edit
@@ -354,7 +354,7 @@ function AdminProductsPage() {
                     <button
                       type="button"
                       onClick={() => setProductIdToDelete(product._id)}
-                      className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-md border border-red-200 bg-red-50 text-sm font-semibold text-red-600"
+                      className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-md border border-danger-border bg-danger-tint text-sm font-semibold text-danger"
                     >
                       <Trash2 size={15} aria-hidden="true" />
                       Delete
@@ -370,7 +370,7 @@ function AdminProductsPage() {
       </section>
 
       {totalPages > 1 && (
-        <div className="rounded-lg border border-border bg-white px-4 py-4">
+        <div className="rounded-lg border border-border bg-surface px-4 py-4">
           <Pagination
             currentPage={page}
             totalPages={totalPages}
@@ -395,13 +395,13 @@ function AdminProductsPage() {
 
 function SummaryCard({ label, value, dotClassName }) {
   return (
-    <article className="rounded-lg border border-border bg-white p-4 shadow-[0_1px_4px_rgba(15,24,32,0.05)]">
+    <article className="rounded-lg border border-border bg-surface p-4 shadow-[0_1px_4px_rgba(15,24,32,0.05)]">
       <p className="text-xs font-semibold uppercase tracking-[0.08em] text-text-soft">
         {label}
       </p>
 
       <div className="mt-3 flex items-center justify-between">
-        <p className="text-2xl font-extrabold text-primary-950">{value}</p>
+        <p className="text-2xl font-extrabold text-text">{value}</p>
 
         <span className={`h-2.5 w-2.5 rounded-full ${dotClassName}`} />
       </div>
@@ -413,7 +413,7 @@ function ProductImage({ product }) {
   const image = product.images?.[0]?.url;
 
   return (
-    <div className="h-12 w-12 shrink-0 overflow-hidden rounded-md border border-border bg-white">
+    <div className="h-12 w-12 shrink-0 overflow-hidden rounded-md border border-border bg-surface">
       {image ? (
         <img
           src={image}
@@ -421,7 +421,7 @@ function ProductImage({ product }) {
           className="h-full w-full object-contain p-1"
         />
       ) : (
-        <div className="flex h-full items-center justify-center bg-primary-50 text-primary-300">
+        <div className="flex h-full items-center justify-center bg-primary-tint text-text-soft">
           <Package size={18} aria-hidden="true" />
         </div>
       )}
@@ -436,7 +436,7 @@ function ProductPrice({ product }) {
 
   return (
     <div>
-      <p className="font-extrabold text-primary-950">
+      <p className="font-extrabold text-text">
         ₹
         {Number(
           hasDiscount ? product.discountPrice : product.price,
@@ -460,11 +460,11 @@ function StockStatus({ stock, compact = false }) {
     <span
       className={`inline-flex items-center gap-1.5 ${
         compact ? "text-xs" : "text-sm"
-      } font-semibold ${isLowStock ? "text-amber-700" : "text-primary-800"}`}
+      } font-semibold ${isLowStock ? "text-warning" : "text-text"}`}
     >
       <span
         className={`h-2 w-2 rounded-full ${
-          isLowStock ? "bg-amber-500" : "bg-green-600"
+          isLowStock ? "bg-warning" : "bg-success"
         }`}
       />
       {stockValue.toLocaleString("en-IN")} units
@@ -474,12 +474,12 @@ function StockStatus({ stock, compact = false }) {
 
 function ActiveStatus({ active }) {
   return active ? (
-    <span className="inline-flex items-center gap-1.5 rounded-md border border-green-100 bg-green-50 px-2 py-1 text-xs font-bold text-green-700">
+    <span className="inline-flex items-center gap-1.5 rounded-md border border-success-border bg-success-tint px-2 py-1 text-xs font-bold text-success">
       <Check size={13} aria-hidden="true" />
       Active
     </span>
   ) : (
-    <span className="inline-flex items-center gap-1.5 rounded-md border border-border bg-primary-50 px-2 py-1 text-xs font-bold text-text-muted">
+    <span className="inline-flex items-center gap-1.5 rounded-md border border-border bg-primary-tint px-2 py-1 text-xs font-bold text-text-muted">
       <X size={13} aria-hidden="true" />
       Inactive
     </span>
@@ -492,7 +492,7 @@ function MobileStat({ label, value }) {
       <dt className="font-semibold uppercase tracking-[0.08em] text-text-soft">
         {label}
       </dt>
-      <dd className="mt-1 truncate font-bold text-primary-950">{value}</dd>
+      <dd className="mt-1 truncate font-bold text-text">{value}</dd>
     </div>
   );
 }
@@ -500,11 +500,11 @@ function MobileStat({ label, value }) {
 function EmptyProducts({ hasSearch }) {
   return (
     <div className="px-5 py-16 text-center">
-      <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary-50 text-primary-400">
+      <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary-tint text-text-soft">
         <Package size={25} aria-hidden="true" />
       </span>
 
-      <h3 className="mt-4 text-base font-extrabold text-primary-950">
+      <h3 className="mt-4 text-base font-extrabold text-text">
         {hasSearch ? "No matching products" : "No products found"}
       </h3>
 

@@ -42,11 +42,11 @@ function AdminOrdersPage() {
     <div className="space-y-6">
       <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-accent-700">
+          <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-primary">
             Fulfilment management
           </p>
 
-          <h1 className="mt-2 text-2xl font-extrabold tracking-[-0.03em] text-primary-950 sm:text-3xl">
+          <h1 className="mt-2 text-2xl font-extrabold tracking-[-0.03em] text-text sm:text-3xl">
             Orders
           </h1>
 
@@ -55,13 +55,13 @@ function AdminOrdersPage() {
           </p>
         </div>
 
-        <span className="inline-flex w-fit items-center gap-2 rounded-md border border-border bg-white px-3 py-2 text-sm text-text-muted">
+        <span className="inline-flex w-fit items-center gap-2 rounded-md border border-border bg-surface px-3 py-2 text-sm text-text-muted">
           <ShoppingBag
             size={16}
-            className="text-accent-700"
+            className="text-primary"
             aria-hidden="true"
           />
-          <strong className="font-extrabold text-primary-950">
+          <strong className="font-extrabold text-text">
             {orderList.length}
           </strong>{" "}
           {orderList.length === 1 ? "order" : "orders"}
@@ -91,10 +91,10 @@ function AdminOrdersPage() {
         />
       </section>
 
-      <section className="overflow-hidden rounded-lg border border-border bg-white shadow-[0_1px_4px_rgba(15,24,32,0.06)]">
+      <section className="overflow-hidden rounded-lg border border-border bg-surface shadow-[0_1px_4px_rgba(15,24,32,0.06)]">
         <div className="flex items-center justify-between gap-4 border-b border-border bg-surface-subtle px-5 py-4">
           <div>
-            <h2 className="text-lg font-extrabold text-primary-950">
+            <h2 className="text-lg font-extrabold text-text">
               Order list
             </h2>
 
@@ -108,7 +108,7 @@ function AdminOrdersPage() {
           <>
             <div className="hidden overflow-x-auto md:block">
               <table className="w-full min-w-[900px] text-left text-sm">
-                <thead className="border-b border-border bg-white">
+                <thead className="border-b border-border bg-surface">
                   <tr className="text-xs font-bold uppercase tracking-[0.08em] text-text-soft">
                     <th className="px-5 py-3.5">Order</th>
                     <th className="px-5 py-3.5">Customer</th>
@@ -124,12 +124,12 @@ function AdminOrdersPage() {
                   {orderList.map((order) => (
                     <tr
                       key={order._id}
-                      className="transition hover:bg-primary-50/50"
+                      className="transition hover:bg-primary-tint/50"
                     >
                       <td className="px-5 py-4">
                         <Link
                           to={`/admin/orders/${order._id}`}
-                          className="font-mono text-xs font-bold text-accent-700 hover:text-accent-800 hover:underline"
+                          className="font-mono text-xs font-bold text-primary hover:text-primary-hover hover:underline"
                         >
                           #{order._id.slice(-8).toUpperCase()}
                         </Link>
@@ -137,12 +137,12 @@ function AdminOrdersPage() {
 
                       <td className="px-5 py-4">
                         <div className="flex items-center gap-3">
-                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-primary-100 text-xs font-extrabold text-primary-700">
+                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-surface-subtle text-xs font-extrabold text-text-muted">
                             {getInitial(order.user?.name)}
                           </span>
 
                           <div className="min-w-0">
-                            <p className="truncate font-extrabold text-primary-950">
+                            <p className="truncate font-extrabold text-text">
                               {order.user?.name || "Deleted user"}
                             </p>
 
@@ -157,7 +157,7 @@ function AdminOrdersPage() {
                         {formatDate(order.createdAt)}
                       </td>
 
-                      <td className="px-5 py-4 font-extrabold text-primary-950">
+                      <td className="px-5 py-4 font-extrabold text-text">
                         {formatCurrency(order.totalPrice)}
                       </td>
 
@@ -176,7 +176,7 @@ function AdminOrdersPage() {
                       <td className="px-5 py-4 text-right">
                         <Link
                           to={`/admin/orders/${order._id}`}
-                          className="inline-flex min-h-[38px] items-center justify-center gap-2 rounded-md border border-border-strong bg-white px-3 text-xs font-bold text-primary-900 transition hover:bg-primary-50"
+                          className="inline-flex min-h-[38px] items-center justify-center gap-2 rounded-md border border-border-strong bg-surface px-3 text-xs font-bold text-text transition hover:bg-primary-tint"
                         >
                           <Eye size={15} aria-hidden="true" />
                           View
@@ -195,12 +195,12 @@ function AdminOrdersPage() {
                     <div className="min-w-0">
                       <Link
                         to={`/admin/orders/${order._id}`}
-                        className="font-mono text-xs font-bold text-accent-700 hover:underline"
+                        className="font-mono text-xs font-bold text-primary hover:underline"
                       >
                         #{order._id.slice(-8).toUpperCase()}
                       </Link>
 
-                      <h3 className="mt-1 truncate font-extrabold text-primary-950">
+                      <h3 className="mt-1 truncate font-extrabold text-text">
                         {order.user?.name || "Deleted user"}
                       </h3>
 
@@ -209,7 +209,7 @@ function AdminOrdersPage() {
                       </p>
                     </div>
 
-                    <p className="shrink-0 text-base font-extrabold text-primary-950">
+                    <p className="shrink-0 text-base font-extrabold text-text">
                       {formatCurrency(order.totalPrice)}
                     </p>
                   </div>
@@ -226,7 +226,7 @@ function AdminOrdersPage() {
 
                   <Link
                     to={`/admin/orders/${order._id}`}
-                    className="mt-4 inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-md border border-border-strong bg-white text-sm font-bold text-primary-900 transition hover:bg-primary-50"
+                    className="mt-4 inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-md border border-border-strong bg-surface text-sm font-bold text-text transition hover:bg-primary-tint"
                   >
                     View order
                     <ArrowRight size={16} aria-hidden="true" />
@@ -251,13 +251,13 @@ function SummaryCard({
   description,
 }) {
   const toneClasses = {
-    default: "bg-primary-50 text-primary-700",
-    warning: "bg-amber-50 text-amber-700",
-    success: "bg-green-50 text-green-700",
+    default: "bg-primary-tint text-text-muted",
+    warning: "bg-warning-tint text-warning",
+    success: "bg-success-tint text-success",
   };
 
   return (
-    <article className="rounded-lg border border-border bg-white p-4 shadow-[0_1px_4px_rgba(15,24,32,0.05)]">
+    <article className="rounded-lg border border-border bg-surface p-4 shadow-[0_1px_4px_rgba(15,24,32,0.05)]">
       <div className="flex items-center gap-3">
         <span
           className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-md ${toneClasses[tone]}`}
@@ -270,7 +270,7 @@ function SummaryCard({
             {label}
           </p>
 
-          <p className="mt-1 text-xl font-extrabold text-primary-950">
+          <p className="mt-1 text-xl font-extrabold text-text">
             {value}
           </p>
 
@@ -288,11 +288,11 @@ function SummaryCard({
 function EmptyOrders() {
   return (
     <div className="px-5 py-16 text-center">
-      <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary-50 text-primary-400">
+      <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary-tint text-text-soft">
         <ShoppingBag size={25} aria-hidden="true" />
       </span>
 
-      <h3 className="mt-4 text-base font-extrabold text-primary-950">
+      <h3 className="mt-4 text-base font-extrabold text-text">
         No orders recorded
       </h3>
 

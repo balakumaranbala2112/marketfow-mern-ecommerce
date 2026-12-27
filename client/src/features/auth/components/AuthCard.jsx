@@ -1,30 +1,30 @@
 function AuthCard({ icon: Icon, iconTone = "primary", title, subtitle, children, footer }) {
   const iconTones = {
-    primary: "bg-primary-50 text-primary-600",
-    amber: "bg-amber-50 text-amber-600",
+    primary: "bg-primary-tint text-primary",
+    amber: "bg-warning-tint text-warning",
   };
 
   return (
-    <main className="flex min-h-[80vh] items-center justify-center px-4 py-12 sm:px-6">
+    <main className="flex min-h-[80vh] items-center justify-center bg-background px-4 py-12 sm:px-6">
       <div className="animate-fade-in w-full max-w-md">
-        <div className="rounded-2xl border border-gray-200 bg-white p-8 shadow-xl shadow-gray-900/5 sm:p-10">
-          <div className="mb-8">
+        <div className="rounded-xl border border-border bg-surface p-6 shadow-xs sm:p-8">
+          <div className="mb-6">
             {Icon ? (
               <div
-                className={`mb-5 flex h-12 w-12 items-center justify-center rounded-xl ${iconTones[iconTone] || iconTones.primary}`}
+                className={`mb-4 flex size-11 items-center justify-center rounded-lg ${iconTones[iconTone] || iconTones.primary}`}
               >
-                <Icon className="h-6 w-6" />
+                <Icon className="size-5" />
               </div>
             ) : null}
-            <h1 className="text-2xl font-bold tracking-tight text-gray-900">{title}</h1>
+            <h1 className="text-2xl font-semibold tracking-tight text-text">{title}</h1>
             {subtitle ? (
-              <p className="mt-2 text-sm text-gray-500">{subtitle}</p>
+              <p className="mt-1.5 text-sm text-text-muted">{subtitle}</p>
             ) : null}
           </div>
 
           {children}
 
-          {footer ? <div className="mt-8">{footer}</div> : null}
+          {footer ? <div className="mt-6">{footer}</div> : null}
         </div>
       </div>
     </main>

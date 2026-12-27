@@ -210,7 +210,7 @@ function AdminProductFormPage() {
     <div className="mx-auto max-w-[1100px] space-y-6">
       <Link
         to={routePaths.adminProducts}
-        className="inline-flex items-center gap-1.5 text-sm font-bold text-accent-700 transition hover:text-accent-800 hover:underline"
+        className="inline-flex items-center gap-1.5 text-sm font-bold text-primary transition hover:text-primary-hover hover:underline"
       >
         <ArrowLeft size={16} aria-hidden="true" />
         Back to products
@@ -218,11 +218,11 @@ function AdminProductFormPage() {
 
       <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-accent-700">
+          <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-primary">
             Catalog management
           </p>
 
-          <h1 className="mt-2 text-2xl font-extrabold tracking-[-0.03em] text-primary-950 sm:text-3xl">
+          <h1 className="mt-2 text-2xl font-extrabold tracking-[-0.03em] text-text sm:text-3xl">
             {isEdit ? "Edit product" : "Create product"}
           </h1>
 
@@ -233,8 +233,8 @@ function AdminProductFormPage() {
           </p>
         </div>
 
-        <span className="inline-flex w-fit items-center gap-2 rounded-md border border-border bg-white px-3 py-2 text-sm font-semibold text-primary-800">
-          <Package size={16} className="text-accent-700" aria-hidden="true" />
+        <span className="inline-flex w-fit items-center gap-2 rounded-md border border-border bg-surface px-3 py-2 text-sm font-semibold text-text">
+          <Package size={16} className="text-primary" aria-hidden="true" />
           {isEdit ? "Editing existing product" : "New catalog item"}
         </span>
       </header>
@@ -462,7 +462,7 @@ function AdminProductFormPage() {
                   alt: "",
                 })
               }
-              className="inline-flex min-h-[38px] items-center gap-2 rounded-md border border-border-strong bg-white px-3 text-xs font-bold text-primary-900 transition hover:bg-primary-50"
+              className="inline-flex min-h-[38px] items-center gap-2 rounded-md border border-border-strong bg-surface px-3 text-xs font-bold text-text transition hover:bg-primary-tint"
             >
               <Plus size={15} aria-hidden="true" />
               Add image
@@ -476,10 +476,10 @@ function AdminProductFormPage() {
                 className="rounded-md border border-border bg-surface-subtle p-4"
               >
                 <div className="flex items-center justify-between gap-3">
-                  <p className="text-sm font-extrabold text-primary-950">
+                  <p className="text-sm font-extrabold text-text">
                     Image {index + 1}
                     {index === 0 && (
-                      <span className="ml-2 rounded bg-accent-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.08em] text-accent-800">
+                      <span className="ml-2 rounded bg-primary-tint px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.08em] text-primary-hover">
                         Primary
                       </span>
                     )}
@@ -489,7 +489,7 @@ function AdminProductFormPage() {
                     <button
                       type="button"
                       onClick={() => removeImage(index)}
-                      className="flex h-9 w-9 items-center justify-center rounded-md border border-red-200 bg-red-50 text-red-600 transition hover:bg-red-100"
+                      className="flex h-9 w-9 items-center justify-center rounded-md border border-danger-border bg-danger-tint text-danger transition hover:bg-danger-tint"
                       aria-label={`Remove image ${index + 1}`}
                     >
                       <Trash2 size={15} aria-hidden="true" />
@@ -557,7 +557,7 @@ function AdminProductFormPage() {
                   value: "",
                 })
               }
-              className="inline-flex min-h-[38px] items-center gap-2 rounded-md border border-border-strong bg-white px-3 text-xs font-bold text-primary-900 transition hover:bg-primary-50"
+              className="inline-flex min-h-[38px] items-center gap-2 rounded-md border border-border-strong bg-surface px-3 text-xs font-bold text-text transition hover:bg-primary-tint"
             >
               <Plus size={15} aria-hidden="true" />
               Add specification
@@ -610,7 +610,7 @@ function AdminProductFormPage() {
                   <button
                     type="button"
                     onClick={() => removeSpecification(index)}
-                    className="mt-auto flex h-10 w-full items-center justify-center rounded-md border border-red-200 bg-red-50 text-red-600 transition hover:bg-red-100 md:w-10"
+                    className="mt-auto flex h-10 w-full items-center justify-center rounded-md border border-danger-border bg-danger-tint text-danger transition hover:bg-danger-tint md:w-10"
                     aria-label={`Remove specification ${index + 1}`}
                   >
                     <Trash2 size={15} aria-hidden="true" />
@@ -622,11 +622,11 @@ function AdminProductFormPage() {
             <div className="rounded-md border border-dashed border-border-strong px-4 py-8 text-center">
               <Settings2
                 size={24}
-                className="mx-auto text-primary-300"
+                className="mx-auto text-text-soft"
                 aria-hidden="true"
               />
 
-              <p className="mt-3 text-sm font-extrabold text-primary-950">
+              <p className="mt-3 text-sm font-extrabold text-text">
                 No specifications added
               </p>
 
@@ -657,11 +657,11 @@ function AdminProductFormPage() {
           </div>
         </FormSection>
 
-        <div className="sticky bottom-0 z-20 -mx-4 border-t border-border bg-white/95 px-4 py-4 backdrop-blur-sm sm:mx-0 sm:rounded-lg sm:border sm:shadow-[0_6px_20px_rgba(15,24,32,0.08)]">
+        <div className="sticky bottom-0 z-20 -mx-4 border-t border-border bg-surface/95 px-4 py-4 backdrop-blur-sm sm:mx-0 sm:rounded-lg sm:border sm:shadow-[0_6px_20px_rgba(15,24,32,0.08)]">
           <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
             <Link
               to={routePaths.adminProducts}
-              className="inline-flex min-h-[46px] items-center justify-center rounded-md border border-border-strong bg-white px-5 text-sm font-semibold text-primary-900 transition hover:bg-primary-50"
+              className="inline-flex min-h-[46px] items-center justify-center rounded-md border border-border-strong bg-surface px-5 text-sm font-semibold text-text transition hover:bg-primary-tint"
             >
               Cancel
             </Link>
@@ -669,7 +669,7 @@ function AdminProductFormPage() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md border border-accent-600 bg-accent-400 px-6 text-sm font-extrabold text-primary-950 transition hover:bg-accent-300 disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md border border-primary bg-primary text-primary-foreground px-6 text-sm font-extrabold text-text transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isSubmitting ? (
                 <>
@@ -696,15 +696,15 @@ function AdminProductFormPage() {
 
 function FormSection({ title, description, icon: Icon, action, children }) {
   return (
-    <section className="overflow-hidden rounded-lg border border-border bg-white shadow-[0_1px_4px_rgba(15,24,32,0.06)]">
+    <section className="overflow-hidden rounded-lg border border-border bg-surface shadow-[0_1px_4px_rgba(15,24,32,0.06)]">
       <div className="flex flex-col gap-4 border-b border-border bg-surface-subtle px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-primary-950 text-accent-300">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-primary text-primary">
             <Icon size={18} aria-hidden="true" />
           </span>
 
           <div>
-            <h2 className="text-lg font-extrabold text-primary-950">{title}</h2>
+            <h2 className="text-lg font-extrabold text-text">{title}</h2>
 
             <p className="mt-1 text-xs leading-5 text-text-muted">
               {description}
@@ -724,7 +724,7 @@ function Field({ id, label, error, optional = false, children }) {
   return (
     <div>
       <div className="mb-1.5 flex items-center justify-between gap-3">
-        <label htmlFor={id} className="text-sm font-semibold text-primary-950">
+        <label htmlFor={id} className="text-sm font-semibold text-text">
           {label}
         </label>
 
@@ -734,7 +734,7 @@ function Field({ id, label, error, optional = false, children }) {
       {children}
 
       {error && (
-        <p className="mt-1.5 text-xs font-medium text-red-600" role="alert">
+        <p className="mt-1.5 text-xs font-medium text-danger" role="alert">
           {error}
         </p>
       )}
@@ -745,7 +745,7 @@ function Field({ id, label, error, optional = false, children }) {
 function MoneyInput({ id, placeholder, register, error }) {
   return (
     <div className="relative">
-      <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm font-semibold text-primary-600">
+      <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm font-semibold text-text-muted">
         ₹
       </span>
 
@@ -766,14 +766,14 @@ function ToggleField({ title, description, register }) {
   return (
     <label className="flex min-h-[72px] cursor-pointer items-center justify-between gap-4 rounded-md border border-border bg-surface-subtle px-4 py-3">
       <div>
-        <p className="text-sm font-extrabold text-primary-950">{title}</p>
+        <p className="text-sm font-extrabold text-text">{title}</p>
 
         <p className="mt-1 text-xs leading-5 text-text-muted">{description}</p>
       </div>
 
       <input
         type="checkbox"
-        className="h-4 w-4 shrink-0 rounded border-border-strong accent-accent-500"
+        className="h-4 w-4 shrink-0 rounded border-border-strong accent-primary"
         {...register}
       />
     </label>
@@ -781,18 +781,18 @@ function ToggleField({ title, description, register }) {
 }
 
 function getInputClasses(hasError) {
-  return `min-h-[44px] w-full rounded-md border bg-white px-3.5 text-sm text-text outline-none placeholder:text-text-soft ${
+  return `min-h-[44px] w-full rounded-md border bg-surface px-3.5 text-sm text-text outline-none placeholder:text-text-soft ${
     hasError
-      ? "border-red-500 focus:border-red-500 focus:shadow-[0_0_0_3px_rgba(220,38,38,0.12)]"
-      : "border-border-strong focus:border-accent-500 focus:shadow-[0_0_0_3px_rgba(245,154,0,0.16)]"
+      ? "border-danger focus:border-danger focus:shadow-[0_0_0_3px_rgba(220,38,38,0.12)]"
+      : "border-border-strong focus:border-primary focus:ring-2 focus:ring-primary/20"
   }`;
 }
 
 function getTextareaClasses(hasError) {
-  return `w-full resize-y rounded-md border bg-white px-3.5 py-3 text-sm leading-6 text-text outline-none placeholder:text-text-soft ${
+  return `w-full resize-y rounded-md border bg-surface px-3.5 py-3 text-sm leading-6 text-text outline-none placeholder:text-text-soft ${
     hasError
-      ? "border-red-500 focus:border-red-500 focus:shadow-[0_0_0_3px_rgba(220,38,38,0.12)]"
-      : "border-border-strong focus:border-accent-500 focus:shadow-[0_0_0_3px_rgba(245,154,0,0.16)]"
+      ? "border-danger focus:border-danger focus:shadow-[0_0_0_3px_rgba(220,38,38,0.12)]"
+      : "border-border-strong focus:border-primary focus:ring-2 focus:ring-primary/20"
   }`;
 }
 

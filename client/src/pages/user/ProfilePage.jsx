@@ -43,7 +43,7 @@ function ProfilePage() {
 
   if (isLoading) {
     return (
-      <main className="min-h-[65vh] bg-surface-muted">
+      <main className="min-h-[65vh] bg-background">
         <div className="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 lg:px-8">
           <PageLoader />
         </div>
@@ -112,14 +112,14 @@ function ProfilePage() {
   }
 
   return (
-    <main className="min-h-screen bg-surface-muted">
-      <section className="border-b border-border bg-white">
+    <main className="min-h-screen bg-background">
+      <section className="border-b border-border bg-surface">
         <div className="mx-auto max-w-[1200px] px-4 py-7 sm:px-6 sm:py-9 lg:px-8">
-          <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-accent-700">
+          <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-primary">
             Account settings
           </p>
 
-          <h1 className="mt-2 text-3xl font-extrabold tracking-[-0.035em] text-primary-950 sm:text-4xl">
+          <h1 className="mt-2 text-3xl font-extrabold tracking-[-0.035em] text-text sm:text-4xl">
             Your profile
           </h1>
 
@@ -131,7 +131,7 @@ function ProfilePage() {
       </section>
 
       <div className="mx-auto max-w-[1200px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-        <section className="overflow-hidden rounded-lg border border-border bg-white shadow-[0_2px_8px_rgba(15,24,32,0.07)]">
+        <section className="overflow-hidden rounded-lg border border-border bg-surface shadow-[0_2px_8px_rgba(15,24,32,0.07)]">
           <div className="flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
             <div className="flex min-w-0 items-center gap-4">
               <div className="relative shrink-0">
@@ -142,13 +142,13 @@ function ProfilePage() {
                     className="h-20 w-20 rounded-full border border-border object-cover sm:h-24 sm:w-24"
                   />
                 ) : (
-                  <div className="flex h-20 w-20 items-center justify-center rounded-full border border-border bg-primary-100 text-2xl font-extrabold text-primary-700 sm:h-24 sm:w-24 sm:text-3xl">
+                  <div className="flex h-20 w-20 items-center justify-center rounded-full border border-border bg-surface-subtle text-2xl font-extrabold text-text-muted sm:h-24 sm:w-24 sm:text-3xl">
                     {getInitial(profile?.name)}
                   </div>
                 )}
 
                 {uploadAvatarMutation.isPending && (
-                  <div className="absolute inset-0 flex items-center justify-center rounded-full bg-primary-950/55 text-white">
+                  <div className="absolute inset-0 flex items-center justify-center rounded-full bg-primary/55 text-white">
                     <LoaderCircle
                       size={22}
                       className="animate-spin"
@@ -159,7 +159,7 @@ function ProfilePage() {
               </div>
 
               <div className="min-w-0">
-                <h2 className="truncate text-xl font-extrabold tracking-[-0.02em] text-primary-950 sm:text-2xl">
+                <h2 className="truncate text-xl font-extrabold tracking-[-0.02em] text-text sm:text-2xl">
                   {profile?.name || "MarketFlow customer"}
                 </h2>
 
@@ -167,7 +167,7 @@ function ProfilePage() {
                   {profile?.email}
                 </p>
 
-                <span className="mt-2 inline-flex items-center gap-1.5 rounded-md border border-green-100 bg-green-50 px-2.5 py-1 text-xs font-bold text-green-700">
+                <span className="mt-2 inline-flex items-center gap-1.5 rounded-md border border-success-border bg-success-tint px-2.5 py-1 text-xs font-bold text-success">
                   <CheckCircle2 size={14} aria-hidden="true" />
                   Active account
                 </span>
@@ -176,7 +176,7 @@ function ProfilePage() {
 
             <div className="grid grid-cols-2 gap-2 sm:flex">
               <label
-                className={`inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-md border border-accent-600 bg-accent-400 px-4 text-sm font-bold text-primary-950 transition hover:bg-accent-300 ${
+                className={`inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-md border border-primary bg-primary text-primary-foreground px-4 text-sm font-bold text-text transition hover:bg-primary-hover ${
                   uploadAvatarMutation.isPending
                     ? "pointer-events-none opacity-60"
                     : ""
@@ -199,7 +199,7 @@ function ProfilePage() {
                 disabled={
                   !profile?.avatar?.url || deleteAvatarMutation.isPending
                 }
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md border border-border-strong bg-white px-4 text-sm font-semibold text-red-600 transition hover:border-red-300 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-45"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md border border-border-strong bg-surface px-4 text-sm font-semibold text-danger transition hover:border-danger-border hover:bg-danger-tint disabled:cursor-not-allowed disabled:opacity-45"
               >
                 {deleteAvatarMutation.isPending ? (
                   <LoaderCircle
@@ -219,7 +219,7 @@ function ProfilePage() {
         <div className="mt-6 grid gap-6 md:grid-cols-[220px_minmax(0,1fr)] lg:gap-8">
           <aside>
             <nav
-              className="grid grid-cols-2 gap-2 rounded-lg border border-border bg-white p-2 shadow-[0_1px_4px_rgba(15,24,32,0.05)] md:grid-cols-1"
+              className="grid grid-cols-2 gap-2 rounded-lg border border-border bg-surface p-2 shadow-[0_1px_4px_rgba(15,24,32,0.05)] md:grid-cols-1"
               aria-label="Profile settings"
             >
               <NavigationButton
@@ -243,7 +243,7 @@ function ProfilePage() {
               <div className="flex items-start gap-2.5">
                 <ShieldCheck
                   size={17}
-                  className="mt-0.5 shrink-0 text-green-700"
+                  className="mt-0.5 shrink-0 text-success"
                   aria-hidden="true"
                 />
 
@@ -284,16 +284,16 @@ function NavigationButton({ active, icon: Icon, title, description, onClick }) {
       onClick={onClick}
       className={`flex min-h-[64px] items-center gap-3 rounded-md px-3 py-2.5 text-left transition ${
         active
-          ? "bg-primary-950 text-white"
-          : "text-primary-800 hover:bg-primary-50 hover:text-primary-950"
+          ? "bg-primary text-white"
+          : "text-text hover:bg-primary-tint hover:text-text"
       }`}
       aria-current={active ? "page" : undefined}
     >
       <span
         className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-md ${
           active
-            ? "bg-white/10 text-accent-300"
-            : "bg-primary-50 text-primary-700"
+            ? "bg-surface/10 text-primary"
+            : "bg-primary-tint text-text-muted"
         }`}
       >
         <Icon size={17} aria-hidden="true" />
@@ -304,7 +304,7 @@ function NavigationButton({ active, icon: Icon, title, description, onClick }) {
 
         <span
           className={`mt-0.5 hidden truncate text-xs md:block ${
-            active ? "text-primary-300" : "text-text-soft"
+            active ? "text-text-soft" : "text-text-soft"
           }`}
         >
           {description}
@@ -348,7 +348,7 @@ function ProfileForm({ profile, updateMutation, setUser, addToast }) {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="rounded-lg border border-border bg-white shadow-[0_1px_4px_rgba(15,24,32,0.06)]"
+      className="rounded-lg border border-border bg-surface shadow-[0_1px_4px_rgba(15,24,32,0.06)]"
       noValidate
     >
       <FormHeader
@@ -413,7 +413,7 @@ function ProfileForm({ profile, updateMutation, setUser, addToast }) {
             value={profile?.email || ""}
             disabled
             readOnly
-            className={`${getInputClasses(false)} cursor-not-allowed bg-primary-50 text-text-muted`}
+            className={`${getInputClasses(false)} cursor-not-allowed bg-primary-tint text-text-muted`}
           />
         </Field>
 
@@ -429,7 +429,7 @@ function ProfileForm({ profile, updateMutation, setUser, addToast }) {
         <button
           type="submit"
           disabled={updateMutation.isPending || !isDirty}
-          className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-md border border-accent-600 bg-accent-400 px-5 text-sm font-extrabold text-primary-950 transition hover:bg-accent-300 disabled:cursor-not-allowed disabled:border-border disabled:bg-primary-100 disabled:text-primary-500 sm:w-auto"
+          className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-md border border-primary bg-primary text-primary-foreground px-5 text-sm font-extrabold text-text transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:border-border disabled:bg-surface-subtle disabled:text-text-muted sm:w-auto"
         >
           {updateMutation.isPending ? (
             <>
@@ -513,7 +513,7 @@ function PasswordForm({ changePasswordMutation, setAuth, addToast }) {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="rounded-lg border border-border bg-white shadow-[0_1px_4px_rgba(15,24,32,0.06)]"
+      className="rounded-lg border border-border bg-surface shadow-[0_1px_4px_rgba(15,24,32,0.06)]"
       noValidate
     >
       <FormHeader
@@ -572,7 +572,7 @@ function PasswordForm({ changePasswordMutation, setAuth, addToast }) {
         <div className="flex items-start gap-2.5 rounded-md border border-border bg-surface-subtle px-3.5 py-3">
           <ShieldCheck
             size={17}
-            className="mt-0.5 shrink-0 text-green-700"
+            className="mt-0.5 shrink-0 text-success"
             aria-hidden="true"
           />
 
@@ -587,7 +587,7 @@ function PasswordForm({ changePasswordMutation, setAuth, addToast }) {
         <button
           type="submit"
           disabled={changePasswordMutation.isPending}
-          className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-md border border-primary-950 bg-primary-950 px-5 text-sm font-bold text-white transition hover:bg-primary-800 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+          className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-md border border-primary bg-primary px-5 text-sm font-bold text-white transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
         >
           {changePasswordMutation.isPending ? (
             <>
@@ -610,7 +610,7 @@ function PasswordForm({ changePasswordMutation, setAuth, addToast }) {
 function FormHeader({ title, description }) {
   return (
     <div className="border-b border-border px-5 py-4 sm:px-6">
-      <h2 className="text-lg font-extrabold tracking-[-0.02em] text-primary-950">
+      <h2 className="text-lg font-extrabold tracking-[-0.02em] text-text">
         {title}
       </h2>
 
@@ -631,7 +631,7 @@ function Field({ id, label, icon: Icon, error, optional = false, children }) {
   return (
     <div>
       <div className="mb-1.5 flex items-center justify-between gap-4">
-        <label htmlFor={id} className="text-sm font-semibold text-primary-950">
+        <label htmlFor={id} className="text-sm font-semibold text-text">
           {label}
         </label>
 
@@ -643,7 +643,7 @@ function Field({ id, label, icon: Icon, error, optional = false, children }) {
       <div className="relative">
         <Icon
           size={17}
-          className="pointer-events-none absolute left-3.5 top-1/2 z-10 -translate-y-1/2 text-primary-500"
+          className="pointer-events-none absolute left-3.5 top-1/2 z-10 -translate-y-1/2 text-text-muted"
           aria-hidden="true"
         />
 
@@ -651,7 +651,7 @@ function Field({ id, label, icon: Icon, error, optional = false, children }) {
       </div>
 
       {error && (
-        <p className="mt-1.5 text-xs font-medium text-red-600" role="alert">
+        <p className="mt-1.5 text-xs font-medium text-danger" role="alert">
           {error}
         </p>
       )}
@@ -682,7 +682,7 @@ function PasswordField({
       <button
         type="button"
         onClick={onToggle}
-        className="absolute right-1.5 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-md text-primary-500 transition hover:bg-primary-50 hover:text-primary-900"
+        className="absolute right-1.5 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-md text-text-muted transition hover:bg-primary-tint hover:text-text"
         aria-label={visible ? `Hide ${label}` : `Show ${label}`}
         aria-pressed={visible}
       >
@@ -701,7 +701,7 @@ function PasswordRequirement({ text }) {
     <div className="flex items-center gap-2 rounded-md border border-border bg-surface-subtle px-3 py-2.5">
       <CheckCircle2
         size={15}
-        className="shrink-0 text-green-700"
+        className="shrink-0 text-success"
         aria-hidden="true"
       />
 
@@ -711,10 +711,10 @@ function PasswordRequirement({ text }) {
 }
 
 function getInputClasses(hasError) {
-  return `min-h-[46px] w-full rounded-md border bg-white py-2.5 pl-10 pr-3 text-sm text-text outline-none placeholder:text-text-soft ${
+  return `min-h-[46px] w-full rounded-md border bg-surface py-2.5 pl-10 pr-3 text-sm text-text outline-none placeholder:text-text-soft ${
     hasError
-      ? "border-red-500 focus:border-red-500 focus:shadow-[0_0_0_3px_rgba(220,38,38,0.12)]"
-      : "border-border-strong focus:border-accent-500 focus:shadow-[0_0_0_3px_rgba(245,154,0,0.16)]"
+      ? "border-danger focus:border-danger focus:shadow-[0_0_0_3px_rgba(220,38,38,0.12)]"
+      : "border-border-strong focus:border-primary focus:ring-2 focus:ring-primary/20"
   }`;
 }
 

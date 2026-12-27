@@ -1,25 +1,24 @@
 import { CheckCircle2, AlertCircle, Info, X } from "lucide-react";
-
 import useToastStore from "../../stores/toastStore.js";
 
 const toastConfig = {
   success: {
     icon: CheckCircle2,
-    wrapper: "border-emerald-200 bg-emerald-50",
-    iconClass: "text-emerald-700",
-    progress: "bg-emerald-600",
+    wrapper: "border-success-border bg-surface",
+    iconClass: "bg-success-tint text-success",
+    progress: "bg-success",
   },
   error: {
     icon: AlertCircle,
-    wrapper: "border-red-200 bg-red-50",
-    iconClass: "text-red-600",
-    progress: "bg-red-600",
+    wrapper: "border-danger-border bg-surface",
+    iconClass: "bg-danger-tint text-danger",
+    progress: "bg-danger",
   },
   info: {
     icon: Info,
-    wrapper: "border-primary-200 bg-primary-50",
-    iconClass: "text-primary-700",
-    progress: "bg-primary-700",
+    wrapper: "border-border bg-surface",
+    iconClass: "bg-primary-tint text-primary",
+    progress: "bg-primary",
   },
 };
 
@@ -31,7 +30,7 @@ function Toast() {
 
   return (
     <div
-      className="fixed inset-x-4 top-4 z-[100] flex flex-col gap-3 sm:left-auto sm:right-5 sm:w-[390px]"
+      className="fixed inset-x-4 top-4 z-50 flex flex-col gap-3 sm:left-auto sm:right-5 sm:w-[380px]"
       aria-live="polite"
     >
       {toasts.map((toast) => {
@@ -41,33 +40,33 @@ function Toast() {
         return (
           <article
             key={toast.id}
-            className={`animate-slide-in-right overflow-hidden rounded-xl border bg-surface shadow-lg ${config.wrapper}`}
+            className={`animate-slide-in-right overflow-hidden rounded-xl border shadow-lg ${config.wrapper}`}
             role="status"
           >
             <div className="flex items-start gap-3 px-4 py-3.5">
               <span
-                className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface ${config.iconClass}`}
+                className={`mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg ${config.iconClass}`}
               >
-                <Icon size={17} strokeWidth={2.3} />
+                <Icon className="size-4" strokeWidth={2.2} />
               </span>
 
-              <p className="flex-1 pt-1 text-sm font-semibold leading-5 text-primary-950">
+              <p className="flex-1 pt-0.5 text-sm font-medium leading-5 text-text">
                 {toast.message}
               </p>
 
               <button
                 type="button"
                 onClick={() => removeToast(toast.id)}
-                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-text-muted transition hover:bg-primary-950/5 hover:text-primary-950"
+                className="flex size-7 shrink-0 items-center justify-center rounded-md text-text-muted transition hover:bg-surface-subtle hover:text-text"
                 aria-label="Close notification"
               >
-                <X size={16} />
+                <X className="size-4" />
               </button>
             </div>
 
-            <div className="h-1 bg-primary-950/5">
+            <div className="h-0.5 bg-surface-subtle">
               <div
-                className={`h-full animate-toast-progress rounded-r-full ${config.progress}`}
+                className={`h-full animate-toast-progress ${config.progress}`}
               />
             </div>
           </article>

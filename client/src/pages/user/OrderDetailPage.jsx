@@ -23,7 +23,7 @@ function OrderDetailPage() {
 
   if (isLoading) {
     return (
-      <main className="min-h-[65vh] bg-surface-muted">
+      <main className="min-h-[65vh] bg-background">
         <div className="mx-auto max-w-[1440px] px-4 py-20 sm:px-6 lg:px-8">
           <PageLoader />
         </div>
@@ -33,13 +33,13 @@ function OrderDetailPage() {
 
   if (!order) {
     return (
-      <main className="flex min-h-[70vh] items-center justify-center bg-surface-muted px-4 py-12">
-        <div className="w-full max-w-md rounded-lg border border-border bg-white p-8 text-center shadow-[0_2px_8px_rgba(15,24,32,0.08)]">
-          <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary-50 text-primary-400">
+      <main className="flex min-h-[70vh] items-center justify-center bg-background px-4 py-12">
+        <div className="w-full max-w-md rounded-lg border border-border bg-surface p-8 text-center shadow-xs">
+          <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary-tint text-text-soft">
             <Package size={30} strokeWidth={1.6} aria-hidden="true" />
           </span>
 
-          <h1 className="mt-5 text-2xl font-extrabold text-primary-950">
+          <h1 className="mt-5 text-2xl font-extrabold text-text">
             Order not found
           </h1>
 
@@ -49,7 +49,7 @@ function OrderDetailPage() {
 
           <Link
             to={routePaths.orders}
-            className="mt-6 inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md border border-accent-600 bg-accent-400 px-6 text-sm font-bold text-primary-950 transition hover:bg-accent-300"
+            className="mt-6 inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md border border-primary bg-primary text-primary-foreground px-6 text-sm font-bold text-text transition hover:bg-primary-hover"
           >
             <ArrowLeft size={16} aria-hidden="true" />
             Back to orders
@@ -64,12 +64,12 @@ function OrderDetailPage() {
   const orderItems = order.orderItems || [];
 
   return (
-    <main className="min-h-screen bg-surface-muted">
-      <section className="border-b border-border bg-white">
+    <main className="min-h-screen bg-background">
+      <section className="border-b border-border bg-surface">
         <div className="mx-auto max-w-[1200px] px-4 py-5 sm:px-6 lg:px-8">
           <Link
             to={routePaths.orders}
-            className="inline-flex items-center gap-1.5 text-sm font-bold text-accent-700 transition hover:text-accent-800 hover:underline"
+            className="inline-flex items-center gap-1.5 text-sm font-bold text-primary transition hover:text-primary-hover hover:underline"
           >
             <ArrowLeft size={16} aria-hidden="true" />
             Back to orders
@@ -77,11 +77,11 @@ function OrderDetailPage() {
 
           <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div>
-              <p className="text-xs font-extrabold uppercase tracking-[0.12em] text-accent-700">
+              <p className="text-xs font-extrabold uppercase tracking-[0.12em] text-primary">
                 Order details
               </p>
 
-              <h1 className="mt-2 text-2xl font-extrabold tracking-[-0.03em] text-primary-950 sm:text-3xl">
+              <h1 className="mt-2 text-2xl font-extrabold tracking-[-0.03em] text-text sm:text-3xl">
                 Order #{orderNumber}
               </h1>
 
@@ -105,7 +105,7 @@ function OrderDetailPage() {
       </section>
 
       <div className="mx-auto max-w-[1200px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-        <section className="rounded-lg border border-border bg-white p-4 shadow-[0_1px_4px_rgba(15,24,32,0.06)] sm:p-5">
+        <section className="rounded-lg border border-border bg-surface p-4 shadow-[0_1px_4px_rgba(15,24,32,0.06)] sm:p-5">
           <div className="grid gap-4 sm:grid-cols-3">
             <StatusSummary
               icon={Package}
@@ -133,10 +133,10 @@ function OrderDetailPage() {
 
         <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
           <section className="min-w-0">
-            <div className="rounded-lg border border-border bg-white shadow-[0_1px_4px_rgba(15,24,32,0.06)]">
+            <div className="rounded-lg border border-border bg-surface shadow-[0_1px_4px_rgba(15,24,32,0.06)]">
               <div className="border-b border-border px-4 py-4 sm:px-5">
                 <div className="flex items-center justify-between gap-4">
-                  <h2 className="text-lg font-extrabold text-primary-950">
+                  <h2 className="text-lg font-extrabold text-text">
                     Order items
                   </h2>
 
@@ -156,8 +156,8 @@ function OrderDetailPage() {
           </section>
 
           <aside className="space-y-5 lg:sticky lg:top-6 lg:self-start">
-            <section className="rounded-lg border border-border bg-white p-5 shadow-[0_2px_8px_rgba(15,24,32,0.07)]">
-              <h2 className="text-lg font-extrabold text-primary-950">
+            <section className="rounded-lg border border-border bg-surface p-5 shadow-[0_2px_8px_rgba(15,24,32,0.07)]">
+              <h2 className="text-lg font-extrabold text-text">
                 Price details
               </h2>
 
@@ -175,7 +175,7 @@ function OrderDetailPage() {
                     value={`−₹${Number(order.discountPrice).toLocaleString(
                       "en-IN",
                     )}`}
-                    valueClassName="text-green-700"
+                    valueClassName="text-success"
                   />
                 )}
 
@@ -190,7 +190,7 @@ function OrderDetailPage() {
                   }
                   valueClassName={
                     Number(order.shippingPrice) === 0
-                      ? "text-green-700"
+                      ? "text-success"
                       : undefined
                   }
                 />
@@ -198,32 +198,32 @@ function OrderDetailPage() {
 
               <div className="mt-5 border-t border-border pt-4">
                 <div className="flex items-baseline justify-between gap-4">
-                  <span className="text-base font-extrabold text-primary-950">
+                  <span className="text-base font-extrabold text-text">
                     Total
                   </span>
 
-                  <span className="text-2xl font-extrabold tracking-[-0.03em] text-primary-950">
+                  <span className="text-2xl font-extrabold tracking-[-0.03em] text-text">
                     ₹{Number(order.totalPrice || 0).toLocaleString("en-IN")}
                   </span>
                 </div>
               </div>
             </section>
 
-            <section className="rounded-lg border border-border bg-white p-5 shadow-[0_1px_4px_rgba(15,24,32,0.06)]">
+            <section className="rounded-lg border border-border bg-surface p-5 shadow-[0_1px_4px_rgba(15,24,32,0.06)]">
               <div className="flex items-center gap-2">
                 <MapPin
                   size={17}
-                  className="text-accent-700"
+                  className="text-primary"
                   aria-hidden="true"
                 />
 
-                <h2 className="text-base font-extrabold text-primary-950">
+                <h2 className="text-base font-extrabold text-text">
                   Shipping address
                 </h2>
               </div>
 
               <address className="mt-4 not-italic text-sm leading-6 text-text-muted">
-                <p className="font-extrabold text-primary-950">
+                <p className="font-extrabold text-text">
                   {address?.fullName || "Name unavailable"}
                 </p>
 
@@ -241,22 +241,22 @@ function OrderDetailPage() {
                 {address?.country && <p>{address.country}</p>}
 
                 {address?.phone && (
-                  <p className="mt-2 font-semibold text-primary-900">
+                  <p className="mt-2 font-semibold text-text">
                     {address.phone}
                   </p>
                 )}
               </address>
             </section>
 
-            <section className="rounded-lg border border-border bg-white p-5 shadow-[0_1px_4px_rgba(15,24,32,0.06)]">
+            <section className="rounded-lg border border-border bg-surface p-5 shadow-[0_1px_4px_rgba(15,24,32,0.06)]">
               <div className="flex items-center gap-2">
                 <CreditCard
                   size={17}
-                  className="text-accent-700"
+                  className="text-primary"
                   aria-hidden="true"
                 />
 
-                <h2 className="text-base font-extrabold text-primary-950">
+                <h2 className="text-base font-extrabold text-text">
                   Payment
                 </h2>
               </div>
@@ -265,7 +265,7 @@ function OrderDetailPage() {
                 <div className="flex items-start justify-between gap-4">
                   <dt className="text-text-muted">Method</dt>
 
-                  <dd className="text-right font-bold text-primary-950">
+                  <dd className="text-right font-bold text-text">
                     {formatPaymentMethod(order.paymentMethod)}
                   </dd>
                 </div>
@@ -284,7 +284,7 @@ function OrderDetailPage() {
                   <div className="flex items-start justify-between gap-4">
                     <dt className="text-text-muted">Paid on</dt>
 
-                    <dd className="text-right font-semibold text-primary-950">
+                    <dd className="text-right font-semibold text-text">
                       {formatLongDate(order.paidAt)}
                     </dd>
                   </div>
@@ -295,7 +295,7 @@ function OrderDetailPage() {
             <div className="flex items-start gap-2.5 rounded-lg border border-border bg-surface-subtle px-4 py-3.5">
               <ShieldCheck
                 size={17}
-                className="mt-0.5 shrink-0 text-green-700"
+                className="mt-0.5 shrink-0 text-success"
                 aria-hidden="true"
               />
 
@@ -314,7 +314,7 @@ function OrderDetailPage() {
 function OrderItem({ item }) {
   return (
     <article className="grid grid-cols-[72px_minmax(0,1fr)] gap-4 p-4 sm:grid-cols-[88px_minmax(0,1fr)_auto] sm:p-5">
-      <div className="h-18 w-18 overflow-hidden rounded-md border border-border bg-white sm:h-22 sm:w-22">
+      <div className="h-18 w-18 overflow-hidden rounded-md border border-border bg-surface sm:h-22 sm:w-22">
         {item.image ? (
           <img
             src={item.image}
@@ -322,14 +322,14 @@ function OrderItem({ item }) {
             className="h-full w-full object-contain p-1.5"
           />
         ) : (
-          <div className="flex h-full items-center justify-center bg-primary-50 text-primary-300">
+          <div className="flex h-full items-center justify-center bg-primary-tint text-text-soft">
             <ShoppingBag size={25} strokeWidth={1.4} aria-hidden="true" />
           </div>
         )}
       </div>
 
       <div className="min-w-0">
-        <h3 className="line-clamp-2 text-sm font-extrabold leading-6 text-primary-950">
+        <h3 className="line-clamp-2 text-sm font-extrabold leading-6 text-text">
           {item.name}
         </h3>
 
@@ -344,7 +344,7 @@ function OrderItem({ item }) {
           Item total
         </span>
 
-        <p className="text-base font-extrabold text-primary-950">
+        <p className="text-base font-extrabold text-text">
           ₹{Number(item.subtotal || 0).toLocaleString("en-IN")}
         </p>
       </div>
@@ -355,7 +355,7 @@ function OrderItem({ item }) {
 function StatusSummary({ icon: Icon, label, value }) {
   return (
     <div className="flex items-start gap-3 rounded-md border border-border bg-surface-subtle px-4 py-3.5">
-      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-accent-700">
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-surface text-primary">
         <Icon size={17} aria-hidden="true" />
       </span>
 
@@ -364,13 +364,13 @@ function StatusSummary({ icon: Icon, label, value }) {
           {label}
         </p>
 
-        <p className="mt-1 text-sm font-extrabold text-primary-950">{value}</p>
+        <p className="mt-1 text-sm font-extrabold text-text">{value}</p>
       </div>
     </div>
   );
 }
 
-function PriceRow({ label, value, valueClassName = "text-primary-950" }) {
+function PriceRow({ label, value, valueClassName = "text-text" }) {
   return (
     <div className="flex items-start justify-between gap-4">
       <dt className="text-text-muted">{label}</dt>

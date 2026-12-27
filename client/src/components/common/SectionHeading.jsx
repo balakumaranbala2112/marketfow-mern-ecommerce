@@ -3,9 +3,9 @@ import { ArrowRight } from "lucide-react";
 
 function SectionHeading({ title, subtitle, linkText, linkTo }) {
   return (
-    <div className="mb-7 flex items-end justify-between gap-4">
+    <div className="mb-6 flex items-end justify-between gap-4">
       <div>
-        <h2 className="text-xl font-bold tracking-tight text-primary-950 sm:text-2xl">
+        <h2 className="text-xl font-semibold tracking-tight text-text sm:text-2xl">
           {title}
         </h2>
         {subtitle ? (
@@ -15,13 +15,10 @@ function SectionHeading({ title, subtitle, linkText, linkTo }) {
       {linkText && linkTo ? (
         <Link
           to={linkTo}
-          className="group flex shrink-0 items-center gap-1.5 text-sm font-semibold text-accent-700 hover:text-accent-800"
+          className="group flex shrink-0 items-center gap-1.5 text-sm font-medium text-primary hover:text-primary-hover"
         >
           {linkText}
-          <ArrowRight
-            size={15}
-            className="transition-transform group-hover:translate-x-0.5"
-          />
+          <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
         </Link>
       ) : null}
     </div>

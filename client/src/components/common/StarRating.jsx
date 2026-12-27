@@ -12,12 +12,13 @@ function StarRating({ rating = 0, maxStars = 5, size = 16, interactive = false, 
           disabled={!interactive}
           onClick={() => interactive && onChange?.(star)}
           className={`${interactive ? "cursor-pointer hover:scale-110" : "cursor-default"} transition-transform`}
+          aria-label={interactive ? `Rate ${star} stars` : undefined}
         >
           <Star
             size={size}
             className={
               star <= rating
-                ? "fill-accent-400 text-accent-400"
+                ? "fill-warning text-warning"
                 : "fill-none text-border-strong"
             }
           />

@@ -48,7 +48,7 @@ function CartPage() {
 
   if (isLoading) {
     return (
-      <main className="min-h-[65vh] bg-surface-muted">
+      <main className="min-h-[65vh] bg-background">
         <div className="mx-auto max-w-[1440px] px-4 py-20 sm:px-6 lg:px-8">
           <PageLoader />
         </div>
@@ -60,9 +60,9 @@ function CartPage() {
 
   if (items.length === 0) {
     return (
-      <main className="min-h-[70vh] bg-surface-muted">
+      <main className="min-h-[70vh] bg-background">
         <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-8">
-          <div className="rounded-lg border border-border bg-white py-8 shadow-[0_2px_8px_rgba(15,24,32,0.06)]">
+          <div className="rounded-lg border border-border bg-surface py-8 shadow-xs">
             <EmptyState
               icon={ShoppingBag}
               title="Your cart is empty"
@@ -203,16 +203,16 @@ function CartPage() {
   }
 
   return (
-    <main className="min-h-screen bg-surface-muted">
-      <section className="border-b border-border bg-white">
+    <main className="min-h-screen bg-background">
+      <section className="border-b border-border bg-surface">
         <div className="mx-auto max-w-[1440px] px-4 py-7 sm:px-6 sm:py-9 lg:px-8">
           <div className="flex items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-accent-700">
+              <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-primary">
                 Shopping cart
               </p>
 
-              <h1 className="mt-2 text-3xl font-extrabold tracking-[-0.035em] text-primary-950 sm:text-4xl">
+              <h1 className="mt-2 text-3xl font-extrabold tracking-[-0.035em] text-text sm:text-4xl">
                 Review your cart
               </h1>
 
@@ -225,7 +225,7 @@ function CartPage() {
             <button
               type="button"
               onClick={() => setConfirmClear(true)}
-              className="shrink-0 rounded-md px-2 py-2 text-xs font-bold text-red-600 transition hover:bg-red-50 hover:text-red-700 sm:text-sm"
+              className="shrink-0 rounded-md px-2 py-2 text-xs font-bold text-danger transition hover:bg-danger-tint hover:text-danger sm:text-sm"
             >
               Clear cart
             </button>
@@ -249,7 +249,7 @@ function CartPage() {
 
             <Link
               to={routePaths.products}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-border-strong bg-white px-4 text-sm font-semibold text-primary-900 transition hover:bg-primary-50"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-border-strong bg-surface px-4 text-sm font-semibold text-text transition hover:bg-primary-tint"
             >
               Continue shopping
               <ArrowRight size={16} aria-hidden="true" />
@@ -257,8 +257,8 @@ function CartPage() {
           </div>
 
           <aside className="h-fit lg:sticky lg:top-6">
-            <div className="rounded-lg border border-border bg-white p-5 shadow-[0_2px_8px_rgba(15,24,32,0.08)] sm:p-6">
-              <h2 className="text-xl font-extrabold tracking-[-0.02em] text-primary-950">
+            <div className="rounded-lg border border-border bg-surface p-5 shadow-xs sm:p-6">
+              <h2 className="text-xl font-extrabold tracking-[-0.02em] text-text">
                 Order summary
               </h2>
 
@@ -267,22 +267,22 @@ function CartPage() {
                   <div className="flex items-start gap-2.5">
                     <Truck
                       size={17}
-                      className="mt-0.5 shrink-0 text-primary-700"
+                      className="mt-0.5 shrink-0 text-text-muted"
                       aria-hidden="true"
                     />
 
                     <p className="text-xs leading-5 text-text-muted">
                       Add{" "}
-                      <strong className="font-extrabold text-primary-950">
+                      <strong className="font-extrabold text-text">
                         ₹{amountUntilFreeShipping.toLocaleString("en-IN")}
                       </strong>{" "}
                       more to reach the current free-shipping threshold.
                     </p>
                   </div>
 
-                  <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-primary-100">
+                  <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-surface-subtle">
                     <div
-                      className="h-full rounded-full bg-accent-500 transition-all"
+                      className="h-full rounded-full bg-primary transition-all"
                       style={{
                         width: `${Math.min(
                           100,
@@ -293,14 +293,14 @@ function CartPage() {
                   </div>
                 </div>
               ) : (
-                <div className="mt-5 flex items-start gap-2.5 rounded-md border border-green-100 bg-green-50 px-3.5 py-3">
+                <div className="mt-5 flex items-start gap-2.5 rounded-md border border-success-border bg-success-tint px-3.5 py-3">
                   <Truck
                     size={17}
-                    className="mt-0.5 shrink-0 text-green-700"
+                    className="mt-0.5 shrink-0 text-success"
                     aria-hidden="true"
                   />
 
-                  <p className="text-xs font-semibold leading-5 text-green-700">
+                  <p className="text-xs font-semibold leading-5 text-success">
                     This cart qualifies for the current free-shipping rule.
                   </p>
                 </div>
@@ -318,7 +318,7 @@ function CartPage() {
                   <SummaryRow
                     label="Discount"
                     value={`−₹${discountAmount.toLocaleString("en-IN")}`}
-                    valueClassName="text-green-700"
+                    valueClassName="text-success"
                   />
                 )}
 
@@ -330,18 +330,18 @@ function CartPage() {
                       : `₹${shippingFee.toLocaleString("en-IN")}`
                   }
                   valueClassName={
-                    shippingFee === 0 ? "text-green-700" : undefined
+                    shippingFee === 0 ? "text-success" : undefined
                   }
                 />
               </dl>
 
               <div className="mt-5 border-t border-border pt-4">
                 <div className="flex items-baseline justify-between gap-4">
-                  <span className="text-base font-extrabold text-primary-950">
+                  <span className="text-base font-extrabold text-text">
                     Total
                   </span>
 
-                  <span className="text-2xl font-extrabold tracking-[-0.03em] text-primary-950">
+                  <span className="text-2xl font-extrabold tracking-[-0.03em] text-text">
                     ₹{payableTotal.toLocaleString("en-IN")}
                   </span>
                 </div>
@@ -352,20 +352,20 @@ function CartPage() {
               </div>
 
               {cart.coupon ? (
-                <div className="mt-5 flex items-center justify-between gap-3 rounded-md border border-accent-300 bg-accent-50 px-3.5 py-3">
+                <div className="mt-5 flex items-center justify-between gap-3 rounded-md border border-primary/30 bg-primary-tint px-3.5 py-3">
                   <div className="flex min-w-0 items-center gap-2">
                     <Tag
                       size={16}
-                      className="shrink-0 text-accent-700"
+                      className="shrink-0 text-primary"
                       aria-hidden="true"
                     />
 
                     <div className="min-w-0">
-                      <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-accent-800">
+                      <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-primary-hover">
                         Coupon applied
                       </p>
 
-                      <p className="truncate text-sm font-extrabold text-primary-950">
+                      <p className="truncate text-sm font-extrabold text-text">
                         {cart.coupon.code}
                       </p>
                     </div>
@@ -375,7 +375,7 @@ function CartPage() {
                     type="button"
                     onClick={handleRemoveCoupon}
                     disabled={removeCouponMutation.isPending}
-                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-primary-600 transition hover:bg-white hover:text-red-600 disabled:opacity-50"
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-text-muted transition hover:bg-surface hover:text-danger disabled:opacity-50"
                     aria-label={`Remove coupon ${cart.coupon.code}`}
                   >
                     {removeCouponMutation.isPending ? (
@@ -393,7 +393,7 @@ function CartPage() {
                 <form onSubmit={handleApplyCoupon} className="mt-5">
                   <label
                     htmlFor="cart-coupon-code"
-                    className="text-sm font-bold text-primary-950"
+                    className="text-sm font-bold text-text"
                   >
                     Coupon code
                   </label>
@@ -406,7 +406,7 @@ function CartPage() {
                       onChange={(event) => setCouponCode(event.target.value)}
                       placeholder="Enter code"
                       autoComplete="off"
-                      className="min-h-[44px] min-w-0 flex-1 rounded-md border border-border-strong bg-white px-3 text-sm uppercase text-text outline-none placeholder:normal-case placeholder:text-text-soft focus:border-accent-500 focus:shadow-[0_0_0_3px_rgba(245,154,0,0.16)]"
+                      className="min-h-[44px] min-w-0 flex-1 rounded-md border border-border-strong bg-surface px-3 text-sm uppercase text-text outline-none placeholder:normal-case placeholder:text-text-soft focus:border-primary focus:ring-2 focus:ring-primary/20"
                     />
 
                     <button
@@ -414,7 +414,7 @@ function CartPage() {
                       disabled={
                         applyCouponMutation.isPending || !couponCode.trim()
                       }
-                      className="inline-flex min-h-[44px] min-w-[76px] items-center justify-center rounded-md border border-primary-950 bg-primary-950 px-4 text-sm font-bold text-white transition hover:bg-primary-800 disabled:cursor-not-allowed disabled:opacity-50"
+                      className="inline-flex min-h-[44px] min-w-[76px] items-center justify-center rounded-md border border-primary bg-primary px-4 text-sm font-bold text-white transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       {applyCouponMutation.isPending ? (
                         <LoaderCircle
@@ -432,7 +432,7 @@ function CartPage() {
 
               <Link
                 to={routePaths.checkout}
-                className="mt-5 inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-md border border-accent-600 bg-accent-400 px-5 text-sm font-extrabold text-primary-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] transition hover:bg-accent-300"
+                className="mt-5 inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-md border border-primary bg-primary text-primary-foreground px-5 text-sm font-extrabold text-text shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] transition hover:bg-primary-hover"
               >
                 Proceed to checkout
                 <ArrowRight size={17} aria-hidden="true" />
@@ -441,7 +441,7 @@ function CartPage() {
               <div className="mt-5 flex items-start gap-2.5 rounded-md border border-border bg-surface-subtle px-3.5 py-3">
                 <ShieldCheck
                   size={17}
-                  className="mt-0.5 shrink-0 text-green-700"
+                  className="mt-0.5 shrink-0 text-success"
                   aria-hidden="true"
                 />
 
@@ -486,11 +486,11 @@ function CartItem({
     !Number.isFinite(productStock) || item.quantity < productStock;
 
   return (
-    <article className="rounded-lg border border-border bg-white p-4 shadow-[0_1px_4px_rgba(15,24,32,0.06)] sm:p-5">
+    <article className="rounded-lg border border-border bg-surface p-4 shadow-[0_1px_4px_rgba(15,24,32,0.06)] sm:p-5">
       <div className="grid grid-cols-[88px_minmax(0,1fr)] gap-4 sm:grid-cols-[112px_minmax(0,1fr)_auto]">
         <Link
           to={`/products/${productId}`}
-          className="h-22 w-22 overflow-hidden rounded-md border border-border bg-white sm:h-28 sm:w-28"
+          className="h-22 w-22 overflow-hidden rounded-md border border-border bg-surface sm:h-28 sm:w-28"
           aria-label={`View ${item.name}`}
         >
           {item.image ? (
@@ -500,7 +500,7 @@ function CartItem({
               className="h-full w-full object-contain p-1.5"
             />
           ) : (
-            <div className="flex h-full items-center justify-center bg-primary-50 text-primary-300">
+            <div className="flex h-full items-center justify-center bg-primary-tint text-text-soft">
               <ShoppingBag size={28} strokeWidth={1.4} aria-hidden="true" />
             </div>
           )}
@@ -509,7 +509,7 @@ function CartItem({
         <div className="min-w-0">
           <Link
             to={`/products/${productId}`}
-            className="line-clamp-2 text-sm font-extrabold leading-6 text-primary-950 transition hover:text-accent-700 hover:underline sm:text-base"
+            className="line-clamp-2 text-sm font-extrabold leading-6 text-text transition hover:text-primary hover:underline sm:text-base"
           >
             {item.name}
           </Link>
@@ -519,21 +519,21 @@ function CartItem({
           </p>
 
           <div className="mt-4 flex flex-wrap items-center gap-3">
-            <div className="inline-flex min-h-[40px] items-center rounded-md border border-border-strong bg-white">
+            <div className="inline-flex min-h-[40px] items-center rounded-md border border-border-strong bg-surface">
               <button
                 type="button"
                 onClick={() =>
                   onQuantityChange(item._id, Math.max(1, item.quantity - 1))
                 }
                 disabled={isUpdating || item.quantity <= 1}
-                className="flex h-9 w-9 items-center justify-center text-primary-700 transition hover:bg-primary-50 disabled:cursor-not-allowed disabled:opacity-35"
+                className="flex h-9 w-9 items-center justify-center text-text-muted transition hover:bg-primary-tint disabled:cursor-not-allowed disabled:opacity-35"
                 aria-label={`Decrease quantity of ${item.name}`}
               >
                 <Minus size={15} aria-hidden="true" />
               </button>
 
               <span
-                className="min-w-10 border-x border-border px-2 text-center text-xs font-extrabold text-primary-950"
+                className="min-w-10 border-x border-border px-2 text-center text-xs font-extrabold text-text"
                 aria-live="polite"
               >
                 {item.quantity}
@@ -543,7 +543,7 @@ function CartItem({
                 type="button"
                 onClick={() => onQuantityChange(item._id, item.quantity + 1)}
                 disabled={isUpdating || !canIncrease}
-                className="flex h-9 w-9 items-center justify-center text-primary-700 transition hover:bg-primary-50 disabled:cursor-not-allowed disabled:opacity-35"
+                className="flex h-9 w-9 items-center justify-center text-text-muted transition hover:bg-primary-tint disabled:cursor-not-allowed disabled:opacity-35"
                 aria-label={`Increase quantity of ${item.name}`}
               >
                 <Plus size={15} aria-hidden="true" />
@@ -554,7 +554,7 @@ function CartItem({
               type="button"
               onClick={() => onRemove(item._id)}
               disabled={isRemoving}
-              className="inline-flex min-h-9 items-center gap-1.5 rounded-md px-2.5 text-xs font-bold text-red-600 transition hover:bg-red-50 hover:text-red-700 disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-md px-2.5 text-xs font-bold text-danger transition hover:bg-danger-tint hover:text-danger disabled:cursor-not-allowed disabled:opacity-50"
             >
               {isRemoving ? (
                 <LoaderCircle
@@ -575,7 +575,7 @@ function CartItem({
             Item total
           </span>
 
-          <p className="text-base font-extrabold text-primary-950">
+          <p className="text-base font-extrabold text-text">
             ₹{Number(item.subtotal || 0).toLocaleString("en-IN")}
           </p>
         </div>
@@ -584,7 +584,7 @@ function CartItem({
   );
 }
 
-function SummaryRow({ label, value, valueClassName = "text-primary-950" }) {
+function SummaryRow({ label, value, valueClassName = "text-text" }) {
   return (
     <div className="flex items-start justify-between gap-4">
       <dt className="text-text-muted">{label}</dt>

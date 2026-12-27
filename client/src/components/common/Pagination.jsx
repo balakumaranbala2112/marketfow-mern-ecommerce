@@ -1,4 +1,5 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { Button } from "@/components/ui/button.jsx";
 
 function Pagination({ currentPage, totalPages, onPageChange }) {
   if (totalPages <= 1) return null;
@@ -17,82 +18,75 @@ function Pagination({ currentPage, totalPages, onPageChange }) {
     pages.push(i);
   }
 
-  const btnBase =
-    "flex h-10 w-10 items-center justify-center rounded-lg text-sm font-medium transition-all duration-200";
-
   return (
-    <div className="flex flex-col items-center gap-4">
+    <div className="flex flex-col items-center gap-3">
       <div className="flex items-center gap-1.5">
-        {/* Previous */}
-        <button
+        <Button
           type="button"
+          variant="outline"
+          size="icon"
           aria-label="Previous page"
           onClick={() => onPageChange(currentPage - 1)}
           disabled={currentPage <= 1}
-          className={`${btnBase} border border-border bg-surface text-text-muted hover:bg-primary-50 hover:text-primary-950 disabled:cursor-not-allowed disabled:opacity-40`}
         >
-          <ChevronLeft size={16} />
-        </button>
+          <ChevronLeft className="size-4" />
+        </Button>
 
-        {/* First page + dots */}
         {start > 1 && (
           <>
-            <button
+            <Button
               type="button"
+              variant="outline"
+              size="icon"
               onClick={() => onPageChange(1)}
-              className={`${btnBase} border border-border bg-surface text-text-muted hover:bg-primary-50 hover:text-primary-950`}
             >
               1
-            </button>
-            {start > 2 && <span className="px-1 text-sm text-text-soft">…</span>}
+            </Button>
+            {start > 2 && <span className="px-1 text-sm text-text-soft">...</span>}
           </>
         )}
 
-        {/* Page buttons */}
         {pages.map((page) => (
-          <button
+          <Button
             type="button"
             key={page}
+            variant={page === currentPage ? "primary" : "outline"}
+            size="icon"
             onClick={() => onPageChange(page)}
-            className={`${btnBase} ${
-              page === currentPage
-                ? "bg-primary-950 text-white"
-                : "border border-border bg-surface text-text-muted hover:bg-primary-50 hover:text-primary-950"
-            }`}
           >
             {page}
-          </button>
+          </Button>
         ))}
 
-        {/* Dots + last page */}
         {end < totalPages && (
           <>
             {end < totalPages - 1 && (
-              <span className="px-1 text-sm text-text-soft">…</span>
+              <span className="px-1 text-sm text-text-soft">...</span>
             )}
-            <button
+            <Button
               type="button"
+              variant="outline"
+              size="icon"
               onClick={() => onPageChange(totalPages)}
-              className={`${btnBase} border border-border bg-surface text-text-muted hover:bg-primary-50 hover:text-primary-950`}
             >
               {totalPages}
-            </button>
+            </Button>
           </>
         )}
 
-        {/* Next */}
-        <button
+        <Button
           type="button"
+          variant="outline"
+          size="icon"
           aria-label="Next page"
           onClick={() => onPageChange(currentPage + 1)}
           disabled={currentPage >= totalPages}
-          className={`${btnBase} border border-border bg-surface text-text-muted hover:bg-primary-50 hover:text-primary-950 disabled:cursor-not-allowed disabled:opacity-40`}
         >
-          <ChevronRight size={16} />
-        </button>
+          <ChevronRight className="size-4" />
+        </Button>
       </div>
 
-      <p className="text-xs text-text-soft">
+      <p className="text-xs text-text-muted">
         Page {currentPage} of {totalPages}
       </p>
     </div>
