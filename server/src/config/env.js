@@ -110,6 +110,8 @@ const env = {
 
   mongo: {
     uri: process.env.MONGO_URI,
+    tlsCAFile: process.env.MONGO_TLS_CA_FILE || "",
+    retryWrites: process.env.MONGO_RETRY_WRITES !== "false",
   },
 
   auth: {
@@ -150,6 +152,12 @@ const env = {
   },
 
   security: {
+    trustProxyHops:
+      process.env.TRUST_PROXY_HOPS !== undefined
+        ? Number(process.env.TRUST_PROXY_HOPS)
+        : nodeEnv === "production"
+          ? 2
+          : 1,
     corsAllowedOrigins: parseAllowedOrigins(
       process.env.CORS_ALLOWED_ORIGINS || process.env.CLIENT_URL,
     ),

@@ -1,161 +1,157 @@
-# MarketFlow Deployment Guide (Linux + Docker Compose + HTTPS)
+# MarketFlow AWS Deployment Guide (`ap-south-1`)
 
-This guide covers deploying MarketFlow on an Ubuntu/Debian Linux server using Docker Compose, with a custom domain and HTTPS terminated by Caddy (or Nginx + Certbot) on the host.
-
----
-
-## 1. Prerequisites
-
-- Linux server (Ubuntu 22.04/24.04 or Debian 12) with Docker Engine and Docker Compose plugin (`docker compose version`).
-- DNS `A` record pointing your domain (e.g. `shop.example.com`) to the server's public IPv4 address.
+Production architecture on AWS (`ap-south-1`):
+- **Frontend**: Vite static build in a private **S3** bucket, served by **CloudFront** (Origin Access Control + CloudFront Function for SPA routing).
+- **API**: Multi-stage non-root Docker image in **ECR**, running on **ECS Fargate** in private subnets across 2 Availability Zones behind an **ALB**.
+- **Database**: **Amazon DocumentDB 5.0** in private subnets with TLS (`global-bundle.pem`) and `retryWrites=false`.
+- **Routing & Security**: Single domain via **Route 53**, **ACM** certificates (`ap-south-1` for ALB, `us-east-1` for CloudFront), **Secrets Manager**, **CloudWatch Logs**, and **GitHub Actions OIDC** (no stored AWS keys).
 
 ---
 
-## 2. Firewall Ports (`ufw`)
+## 1. Architecture & Design Notes
 
-Allow only SSH, HTTP, and HTTPS on the server. MongoDB (`27017`) and the Express API (`5000`) stay private inside Docker networks.
+- **DocumentDB compatibility**: All Mongoose indexes (single, compound, unique, sparse) and aggregations (`$match`, `$group`, `$avg`, `$sum`, `$regex`) are compatible with DocumentDB 5.0. Connections enforce `MONGO_TLS_CA_FILE=/app/certs/global-bundle.pem` and `MONGO_RETRY_WRITES=false`.
+- **Proxy (`trust proxy`)**: `TRUST_PROXY_HOPS=2` in production trusts **CloudFront + ALB** (2 hops) so `req.ip` and `express-rate-limit` evaluate the real client IP.
+- **Multi-task trade-off**:
+  - `cleanupExpiredOnlineOrders()` atomically claims each expired order in MongoDB/DocumentDB (`findOneAndUpdate`), so running multiple ECS tasks is safe.
+  - `express-rate-limit` uses **in-memory** storage per ECS task (`N` tasks = `N * max` effective requests per window). Add a shared ElastiCache Redis store (`rate-limit-redis`) if strict global counting across tasks is required.
+- **ALB origin lock**: The ALB listens on HTTPS (`443`) only, restricts ingress to the AWS CloudFront managed prefix list, and drops requests missing the `X-Origin-Verify` header injected by CloudFront.
+
+---
+
+## 2. Provision Infrastructure with Terraform
 
 ```bash
-sudo ufw allow 22/tcp
-sudo ufw allow 80/tcp
-sudo ufw allow 443/tcp
-sudo ufw enable
-sudo ufw status
+cd infra
+terraform init
+terraform plan \
+  -var="domain_name=shop.example.com" \
+  -var="route53_zone_id=Z1234567890ABC" \
+  -var="github_repo=your-org/marketfow-mern-ecommerce"
+terraform apply \
+  -var="domain_name=shop.example.com" \
+  -var="route53_zone_id=Z1234567890ABC" \
+  -var="github_repo=your-org/marketfow-mern-ecommerce"
 ```
 
----
-
-## 3. Clone & Configure Environment Variables
+Capture the non-secret Terraform outputs:
 
 ```bash
-git clone <your-repo-url> marketflow
-cd marketflow
-cp .env.example .env
-chmod 600 .env
-nano .env
-```
-
-### Required Environment Variables in `.env`
-
-| Variable | Example / Requirement | Purpose |
-|---|---|---|
-| `MONGO_ROOT_USER` | `rootadmin` | MongoDB root username |
-| `MONGO_ROOT_PASSWORD` | Strong random password | MongoDB root password |
-| `MONGO_APP_USER` | `marketflow_app` | Application DB user (created by `mongo-init/01-create-user.js`) |
-| `MONGO_APP_PASSWORD` | Strong random password | Application DB password |
-| `CLIENT_PORT` | `127.0.0.1:8080` | Binds client container to localhost when host proxy handles `80`/`443` (omit or set `80` for direct HTTP) |
-| `NODE_ENV` | `production` | Enables production security & proxy trust |
-| `PORT` | `5000` | Internal Express port |
-| `CLIENT_URL` | `https://shop.example.com` | Public frontend URL (used in reset emails and CORS) |
-| `CORS_ALLOWED_ORIGINS` | `https://shop.example.com` | Comma-separated allowed CORS origins |
-| `JWT_ACCESS_SECRET` | Random 32+ character string (`openssl rand -hex 32`) | Signs JWT access tokens (server exits if `< 32` chars) |
-| `JWT_ACCESS_EXPIRES_IN` | `1d` | JWT expiration |
-| `BCRYPT_SALT_ROUNDS` | `12` | Password hashing cost (`>= 10`) |
-| `API_DOCS_ENABLED` | `false` | Keep `false` in production (or `true` to expose `/api-docs`) |
-
-Optional integrations (enable when ready):
-- **Razorpay**: `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_CURRENCY=INR`, `RAZORPAY_WEBHOOK_SECRET`
-- **Cloudinary**: `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`
-- **Email (SMTP)**: `EMAIL_ENABLED=true`, `EMAIL_HOST`, `EMAIL_PORT=587`, `EMAIL_SECURE=false`, `EMAIL_USER`, `EMAIL_PASS`, `EMAIL_FROM_NAME`, `EMAIL_FROM_ADDRESS`
-
----
-
-## 4. Build & Start Containers
-
-```bash
-docker compose up --build -d
-docker compose ps
-```
-
-Verify all three services (`mongo`, `server`, `client`) are `Up` and `healthy`:
-
-```bash
-docker compose logs --tail=50 server
-curl -fsS http://127.0.0.1:8080/api/v1/products > /dev/null && echo "API proxy OK"
+terraform output
 ```
 
 ---
 
-## 5. Enable HTTPS with Domain (Caddy on Host)
+## 3. Populate Secrets Manager
 
-Install Caddy on the host (`sudo apt install -y caddy`) and set `/etc/caddy/Caddyfile`:
-
-```caddy
-shop.example.com {
-    encode gzip
-    reverse_proxy 127.0.0.1:8080
-}
-```
-
-Reload Caddy to automatically provision and renew TLS certificates via Let's Encrypt:
+Terraform generates `MONGO_URI` and `JWT_ACCESS_SECRET` automatically. Update optional third-party keys (Razorpay, Cloudinary, SMTP) in AWS Secrets Manager without storing secrets in code or Terraform outputs:
 
 ```bash
-sudo systemctl reload caddy
-curl -fsS https://shop.example.com/health
-```
+aws secretsmanager get-secret-value \
+  --region ap-south-1 \
+  --secret-id marketflow-production-app-secrets \
+  --query SecretString --output text > /tmp/app-secrets.json
 
-*(If using Nginx + Certbot on the host instead, proxy `location /` to `http://127.0.0.1:8080` and run `sudo certbot --nginx -d shop.example.com`.)*
+# Edit /tmp/app-secrets.json with RAZORPAY_*, CLOUDINARY_*, EMAIL_* values, then push:
+aws secretsmanager put-secret-value \
+  --region ap-south-1 \
+  --secret-id marketflow-production-app-secrets \
+  --secret-string file:///tmp/app-secrets.json
 
----
-
-## 6. Seed Demo Accounts Inside the Container
-
-`seed:demo` safely creates/updates `demo.customer@marketflow.com` and `demo.admin@marketflow.com` (`isDemo: true`) without deleting existing data:
-
-```bash
-docker compose exec server npm run seed:demo
-```
-
-To seed an initial non-demo admin (requires `SEED_ADMIN_PASSWORD` in `.env` or inline):
-
-```bash
-docker compose exec -e SEED_ADMIN_PASSWORD='StrongAdminPassword123!' server npm run seed:admin
-```
-
-> **Note:** `npm run seed:fresh` is blocked when `NODE_ENV=production`.
-
----
-
-## 7. Backups & Restore
-
-### Create a Timestamped MongoDB Backup
-
-```bash
-mkdir -p backups
-set -a && source .env && set +a
-docker compose exec -T mongo mongodump \
-  --username "$MONGO_ROOT_USER" \
-  --password "$MONGO_ROOT_PASSWORD" \
-  --authenticationDatabase admin \
-  --db mernapp \
-  --archive --gzip > "backups/mernapp-$(date +%F-%H%M%S).archive.gz"
-```
-
-### Restore from a Backup
-
-```bash
-set -a && source .env && set +a
-docker compose exec -T mongo mongorestore \
-  --username "$MONGO_ROOT_USER" \
-  --password "$MONGO_ROOT_PASSWORD" \
-  --authenticationDatabase admin \
-  --nsInclude "mernapp.*" \
-  --drop \
-  --archive --gzip < backups/mernapp-YYYY-MM-DD-HHMMSS.archive.gz
+rm -f /tmp/app-secrets.json
 ```
 
 ---
 
-## 8. Rollback
+## 4. Initial Build & Deploy (Manual or via GitHub OIDC)
 
-1. Check recent commits and switch back to the previous known-good commit or tag:
+### Option A: GitHub Actions (OIDC)
+Set these repository **Variables** (not secrets) in GitHub (`Settings -> Secrets and variables -> Actions -> Variables`):
+- `AWS_DEPLOY_ROLE_ARN`: `github_actions_role_arn` from `terraform output`
+- `S3_FRONTEND_BUCKET`: `s3_bucket_name` from `terraform output`
+- `CLOUDFRONT_DISTRIBUTION_ID`: `cloudfront_distribution_id` from `terraform output`
+
+Pushing to `main` (or triggering **Deploy MarketFlow to AWS**) builds & pushes the Docker image to ECR, updates the ECS Fargate service, builds the Vite client, syncs to S3, and invalidates CloudFront.
+
+### Option B: Manual CLI Deploy
+
+```bash
+ECR_URL=$(terraform -chdir=infra output -raw ecr_repository_url)
+S3_BUCKET=$(terraform -chdir=infra output -raw s3_bucket_name)
+CF_ID=$(terraform -chdir=infra output -raw cloudfront_distribution_id)
+
+aws ecr get-login-password --region ap-south-1 | \
+  docker login --username AWS --password-stdin "$ECR_URL"
+
+docker build -t "$ECR_URL:latest" ./server
+docker push "$ECR_URL:latest"
+
+aws ecs update-service \
+  --region ap-south-1 \
+  --cluster marketflow-cluster \
+  --service marketflow-api-service \
+  --force-new-deployment
+
+npm ci --prefix client
+npm run build --prefix client
+aws s3 sync client/dist "s3://$S3_BUCKET" --delete
+aws cloudfront create-invalidation --distribution-id "$CF_ID" --paths "/*"
+```
+
+---
+
+## 5. Seed Demo Accounts (One-Off ECS Task)
+
+Run `npm run seed:demo` inside the private VPC using a one-off ECS Fargate task:
+
+```bash
+SUBNETS=$(terraform -chdir=infra output -json private_subnet_ids | jq -r 'join(",")')
+SG_ID=$(terraform -chdir=infra output -raw ecs_security_group_id)
+
+aws ecs run-task \
+  --region ap-south-1 \
+  --cluster marketflow-cluster \
+  --launch-type FARGATE \
+  --task-definition marketflow-api \
+  --network-configuration "awsvpcConfiguration={subnets=[$SUBNETS],securityGroups=[$SG_ID],assignPublicIp=DISABLED}" \
+  --overrides '{"containerOverrides":[{"name":"api","command":["npm","run","seed:demo"]}]}'
+```
+
+---
+
+## 6. Razorpay Webhook Setup
+
+1. Open **Razorpay Dashboard -> Settings -> Webhooks -> Add New Webhook**.
+2. **Webhook URL**: `https://shop.example.com/api/v1/payments/razorpay/webhook`
+3. **Secret**: Use the same `RAZORPAY_WEBHOOK_SECRET` stored in AWS Secrets Manager.
+4. **Active Events**: `payment.captured`, `payment.failed`, `order.paid`.
+
+CloudFront forwards `/api/*` with `CachingDisabled` and `AllViewerExceptHostHeader` (preserving `x-razorpay-signature` and `x-razorpay-event-id`).
+
+---
+
+## 7. Rollback
+
+1. **API rollback**: Point the ECS task definition to the previous ECR image tag (`<previous-sha>`), register a new revision, and update the service:
    ```bash
-   git log -n 5 --oneline
-   git checkout <previous-commit-or-tag>
+   aws ecs update-service --region ap-south-1 --cluster marketflow-cluster --service marketflow-api-service --task-definition marketflow-api:<previous-revision>
    ```
-2. Rebuild and restart the application containers:
+2. **Frontend rollback**: Re-checkout the previous commit, run `npm run build --prefix client`, sync `client/dist` to S3, and invalidate CloudFront (`/*`).
+
+---
+
+## 8. Teardown
+
+1. Empty the S3 bucket (required before Terraform can delete it):
    ```bash
-   docker compose up --build -d
-   docker compose ps
+   S3_BUCKET=$(terraform -chdir=infra output -raw s3_bucket_name)
+   aws s3 rm "s3://$S3_BUCKET" --recursive
    ```
-3. If a database schema/data change also needs reverting, restore the pre-deploy backup using `mongorestore` above.
+2. Disable `deletion_protection` on DocumentDB in `infra/documentdb.tf` (set `deletion_protection = false` and `skip_final_snapshot = true` if you do not want a final snapshot), apply, then destroy:
+   ```bash
+   cd infra
+   terraform destroy \
+     -var="domain_name=shop.example.com" \
+     -var="route53_zone_id=Z1234567890ABC" \
+     -var="github_repo=your-org/marketfow-mern-ecommerce"
+   ```

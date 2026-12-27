@@ -258,24 +258,42 @@ async function cleanupExpiredOnlineOrders() {
         },
       },
     ],
-  });
+  })
+    .select("_id paymentFailureReason")
+    .lean();
 
   const cleanedOrderIds = [];
 
-  for (const order of expiredOrders) {
-    await restoreOrderProductStock(order);
+  for (const candidate of expiredOrders) {
+    // Atomically claim the pending order so concurrent ECS tasks never process it twice.
+    const claimedOrder = await Order.findOneAndUpdate(
+      {
+        _id: candidate._id,
+        paymentMethod: "online",
+        paymentStatus: { $in: ["pending", "failed"] },
+        orderStatus: "pending",
+        stockRestoredAt: null,
+      },
+      {
+        $set: {
+          paymentStatus: "failed",
+          paymentFailureReason:
+            candidate.paymentFailureReason ||
+            "Payment expired before successful verification",
+          orderStatus: "cancelled",
+          cancelledAt: now,
+          "paymentInfo.providerStatus": "expired_cleanup",
+        },
+      },
+      { returnDocument: "after" },
+    );
 
-    order.paymentStatus = "failed";
-    order.paymentFailureReason =
-      order.paymentFailureReason ||
-      "Payment expired before successful verification";
-    order.orderStatus = "cancelled";
-    order.cancelledAt = new Date();
-    order.paymentInfo.providerStatus = "expired_cleanup";
+    if (!claimedOrder) {
+      continue;
+    }
 
-    await order.save({ validateBeforeSave: false });
-
-    cleanedOrderIds.push(order._id);
+    await restoreOrderProductStock(claimedOrder);
+    cleanedOrderIds.push(claimedOrder._id);
   }
 
   return cleanedOrderIds;

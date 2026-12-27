@@ -43,9 +43,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const clientBuildPath = path.resolve(__dirname, "../../client/dist");
 
 
-if (env.isProduction) {
-  app.set("trust proxy", 1);
-}
+app.set("trust proxy", env.security.trustProxyHops);
 
 app.use(cors(buildCorsOptions()));
 

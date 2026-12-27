@@ -22,16 +22,38 @@ function getHome(req, res) {
   });
 }
 
-function getHealth(req, res) {
-  return sendResponse(res, StatusCodes.OK, "Health check successful", {
-    status: "OK",
-    uptime: process.uptime(),
-    timestamp: new Date().toISOString(),
-    database: {
-      state: mongoose.connection.readyState,
-      status: getDatabaseStatus(),
+async function getHealth(req, res) {
+  const isConnected = mongoose.connection.readyState === 1;
+  let pingOk = false;
+
+  if (isConnected && mongoose.connection.db) {
+    try {
+      await mongoose.connection.db.admin().ping();
+      pingOk = true;
+    } catch {
+      pingOk = false;
+    }
+  }
+
+  const healthy = isConnected && pingOk;
+  const statusCode = healthy
+    ? StatusCodes.OK
+    : StatusCodes.SERVICE_UNAVAILABLE;
+
+  return sendResponse(
+    res,
+    statusCode,
+    healthy ? "Health check successful" : "Database is unavailable",
+    {
+      status: healthy ? "OK" : "ERROR",
+      uptime: process.uptime(),
+      timestamp: new Date().toISOString(),
+      database: {
+        state: mongoose.connection.readyState,
+        status: getDatabaseStatus(),
+      },
     },
-  });
+  );
 }
 
 function getApiVersion(req, res) {
