@@ -35,11 +35,11 @@
     "multer": "^2.2.0",
     "nodemailer": "^9.0.1",
     "razorpay": "^2.9.6",
-    "swagger-jsdoc": "^6.3.0",
+    "swagger-jsdoc": "^6.2.8",
     "swagger-ui-express": "^5.0.1",
     "winston": "^3.19.0"
   },
   "devDependencies": {
-    "nodemon": "^3.1.14"
+    "nodemon": "^3.1.11"
   }
 }
