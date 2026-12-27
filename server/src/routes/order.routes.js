@@ -11,7 +11,11 @@ import {
   updateOrderStatusForAdmin,
 } from "../controllers/order.controller.js";
 
-import { authorizeRoles, protect } from "../middlewares/auth.middleware.js";
+import {
+  authorizeRoles,
+  protect,
+  rejectDemoAdminWrite,
+} from "../middlewares/auth.middleware.js";
 
 import validateRequest from "../middlewares/validateRequest.js";
 import asyncHandler from "../utils/asyncHandler.js";
@@ -50,6 +54,7 @@ router.put(
   "/admin/:orderId/status",
   protect,
   authorizeRoles(Roles.ADMIN),
+  rejectDemoAdminWrite,
   validateRequest(validateUpdateOrderStatus),
   asyncHandler(updateOrderStatusForAdmin),
 );

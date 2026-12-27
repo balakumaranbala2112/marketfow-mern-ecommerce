@@ -1,15 +1,13 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { ArrowRight, Clock3, Sparkles, Truck, Zap } from "lucide-react";
 
 import { getFlashSaleEndTime, promoBanners } from "../../data/homeData.js";
 
 function PromoBanner() {
-  const endTimeRef = useRef(getFlashSaleEndTime());
+  const [endTime] = useState(() => getFlashSaleEndTime());
 
-  const [timeLeft, setTimeLeft] = useState(() =>
-    getRemaining(endTimeRef.current),
-  );
+  const [timeLeft, setTimeLeft] = useState(() => getRemaining(endTime));
 
   const flashSale = promoBanners[0];
   const shippingOffer = promoBanners[1];
@@ -17,13 +15,13 @@ function PromoBanner() {
 
   useEffect(() => {
     const intervalId = window.setInterval(() => {
-      setTimeLeft(getRemaining(endTimeRef.current));
+      setTimeLeft(getRemaining(endTime));
     }, 1000);
 
     return () => {
       window.clearInterval(intervalId);
     };
-  }, []);
+  }, [endTime]);
 
   return (
     <section

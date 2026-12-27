@@ -17,8 +17,8 @@ function StarRating({ rating = 0, maxStars = 5, size = 16, interactive = false, 
             size={size}
             className={
               star <= rating
-                ? "fill-amber-400 text-amber-400"
-                : "fill-none text-slate-300"
+                ? "fill-accent-400 text-accent-400"
+                : "fill-none text-border-strong"
             }
           />
         </button>

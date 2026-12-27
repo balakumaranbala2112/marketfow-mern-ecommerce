@@ -2,8 +2,12 @@ import app from "./src/app.js";
 import env from "./src/config/env.js";
 import { connectDB } from "./src/config/db.js";
 import logger from "./src/config/logger.js";
+import { cleanupExpiredOnlineOrders } from "./src/services/order.service.js";
+
+const ORDER_CLEANUP_INTERVAL_MS = 5 * 60 * 1000;
 
 let server = null;
+let cleanupTimer = null;
 
 process.on("uncaughtException", (err) => {
   logger.error("UNCAUGHT EXCEPTION. Shutting down...", err);
@@ -17,6 +21,21 @@ async function startServer() {
     logger.info(`MarketFlow API running on http://localhost:${env.port}`);
     logger.info(`Environment: ${env.nodeEnv}`);
   });
+
+  cleanupTimer = setInterval(async () => {
+    try {
+      const cleanedIds = await cleanupExpiredOnlineOrders();
+      if (cleanedIds.length > 0) {
+        logger.info(
+          `Expired ${cleanedIds.length} unpaid online order(s) and restored stock.`,
+        );
+      }
+    } catch (error) {
+      logger.error("Automatic online order cleanup failed", error);
+    }
+  }, ORDER_CLEANUP_INTERVAL_MS);
+
+  cleanupTimer.unref();
 }
 
 startServer().catch((err) => {
@@ -38,6 +57,10 @@ process.on("unhandledRejection", (err) => {
 
 process.on("SIGTERM", () => {
   logger.info("SIGTERM received. Shutting down gracefully.");
+
+  if (cleanupTimer) {
+    clearInterval(cleanupTimer);
+  }
 
   if (server) {
     server.close(() => {

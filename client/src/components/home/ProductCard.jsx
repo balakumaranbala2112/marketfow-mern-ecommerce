@@ -184,7 +184,7 @@ function ProductCard({ product }) {
 
         <div className="absolute left-2 top-2 z-10 flex max-w-[calc(100%-3.5rem)] flex-wrap gap-1.5 sm:left-3 sm:top-3">
           {hasDiscount && (
-            <span className="inline-flex min-h-7 items-center rounded-lg bg-rose-600 px-2 py-1 text-[10px] font-extrabold tracking-wide text-white shadow-sm sm:px-2.5 sm:text-[11px]">
+            <span className="inline-flex min-h-7 items-center rounded-lg bg-red-600 px-2 py-1 text-[10px] font-extrabold tracking-wide text-white shadow-xs sm:px-2.5 sm:text-[11px]">
               {discountPercent}% OFF
             </span>
           )}
@@ -200,10 +200,10 @@ function ProductCard({ product }) {
           type="button"
           onClick={handleWishlistClick}
           disabled={isWishlistPending}
-          className={`absolute right-2 top-2 z-20 flex h-10 w-10 items-center justify-center rounded-xl border bg-white/95 shadow-md backdrop-blur-sm transition duration-200 sm:right-3 sm:top-3 ${
+          className={`absolute right-2 top-2 z-20 flex h-10 w-10 items-center justify-center rounded-xl border bg-surface/95 shadow-sm backdrop-blur-xs transition duration-200 sm:right-3 sm:top-3 ${
             isWishlisted
-              ? "border-rose-200 text-rose-600"
-              : "border-white/80 text-primary-500 hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600"
+              ? "border-red-200 text-red-600"
+              : "border-border text-primary-500 hover:border-red-200 hover:bg-red-50 hover:text-red-600"
           } disabled:cursor-not-allowed disabled:opacity-60`}
           aria-label={
             isWishlisted

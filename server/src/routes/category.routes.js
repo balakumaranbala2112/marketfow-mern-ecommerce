@@ -1,7 +1,11 @@
 import express from "express";
 
 import Roles from "../constants/roles.js";
-import { authorizeRoles, protect } from "../middlewares/auth.middleware.js";
+import {
+  authorizeRoles,
+  protect,
+  rejectDemoAdminWrite,
+} from "../middlewares/auth.middleware.js";
 import asyncHandler from "../utils/asyncHandler.js";
 import validateRequest from "../middlewares/validateRequest.js";
 import validateQueryRequest from "../middlewares/validateQueryRequest.js";
@@ -36,6 +40,7 @@ router
   .post(
     protect,
     authorizeRoles(Roles.ADMIN),
+    rejectDemoAdminWrite,
     validateRequest(validateCreateCategory),
     asyncHandler(createCategory),
   );
@@ -46,15 +51,22 @@ router
   .put(
     protect,
     authorizeRoles(Roles.ADMIN),
+    rejectDemoAdminWrite,
     validateRequest(validateUpdateCategory),
     asyncHandler(updateCategory),
   )
-  .delete(protect, authorizeRoles(Roles.ADMIN), asyncHandler(deleteCategory));
+  .delete(
+    protect,
+    authorizeRoles(Roles.ADMIN),
+    rejectDemoAdminWrite,
+    asyncHandler(deleteCategory),
+  );
 
 router.post(
   "/:categoryId/image",
   protect,
   authorizeRoles(Roles.ADMIN),
+  rejectDemoAdminWrite,
   uploadCategoryImage.single("image"),
   asyncHandler(uploadCategoryImageController),
 );
@@ -63,6 +75,7 @@ router.delete(
   "/:categoryId/image",
   protect,
   authorizeRoles(Roles.ADMIN),
+  rejectDemoAdminWrite,
   asyncHandler(deleteCategoryImageController),
 );
 

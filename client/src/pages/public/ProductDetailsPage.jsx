@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link, useParams } from "react-router";
 import {
   ArrowLeft,
@@ -56,13 +56,15 @@ function ProductDetailsPage() {
   const [selectedImage, setSelectedImage] = useState(0);
   const [reviewRating, setReviewRating] = useState(0);
   const [reviewComment, setReviewComment] = useState("");
+  const [prevProductId, setPrevProductId] = useState(productId);
 
-  useEffect(() => {
+  if (prevProductId !== productId) {
+    setPrevProductId(productId);
     setQuantity(1);
     setSelectedImage(0);
     setReviewRating(0);
     setReviewComment("");
-  }, [productId]);
+  }
 
   if (isLoading) {
     return (
@@ -277,7 +279,7 @@ function ProductDetailsPage() {
           >
             <Link
               to={routePaths.products}
-              className="inline-flex shrink-0 items-center gap-1.5 font-semibold text-blue-700 transition hover:text-blue-800 hover:underline"
+              className="inline-flex shrink-0 items-center gap-1.5 font-semibold text-accent-700 transition hover:text-accent-800 hover:underline"
             >
               <ArrowLeft size={16} aria-hidden="true" />
               Products
@@ -293,7 +295,7 @@ function ProductDetailsPage() {
 
                 <Link
                   to={`${routePaths.products}?category=${product.category._id}`}
-                  className="hidden truncate font-medium text-text-muted hover:text-blue-700 hover:underline sm:block"
+                  className="hidden truncate font-medium text-text-muted hover:text-accent-700 hover:underline sm:block"
                 >
                   {product.category.name}
                 </Link>
@@ -377,7 +379,7 @@ function ProductDetailsPage() {
               {product.category && (
                 <Link
                   to={`${routePaths.products}?category=${product.category._id}`}
-                  className="text-xs font-bold uppercase tracking-[0.12em] text-blue-700 transition hover:text-blue-800 hover:underline"
+                  className="text-xs font-bold uppercase tracking-[0.12em] text-accent-700 transition hover:text-accent-800 hover:underline"
                 >
                   {product.category.name}
                 </Link>
@@ -396,7 +398,7 @@ function ProductDetailsPage() {
 
                 <a
                   href="#customer-reviews"
-                  className="text-sm font-medium text-blue-700 hover:text-blue-800 hover:underline"
+                  className="text-sm font-medium text-accent-700 hover:text-accent-800 hover:underline"
                 >
                   {product.ratingsCount || 0}{" "}
                   {product.ratingsCount === 1 ? "review" : "reviews"}
@@ -712,7 +714,7 @@ function ProductDetailsPage() {
             <div className="mt-6 rounded-md border border-border bg-surface-subtle px-4 py-4 text-sm text-text-muted">
               <Link
                 to={routePaths.login}
-                className="font-bold text-blue-700 hover:text-blue-800 hover:underline"
+                className="font-bold text-accent-700 hover:text-accent-800 hover:underline"
               >
                 Sign in
               </Link>{" "}

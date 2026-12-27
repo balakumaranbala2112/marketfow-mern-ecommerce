@@ -36,6 +36,26 @@ import Order from "../src/models/order.model.js";
 
 // ── Helpers ────────────────────────────────────────────────
 const isFresh = process.argv.includes("--fresh");
+const isProduction = process.env.NODE_ENV === "production";
+
+if (isFresh && isProduction) {
+  console.error(
+    "❌  Refusing to run `seed --fresh` in production (NODE_ENV=production).",
+  );
+  process.exit(1);
+}
+
+const seedAdminPassword =
+  process.env.SEED_ADMIN_PASSWORD || (isProduction ? "" : "Admin@1234");
+const seedCustomerPassword =
+  process.env.SEED_CUSTOMER_PASSWORD || (isProduction ? "" : "Customer@123");
+
+if (isProduction && (!seedAdminPassword || !seedCustomerPassword)) {
+  console.error(
+    "❌  SEED_ADMIN_PASSWORD and SEED_CUSTOMER_PASSWORD are required in production.",
+  );
+  process.exit(1);
+}
 
 function slugify(text) {
   return text
@@ -109,7 +129,7 @@ const usersData = [
   {
     name: "Admin User",
     email: "admin@marketflow.com",
-    password: "Admin@1234",
+    password: seedAdminPassword,
     role: "admin",
     phone: "+91-9876543210",
     emailVerified: true,
@@ -117,7 +137,7 @@ const usersData = [
   {
     name: "Rahul Sharma",
     email: "rahul@example.com",
-    password: "Customer@123",
+    password: seedCustomerPassword,
     role: "customer",
     phone: "+91-9876543211",
     emailVerified: true,
@@ -125,7 +145,7 @@ const usersData = [
   {
     name: "Priya Patel",
     email: "priya@example.com",
-    password: "Customer@123",
+    password: seedCustomerPassword,
     role: "customer",
     phone: "+91-9876543212",
     emailVerified: true,
@@ -133,7 +153,7 @@ const usersData = [
   {
     name: "Amit Kumar",
     email: "amit@example.com",
-    password: "Customer@123",
+    password: seedCustomerPassword,
     role: "customer",
     phone: "+91-9876543213",
     emailVerified: true,
@@ -141,7 +161,7 @@ const usersData = [
   {
     name: "Sneha Reddy",
     email: "sneha@example.com",
-    password: "Customer@123",
+    password: seedCustomerPassword,
     role: "customer",
     phone: "+91-9876543214",
     emailVerified: true,
@@ -149,7 +169,7 @@ const usersData = [
   {
     name: "Vikram Singh",
     email: "vikram@example.com",
-    password: "Customer@123",
+    password: seedCustomerPassword,
     role: "customer",
     phone: "+91-9876543215",
     emailVerified: false,

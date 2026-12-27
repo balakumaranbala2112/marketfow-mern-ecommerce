@@ -34,13 +34,13 @@ function buildCountMap(stats, keys) {
   return countMap;
 }
 
-async function getUserSummary() {
+async function getUserSummary(userFilter = {}) {
   const [totalUsers, totalCustomers, totalAdmins, blockedUsers] =
     await Promise.all([
-      User.countDocuments(),
-      User.countDocuments({ role: Roles.CUSTOMER }),
-      User.countDocuments({ role: Roles.ADMIN }),
-      User.countDocuments({ isBlocked: true }),
+      User.countDocuments(userFilter),
+      User.countDocuments({ ...userFilter, role: Roles.CUSTOMER }),
+      User.countDocuments({ ...userFilter, role: Roles.ADMIN }),
+      User.countDocuments({ ...userFilter, isBlocked: true }),
     ]);
 
   return {
@@ -77,10 +77,11 @@ async function getProductSummary() {
   };
 }
 
-async function getOrderSummary() {
+async function getOrderSummary(orderFilter = {}) {
   const [totalOrders, orderStatusStats] = await Promise.all([
-    Order.countDocuments(),
+    Order.countDocuments(orderFilter),
     Order.aggregate([
+      { $match: orderFilter },
       {
         $group: {
           _id: "$orderStatus",
@@ -98,8 +99,9 @@ async function getOrderSummary() {
   };
 }
 
-async function getPaymentSummary() {
+async function getPaymentSummary(orderFilter = {}) {
   const paymentStatusStats = await Order.aggregate([
+    { $match: orderFilter },
     {
       $group: {
         _id: "$paymentStatus",
@@ -113,10 +115,11 @@ async function getPaymentSummary() {
   return buildCountMap(paymentStatusStats, paymentStatuses);
 }
 
-async function getSalesSummary() {
+async function getSalesSummary(orderFilter = {}) {
   const salesStats = await Order.aggregate([
     {
       $match: {
+        ...orderFilter,
         paymentStatus: "paid",
       },
     },
@@ -151,8 +154,8 @@ async function getSalesSummary() {
   };
 }
 
-async function getRecentOrders() {
-  return Order.find()
+async function getRecentOrders(orderFilter = {}) {
+  return Order.find(orderFilter)
     .sort({ createdAt: -1 })
     .limit(5)
     .populate("user", "name email")
@@ -161,14 +164,23 @@ async function getRecentOrders() {
 }
 
 async function getAdminDashboardSummary(req, res) {
+  let userFilter = {};
+  let orderFilter = {};
+
+  if (req.user?.isDemo) {
+    const demoUsers = await User.find({ isDemo: true }).select("_id").lean();
+    userFilter = { isDemo: true };
+    orderFilter = { user: { $in: demoUsers.map((u) => u._id) } };
+  }
+
   const [users, products, orders, payments, sales, recentOrders] =
     await Promise.all([
-      getUserSummary(),
+      getUserSummary(userFilter),
       getProductSummary(),
-      getOrderSummary(),
-      getPaymentSummary(),
-      getSalesSummary(),
-      getRecentOrders(),
+      getOrderSummary(orderFilter),
+      getPaymentSummary(orderFilter),
+      getSalesSummary(orderFilter),
+      getRecentOrders(orderFilter),
     ]);
 
   return sendResponse(

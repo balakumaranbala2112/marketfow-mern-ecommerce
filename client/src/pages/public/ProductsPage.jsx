@@ -31,10 +31,12 @@ function ProductsPage() {
   const isFeatured = searchParams.get("isFeatured") || "";
 
   const [searchInput, setSearchInput] = useState(search);
+  const [prevSearch, setPrevSearch] = useState(search);
 
-  useEffect(() => {
+  if (prevSearch !== search) {
+    setPrevSearch(search);
     setSearchInput(search);
-  }, [search]);
+  }
 
   useEffect(() => {
     if (!showFilters) {
@@ -320,7 +322,7 @@ function ProductsPage() {
                 <button
                   type="button"
                   onClick={clearFilters}
-                  className="min-h-8 rounded-md px-2.5 text-xs font-bold text-blue-700 transition hover:bg-blue-50 hover:text-blue-800"
+                  className="min-h-8 rounded-md px-2.5 text-xs font-bold text-accent-700 transition hover:bg-accent-50 hover:text-accent-800"
                 >
                   Clear all
                 </button>
@@ -479,7 +481,7 @@ function FiltersPanel({
           <button
             type="button"
             onClick={clearFilters}
-            className="text-xs font-bold text-blue-700 hover:text-blue-800 hover:underline"
+            className="text-xs font-bold text-accent-700 hover:text-accent-800 hover:underline"
           >
             Clear all
           </button>

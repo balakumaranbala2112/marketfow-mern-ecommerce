@@ -91,7 +91,7 @@ function HomePage() {
       </div>
 
       {/* Store benefits */}
-      <div className="relative z-10 border-t border-border/80 bg-white/75 backdrop-blur-sm">
+      <div className="relative z-10 border-t border-border bg-surface">
         <BenefitsRow />
       </div>
     </main>

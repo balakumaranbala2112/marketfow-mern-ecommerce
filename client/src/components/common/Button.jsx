@@ -1,9 +1,11 @@
 const variants = {
   primary:
-    "bg-primary-600 text-white shadow-sm shadow-primary-600/20 hover:bg-primary-700 hover:shadow-md disabled:opacity-60",
+    "bg-primary-950 text-white shadow-xs hover:bg-primary-900 disabled:opacity-60",
+  accent:
+    "bg-accent-500 text-primary-950 shadow-xs hover:bg-accent-400 disabled:opacity-60",
   secondary:
-    "border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 hover:border-gray-400 disabled:opacity-60",
-  ghost: "text-gray-600 hover:bg-gray-100 hover:text-gray-900 disabled:opacity-60",
+    "border border-border bg-surface text-text hover:bg-primary-50 hover:border-border-strong disabled:opacity-60",
+  ghost: "text-text-muted hover:bg-primary-50 hover:text-primary-950 disabled:opacity-60",
   danger: "bg-red-600 text-white hover:bg-red-700 disabled:opacity-60",
 };
 
@@ -22,7 +24,7 @@ function Button({
   ...props
 }) {
   const base =
-    "inline-flex items-center justify-center gap-2 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/30 focus-visible:ring-offset-2 disabled:cursor-not-allowed";
+    "inline-flex items-center justify-center gap-2 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500/35 focus-visible:ring-offset-2 disabled:cursor-not-allowed";
 
   return (
     <Component

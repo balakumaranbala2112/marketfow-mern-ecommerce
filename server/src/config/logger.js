@@ -23,20 +23,6 @@ const transports = [
   }),
 ];
 
-if (env.isProduction) {
-  transports.push(
-    new winston.transports.File({
-      filename: "logs/error.log",
-      level: "error",
-      format: logFormat,
-    }),
-    new winston.transports.File({
-      filename: "logs/combined.log",
-      format: logFormat,
-    }),
-  );
-}
-
 const logger = winston.createLogger({
   level: env.isProduction ? "info" : "debug",
   transports,

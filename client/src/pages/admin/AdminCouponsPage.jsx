@@ -1,9 +1,6 @@
 import { useForm } from "react-hook-form";
 import {
-  CalendarDays,
-  CheckCircle2,
   LoaderCircle,
-  Percent,
   Plus,
   Tag,
   TicketPercent,

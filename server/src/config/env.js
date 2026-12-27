@@ -102,7 +102,10 @@ const env = {
   apiVersion: process.env.API_VERSION || "v1",
 
   docs: {
-    enabled: process.env.API_DOCS_ENABLED !== "false",
+    enabled:
+      nodeEnv === "production"
+        ? process.env.API_DOCS_ENABLED === "true"
+        : process.env.API_DOCS_ENABLED !== "false",
   },
 
   mongo: {

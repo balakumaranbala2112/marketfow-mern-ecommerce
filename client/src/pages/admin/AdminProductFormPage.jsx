@@ -210,7 +210,7 @@ function AdminProductFormPage() {
     <div className="mx-auto max-w-[1100px] space-y-6">
       <Link
         to={routePaths.adminProducts}
-        className="inline-flex items-center gap-1.5 text-sm font-bold text-blue-700 transition hover:text-blue-800 hover:underline"
+        className="inline-flex items-center gap-1.5 text-sm font-bold text-accent-700 transition hover:text-accent-800 hover:underline"
       >
         <ArrowLeft size={16} aria-hidden="true" />
         Back to products

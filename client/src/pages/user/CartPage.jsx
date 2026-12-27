@@ -509,7 +509,7 @@ function CartItem({
         <div className="min-w-0">
           <Link
             to={`/products/${productId}`}
-            className="line-clamp-2 text-sm font-extrabold leading-6 text-primary-950 transition hover:text-blue-700 hover:underline sm:text-base"
+            className="line-clamp-2 text-sm font-extrabold leading-6 text-primary-950 transition hover:text-accent-700 hover:underline sm:text-base"
           >
             {item.name}
           </Link>

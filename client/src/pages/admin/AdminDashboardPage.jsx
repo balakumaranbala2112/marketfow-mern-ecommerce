@@ -285,7 +285,7 @@ function AdminDashboardPage() {
 
           <Link
             to={routePaths.adminOrders}
-            className="inline-flex w-fit items-center gap-1.5 text-sm font-bold text-blue-700 hover:text-blue-800 hover:underline"
+            className="inline-flex w-fit items-center gap-1.5 text-sm font-bold text-accent-700 hover:text-accent-800 hover:underline"
           >
             View all orders
             <ArrowRight size={16} aria-hidden="true" />
@@ -316,7 +316,7 @@ function AdminDashboardPage() {
                       <td className="px-5 py-4">
                         <Link
                           to={`/admin/orders/${order._id}`}
-                          className="font-mono text-xs font-bold text-blue-700 hover:text-blue-800 hover:underline"
+                          className="font-mono text-xs font-bold text-accent-700 hover:text-accent-800 hover:underline"
                         >
                           #{order._id.slice(-8).toUpperCase()}
                         </Link>
@@ -364,7 +364,7 @@ function AdminDashboardPage() {
                     <div className="min-w-0">
                       <Link
                         to={`/admin/orders/${order._id}`}
-                        className="font-mono text-xs font-bold text-blue-700 hover:underline"
+                        className="font-mono text-xs font-bold text-accent-700 hover:underline"
                       >
                         #{order._id.slice(-8).toUpperCase()}
                       </Link>
@@ -422,8 +422,8 @@ function StatCard({ title, value, description, icon: Icon, tone }) {
   const toneClasses = {
     success: "bg-green-50 text-green-700",
     amber: "bg-amber-50 text-amber-700",
-    blue: "bg-blue-50 text-blue-700",
-    violet: "bg-violet-50 text-violet-700",
+    blue: "bg-primary-100 text-primary-800",
+    violet: "bg-accent-50 text-accent-700",
   };
 
   return (

@@ -14,7 +14,12 @@ import {
   uploadMyAvatar,
 } from "../controllers/user.controller.js";
 
-import { authorizeRoles, protect } from "../middlewares/auth.middleware.js";
+import {
+  authorizeRoles,
+  protect,
+  rejectDemoAccount,
+  rejectDemoAdminWrite,
+} from "../middlewares/auth.middleware.js";
 
 import validateRequest from "../middlewares/validateRequest.js";
 import asyncHandler from "../utils/asyncHandler.js";
@@ -46,6 +51,7 @@ router.put(
   "/admin/:userId/block",
   protect,
   authorizeRoles(Roles.ADMIN),
+  rejectDemoAdminWrite,
   asyncHandler(blockUserForAdmin),
 );
 
@@ -53,23 +59,26 @@ router.put(
   "/admin/:userId/unblock",
   protect,
   authorizeRoles(Roles.ADMIN),
+  rejectDemoAdminWrite,
   asyncHandler(unblockUserForAdmin),
 );
 
 router.post(
   "/avatar",
   protect,
+  rejectDemoAccount,
   uploadUserAvatar.single("avatar"),
   asyncHandler(uploadMyAvatar),
 );
 
-router.delete("/avatar", protect, asyncHandler(deleteMyAvatar));
+router.delete("/avatar", protect, rejectDemoAccount, asyncHandler(deleteMyAvatar));
 
 router
   .route("/profile")
   .get(protect, asyncHandler(getMyProfile))
   .put(
     protect,
+    rejectDemoAccount,
     validateRequest(validateUpdateProfile),
     asyncHandler(updateMyProfile),
   );
@@ -77,6 +86,7 @@ router
 router.put(
   "/change-password",
   protect,
+  rejectDemoAccount,
   validateRequest(validateChangePassword),
   asyncHandler(changeMyPassword),
 );

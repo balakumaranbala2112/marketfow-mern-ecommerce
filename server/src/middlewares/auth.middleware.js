@@ -1,3 +1,4 @@
+import Roles from "../constants/roles.js";
 import User from "../models/user.model.js";
 
 import StatusCodes from "../constants/statusCodes.js";
@@ -101,4 +102,30 @@ function authorizeRoles(...allowedRoles) {
   };
 }
 
-export { protect, authorizeRoles };
+function rejectDemoAccount(req, res, next) {
+  if (req.user?.isDemo) {
+    return next(
+      new AppError(
+        StatusCodes.FORBIDDEN,
+        "Demo accounts cannot perform this action",
+      ),
+    );
+  }
+
+  next();
+}
+
+function rejectDemoAdminWrite(req, res, next) {
+  if (req.user?.isDemo && req.user?.role === Roles.ADMIN) {
+    return next(
+      new AppError(
+        StatusCodes.FORBIDDEN,
+        "Demo admin is read-only and cannot modify data",
+      ),
+    );
+  }
+
+  next();
+}
+
+export { protect, authorizeRoles, rejectDemoAccount, rejectDemoAdminWrite };

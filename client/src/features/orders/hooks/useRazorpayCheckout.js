@@ -49,7 +49,7 @@ export function useRazorpayCheckout() {
   const razorpayRef = useRef(null);
 
   const openRazorpayCheckout = useCallback(
-    ({
+    async ({
       keyId,
       orderId,
       amount,
@@ -58,15 +58,16 @@ export function useRazorpayCheckout() {
       description = "Complete your purchase",
       prefill = {},
     }) => {
-      return new Promise(async (resolve, reject) => {
-        try {
-          await loadRazorpayScript();
-        } catch {
-          reject({
-            reason: "Razorpay SDK failed to load. Please check your internet connection.",
-          });
-          return;
-        }
+      try {
+        await loadRazorpayScript();
+      } catch {
+        throw {
+          reason:
+            "Razorpay SDK failed to load. Please check your internet connection.",
+        };
+      }
+
+      return new Promise((resolve, reject) => {
 
         const options = {
           key: keyId,

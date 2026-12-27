@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { ArrowRight, Clock3, ShieldCheck, Zap } from "lucide-react";
 
@@ -6,21 +6,19 @@ import { getFlashSaleEndTime } from "../../data/homeData.js";
 import routePaths from "../../routes/routePaths.js";
 
 function FlashSaleStrip() {
-  const endTimeRef = useRef(getFlashSaleEndTime());
+  const [endTime] = useState(() => getFlashSaleEndTime());
 
-  const [timeLeft, setTimeLeft] = useState(() =>
-    getRemaining(endTimeRef.current),
-  );
+  const [timeLeft, setTimeLeft] = useState(() => getRemaining(endTime));
 
   useEffect(() => {
     const intervalId = window.setInterval(() => {
-      setTimeLeft(getRemaining(endTimeRef.current));
+      setTimeLeft(getRemaining(endTime));
     }, 1000);
 
     return () => {
       window.clearInterval(intervalId);
     };
-  }, []);
+  }, [endTime]);
 
   return (
     <section

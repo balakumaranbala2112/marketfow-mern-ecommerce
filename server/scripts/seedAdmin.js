@@ -3,10 +3,16 @@ import Roles from "../src/constants/roles.js";
 import User from "../src/models/user.model.js";
 
 async function seedAdmin() {
-  await connectDB();
+  const isProduction = process.env.NODE_ENV === "production";
+  const adminEmail = process.env.SEED_ADMIN_EMAIL || "admin@marketflow.com";
+  const adminPassword =
+    process.env.SEED_ADMIN_PASSWORD || (isProduction ? "" : "Admin12345");
 
-  const adminEmail = "admin@marketflow.com";
-  const adminPassword = "Admin12345";
+  if (isProduction && !adminPassword) {
+    throw new Error("SEED_ADMIN_PASSWORD is required in production.");
+  }
+
+  await connectDB();
 
   const existingAdmin = await User.findOne({ email: adminEmail });
 

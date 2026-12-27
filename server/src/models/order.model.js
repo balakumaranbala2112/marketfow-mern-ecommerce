@@ -258,6 +258,28 @@ const orderSchema = new Schema(
       default: null,
     },
 
+    latePaymentFlaggedAt: {
+      type: Date,
+      default: null,
+    },
+
+    refundStatus: {
+      type: String,
+      enum: ["none", "pending", "processed", "failed"],
+      default: "none",
+    },
+
+    refundId: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+
+    refundedAt: {
+      type: Date,
+      default: null,
+    },
+
     orderStatus: {
       type: String,
       enum: {

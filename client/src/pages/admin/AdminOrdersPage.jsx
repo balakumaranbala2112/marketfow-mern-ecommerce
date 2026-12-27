@@ -5,7 +5,6 @@ import {
   Eye,
   Package,
   ShoppingBag,
-  UserRound,
 } from "lucide-react";
 
 import { useAdminOrders } from "../../features/admin/hooks/useAdmin.js";
@@ -130,7 +129,7 @@ function AdminOrdersPage() {
                       <td className="px-5 py-4">
                         <Link
                           to={`/admin/orders/${order._id}`}
-                          className="font-mono text-xs font-bold text-blue-700 hover:text-blue-800 hover:underline"
+                          className="font-mono text-xs font-bold text-accent-700 hover:text-accent-800 hover:underline"
                         >
                           #{order._id.slice(-8).toUpperCase()}
                         </Link>
@@ -196,7 +195,7 @@ function AdminOrdersPage() {
                     <div className="min-w-0">
                       <Link
                         to={`/admin/orders/${order._id}`}
-                        className="font-mono text-xs font-bold text-blue-700 hover:underline"
+                        className="font-mono text-xs font-bold text-accent-700 hover:underline"
                       >
                         #{order._id.slice(-8).toUpperCase()}
                       </Link>

@@ -7,6 +7,7 @@ function sanitizeUser(user) {
     avatar: user.avatar,
     phone: user.phone,
     isBlocked: user.isBlocked,
+    isDemo: Boolean(user.isDemo),
     emailVerified: user.emailVerified,
     lastLoginAt: user.lastLoginAt,
     createdAt: user.createdAt,

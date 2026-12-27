@@ -4,7 +4,7 @@ function FormTextarea({ label, id, register, error, rows = 4, ...rest }) {
       {label && (
         <label
           htmlFor={id}
-          className="mb-1.5 block text-[13px] font-semibold text-gray-600"
+          className="mb-1.5 block text-[13px] font-semibold text-primary-800"
         >
           {label}
         </label>
@@ -13,10 +13,10 @@ function FormTextarea({ label, id, register, error, rows = 4, ...rest }) {
       <textarea
         id={id}
         rows={rows}
-        className={`w-full resize-none rounded-lg border bg-white px-4 py-3 text-sm text-gray-900 outline-none transition-all duration-200 placeholder:text-gray-400 ${
+        className={`w-full resize-none rounded-lg border bg-surface px-3.5 py-2.5 text-sm text-text outline-none transition-all duration-200 placeholder:text-text-soft ${
           error
             ? "border-red-300 focus:border-red-500 focus:ring-2 focus:ring-red-500/15"
-            : "border-gray-300 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/15"
+            : "border-border focus:border-accent-500 focus:ring-2 focus:ring-accent-500/20"
         }`}
         {...(register || {})}
         {...rest}

@@ -25,9 +25,11 @@ function Pagination({ currentPage, totalPages, onPageChange }) {
       <div className="flex items-center gap-1.5">
         {/* Previous */}
         <button
+          type="button"
+          aria-label="Previous page"
           onClick={() => onPageChange(currentPage - 1)}
           disabled={currentPage <= 1}
-          className={`${btnBase} border border-gray-200 text-gray-500 hover:bg-gray-50 hover:text-gray-900 disabled:cursor-not-allowed disabled:opacity-40`}
+          className={`${btnBase} border border-border bg-surface text-text-muted hover:bg-primary-50 hover:text-primary-950 disabled:cursor-not-allowed disabled:opacity-40`}
         >
           <ChevronLeft size={16} />
         </button>
@@ -36,24 +38,26 @@ function Pagination({ currentPage, totalPages, onPageChange }) {
         {start > 1 && (
           <>
             <button
+              type="button"
               onClick={() => onPageChange(1)}
-              className={`${btnBase} border border-gray-200 text-gray-600 hover:bg-gray-50`}
+              className={`${btnBase} border border-border bg-surface text-text-muted hover:bg-primary-50 hover:text-primary-950`}
             >
               1
             </button>
-            {start > 2 && <span className="px-1 text-sm text-gray-400">…</span>}
+            {start > 2 && <span className="px-1 text-sm text-text-soft">…</span>}
           </>
         )}
 
         {/* Page buttons */}
         {pages.map((page) => (
           <button
+            type="button"
             key={page}
             onClick={() => onPageChange(page)}
             className={`${btnBase} ${
               page === currentPage
-                ? "bg-primary-600 text-white shadow-sm shadow-primary-600/25"
-                : "border border-gray-200 text-gray-600 hover:bg-gray-50 hover:text-gray-900"
+                ? "bg-primary-950 text-white"
+                : "border border-border bg-surface text-text-muted hover:bg-primary-50 hover:text-primary-950"
             }`}
           >
             {page}
@@ -64,11 +68,12 @@ function Pagination({ currentPage, totalPages, onPageChange }) {
         {end < totalPages && (
           <>
             {end < totalPages - 1 && (
-              <span className="px-1 text-sm text-gray-400">…</span>
+              <span className="px-1 text-sm text-text-soft">…</span>
             )}
             <button
+              type="button"
               onClick={() => onPageChange(totalPages)}
-              className={`${btnBase} border border-gray-200 text-gray-600 hover:bg-gray-50`}
+              className={`${btnBase} border border-border bg-surface text-text-muted hover:bg-primary-50 hover:text-primary-950`}
             >
               {totalPages}
             </button>
@@ -77,15 +82,17 @@ function Pagination({ currentPage, totalPages, onPageChange }) {
 
         {/* Next */}
         <button
+          type="button"
+          aria-label="Next page"
           onClick={() => onPageChange(currentPage + 1)}
           disabled={currentPage >= totalPages}
-          className={`${btnBase} border border-gray-200 text-gray-500 hover:bg-gray-50 hover:text-gray-900 disabled:cursor-not-allowed disabled:opacity-40`}
+          className={`${btnBase} border border-border bg-surface text-text-muted hover:bg-primary-50 hover:text-primary-950 disabled:cursor-not-allowed disabled:opacity-40`}
         >
           <ChevronRight size={16} />
         </button>
       </div>
 
-      <p className="text-xs text-gray-400">
+      <p className="text-xs text-text-soft">
         Page {currentPage} of {totalPages}
       </p>
     </div>

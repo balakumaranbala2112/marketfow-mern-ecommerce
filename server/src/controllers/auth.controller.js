@@ -80,6 +80,15 @@ async function loginUser(req, res, next) {
     );
   }
 
+  if (user.isDemo) {
+    return next(
+      new AppError(
+        StatusCodes.FORBIDDEN,
+        "Demo accounts cannot reset passwords",
+      ),
+    );
+  }
+
   const isPasswordCorrect = await user.comparePassword(password);
 
   if (!isPasswordCorrect) {
@@ -137,13 +146,22 @@ function buildGenericForgotPasswordResponse(res) {
   );
 }
 
-async function forgotPassword(req, res) {
+async function forgotPassword(req, res, next) {
   const email = req.body.email.trim().toLowerCase();
 
   const user = await User.findOne({ email });
 
   if (!user) {
     return buildGenericForgotPasswordResponse(res);
+  }
+
+  if (user.isDemo) {
+    return next(
+      new AppError(
+        StatusCodes.FORBIDDEN,
+        "Demo accounts cannot reset passwords",
+      ),
+    );
   }
 
   if (user.isBlocked) {
@@ -208,6 +226,15 @@ async function resetPassword(req, res, next) {
       new AppError(
         StatusCodes.FORBIDDEN,
         "Your account has been blocked. Please contact support.",
+      ),
+    );
+  }
+
+  if (user.isDemo) {
+    return next(
+      new AppError(
+        StatusCodes.FORBIDDEN,
+        "Demo accounts cannot reset passwords",
       ),
     );
   }

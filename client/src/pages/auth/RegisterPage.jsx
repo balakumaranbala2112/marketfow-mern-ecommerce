@@ -22,6 +22,7 @@ import { useRegister } from "../../features/auth/hooks/useAuth.js";
 import useAuthStore from "../../stores/authStore.js";
 import useToastStore from "../../stores/toastStore.js";
 import routePaths from "../../routes/routePaths.js";
+import Button from "../../components/common/Button.jsx";
 
 const memberBenefits = [
   {
@@ -110,7 +111,7 @@ function RegisterPage() {
             to={routePaths.home}
             className="inline-flex w-fit items-center gap-3 rounded-xl focus-visible:outline-offset-4"
           >
-            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-accent-400 text-primary-950 shadow-[0_16px_38px_-18px_rgba(53,196,172,0.95)]">
+            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-accent-400 text-primary-950 shadow-sm">
               <ShoppingBag size={22} strokeWidth={2.2} aria-hidden="true" />
             </span>
 
@@ -308,10 +309,11 @@ function RegisterPage() {
                   <Requirement text="Use a unique password" />
                 </div>
 
-                <button
+                <Button
                   type="submit"
+                  size="lg"
                   disabled={registerMutation.isPending}
-                  className="group inline-flex min-h-13 w-full items-center justify-center gap-2 rounded-2xl bg-primary-950 px-5 text-sm font-extrabold text-white shadow-[0_18px_40px_-20px_rgba(20,34,49,0.9)] transition duration-200 hover:-translate-y-0.5 hover:bg-primary-900 disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-65"
+                  className="group min-h-12 w-full rounded-xl"
                 >
                   {registerMutation.isPending ? (
                     <>
@@ -332,7 +334,7 @@ function RegisterPage() {
                       />
                     </>
                   )}
-                </button>
+                </Button>
               </form>
 
               <div className="mt-7 flex items-start gap-3 rounded-2xl border border-accent-100 bg-accent-50/70 px-4 py-3.5">
@@ -388,7 +390,7 @@ function Field({ label, id, icon: Icon, error, children }) {
       </div>
 
       {error && (
-        <p className="mt-2 text-xs font-semibold text-rose-600" role="alert">
+        <p className="mt-2 text-xs font-semibold text-red-600" role="alert">
           {error}
         </p>
       )}
@@ -411,10 +413,10 @@ function Requirement({ text }) {
 }
 
 function getInputClass(hasError) {
-  return `min-h-13 w-full rounded-2xl border bg-white py-3 pl-11 pr-4 text-sm font-semibold text-primary-950 outline-none transition placeholder:font-medium placeholder:text-primary-300 disabled:cursor-not-allowed disabled:bg-primary-50 ${
+  return `min-h-12 w-full rounded-xl border bg-surface py-3 pl-11 pr-4 text-sm font-semibold text-primary-950 outline-none transition placeholder:font-medium placeholder:text-text-soft disabled:cursor-not-allowed disabled:bg-primary-50 ${
     hasError
-      ? "border-rose-300 focus:border-rose-500 focus:shadow-[0_0_0_4px_rgba(244,63,94,0.12)]"
-      : "border-border focus:border-accent-400 focus:shadow-[0_0_0_4px_rgba(53,196,172,0.13)]"
+      ? "border-red-300 focus:border-red-500 focus:ring-2 focus:ring-red-500/15"
+      : "border-border focus:border-accent-500 focus:ring-2 focus:ring-accent-500/20"
   }`;
 }
 

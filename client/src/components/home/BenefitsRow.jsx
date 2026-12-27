@@ -20,7 +20,7 @@ const benefits = [
     title: "Customer Support",
     description: "Help when you need it",
     accentClasses:
-      "border-sky-200 bg-sky-50 text-sky-700 group-hover:border-sky-300 group-hover:bg-sky-100",
+      "border-primary-200 bg-primary-50 text-primary-700 group-hover:border-primary-300 group-hover:bg-primary-100",
   },
   {
     icon: Users,

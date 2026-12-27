@@ -63,17 +63,21 @@ function PublicLayout() {
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
 
+  const locationKey = `${location.pathname}${location.search}`;
+  const [prevLocationKey, setPrevLocationKey] = useState(locationKey);
+
+  if (prevLocationKey !== locationKey) {
+    setPrevLocationKey(locationKey);
+    setMobileMenuOpen(false);
+    setDropdownOpen(false);
+    setMobileSearchOpen(false);
+  }
+
   const cartCount =
     cart?.items?.reduce(
       (total, item) => total + Number(item.quantity || 0),
       0,
     ) || 0;
-
-  useEffect(() => {
-    setMobileMenuOpen(false);
-    setDropdownOpen(false);
-    setMobileSearchOpen(false);
-  }, [location.pathname, location.search]);
 
   useEffect(() => {
     function handleOutsideClick(event) {

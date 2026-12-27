@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { Check, Edit3, Package, Plus, Search, Trash2, X } from "lucide-react";
 
@@ -31,10 +31,12 @@ function AdminProductsPage() {
 
   const [productIdToDelete, setProductIdToDelete] = useState(null);
   const [searchInput, setSearchInput] = useState(search);
+  const [prevSearch, setPrevSearch] = useState(search);
 
-  useEffect(() => {
+  if (prevSearch !== search) {
+    setPrevSearch(search);
     setSearchInput(search);
-  }, [search]);
+  }
 
   const products = data?.products || [];
   const totalPages = data?.meta?.pagination?.totalPages || 1;

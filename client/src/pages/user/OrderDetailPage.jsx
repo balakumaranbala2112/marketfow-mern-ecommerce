@@ -2,7 +2,6 @@ import { Link, useParams } from "react-router";
 import {
   ArrowLeft,
   CalendarDays,
-  CheckCircle2,
   CreditCard,
   MapPin,
   Package,
@@ -70,7 +69,7 @@ function OrderDetailPage() {
         <div className="mx-auto max-w-[1200px] px-4 py-5 sm:px-6 lg:px-8">
           <Link
             to={routePaths.orders}
-            className="inline-flex items-center gap-1.5 text-sm font-bold text-blue-700 transition hover:text-blue-800 hover:underline"
+            className="inline-flex items-center gap-1.5 text-sm font-bold text-accent-700 transition hover:text-accent-800 hover:underline"
           >
             <ArrowLeft size={16} aria-hidden="true" />
             Back to orders

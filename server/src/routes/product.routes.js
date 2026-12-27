@@ -1,7 +1,11 @@
 import express from "express";
 
 import Roles from "../constants/roles.js";
-import { authorizeRoles, protect } from "../middlewares/auth.middleware.js";
+import {
+  authorizeRoles,
+  protect,
+  rejectDemoAdminWrite,
+} from "../middlewares/auth.middleware.js";
 import asyncHandler from "../utils/asyncHandler.js";
 import validateRequest from "../middlewares/validateRequest.js";
 import validateQueryRequest from "../middlewares/validateQueryRequest.js";
@@ -35,6 +39,7 @@ router
   .post(
     protect,
     authorizeRoles(Roles.ADMIN),
+    rejectDemoAdminWrite,
     validateRequest(validateCreateProduct),
     asyncHandler(createProduct),
   );
@@ -45,15 +50,22 @@ router
   .put(
     protect,
     authorizeRoles(Roles.ADMIN),
+    rejectDemoAdminWrite,
     validateRequest(validateUpdateProduct),
     asyncHandler(updateProduct),
   )
-  .delete(protect, authorizeRoles(Roles.ADMIN), asyncHandler(deleteProduct));
+  .delete(
+    protect,
+    authorizeRoles(Roles.ADMIN),
+    rejectDemoAdminWrite,
+    asyncHandler(deleteProduct),
+  );
 
 router.post(
   "/:productId/images",
   protect,
   authorizeRoles(Roles.ADMIN),
+  rejectDemoAdminWrite,
   uploadProductImages.array("images", 5),
   asyncHandler(uploadProductImagesController),
 );
@@ -62,6 +74,7 @@ router.delete(
   "/:productId/images",
   protect,
   authorizeRoles(Roles.ADMIN),
+  rejectDemoAdminWrite,
   validateRequest(validateDeleteProductImage),
   asyncHandler(deleteProductImageController),
 );

@@ -96,7 +96,8 @@ async function changeMyPassword(req, res, next) {
 }
 
 async function getAllUsersForAdmin(req, res) {
-  const users = await User.find().sort({ createdAt: -1 });
+  const filter = req.user.isDemo ? { isDemo: true } : {};
+  const users = await User.find(filter).sort({ createdAt: -1 });
 
   const sanitizedUsers = users.map((user) => sanitizeUser(user));
 
@@ -122,6 +123,15 @@ async function getUserByIdForAdmin(req, res, next) {
 
   if (!user) {
     return next(new AppError(StatusCodes.NOT_FOUND, "User not found"));
+  }
+
+  if (req.user.isDemo && !user.isDemo) {
+    return next(
+      new AppError(
+        StatusCodes.FORBIDDEN,
+        "Demo admin cannot access real user data",
+      ),
+    );
   }
 
   return sendResponse(res, StatusCodes.OK, "User fetched successfully", {

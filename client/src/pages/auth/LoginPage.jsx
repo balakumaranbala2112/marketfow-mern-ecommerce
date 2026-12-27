@@ -20,6 +20,7 @@ import { useLogin } from "../../features/auth/hooks/useAuth.js";
 import useAuthStore from "../../stores/authStore.js";
 import useToastStore from "../../stores/toastStore.js";
 import routePaths from "../../routes/routePaths.js";
+import Button from "../../components/common/Button.jsx";
 
 const trustItems = [
   {
@@ -39,6 +40,21 @@ const trustItems = [
   },
 ];
 
+const demoAccounts = [
+  {
+    label: "Demo Customer",
+    role: "Customer",
+    email: "demo.customer@marketflow.com",
+    password: "DemoUser@123",
+  },
+  {
+    label: "Demo Admin",
+    role: "Admin (read-only)",
+    email: "demo.admin@marketflow.com",
+    password: "DemoAdmin@123",
+  },
+];
+
 function LoginPage() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -55,6 +71,7 @@ function LoginPage() {
   const {
     register,
     handleSubmit,
+    setValue,
     formState: { errors },
   } = useForm({
     defaultValues: {
@@ -92,6 +109,12 @@ function LoginPage() {
     });
   }
 
+  function handleDemoLogin(account) {
+    setValue("email", account.email, { shouldValidate: true });
+    setValue("password", account.password, { shouldValidate: true });
+    onSubmit({ email: account.email, password: account.password });
+  }
+
   return (
     <main className="relative min-h-screen overflow-hidden bg-primary-950">
       <div
@@ -110,7 +133,7 @@ function LoginPage() {
             to={routePaths.home}
             className="inline-flex w-fit items-center gap-3 rounded-xl focus-visible:outline-offset-4"
           >
-            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-accent-400 text-primary-950 shadow-[0_16px_38px_-18px_rgba(53,196,172,0.95)]">
+            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-accent-400 text-primary-950 shadow-sm">
               <ShoppingBag size={22} strokeWidth={2.2} aria-hidden="true" />
             </span>
 
@@ -283,10 +306,11 @@ function LoginPage() {
                   </button>
                 </Field>
 
-                <button
+                <Button
                   type="submit"
+                  size="lg"
                   disabled={loginMutation.isPending}
-                  className="group inline-flex min-h-13 w-full items-center justify-center gap-2 rounded-2xl bg-primary-950 px-5 text-sm font-extrabold text-white shadow-[0_18px_40px_-20px_rgba(20,34,49,0.9)] transition duration-200 hover:-translate-y-0.5 hover:bg-primary-900 disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-65"
+                  className="group min-h-12 w-full rounded-xl"
                 >
                   {loginMutation.isPending ? (
                     <>
@@ -307,10 +331,47 @@ function LoginPage() {
                       />
                     </>
                   )}
-                </button>
+                </Button>
               </form>
 
-              <div className="mt-7 flex items-start gap-3 rounded-2xl border border-accent-100 bg-accent-50/70 px-4 py-3.5">
+              <div className="mt-7 rounded-2xl border border-border bg-primary-50/70 p-4">
+                <p className="text-xs font-extrabold uppercase tracking-[0.12em] text-primary-700">
+                  Recruiter demo accounts
+                </p>
+
+                <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                  {demoAccounts.map((account) => (
+                    <div
+                      key={account.email}
+                      className="flex flex-col justify-between rounded-xl border border-border bg-surface p-3"
+                    >
+                      <div>
+                        <p className="text-xs font-extrabold text-primary-950">
+                          {account.role}
+                        </p>
+                        <p className="mt-1 break-all text-xs text-text-muted">
+                          {account.email}
+                        </p>
+                        <p className="mt-0.5 text-xs font-semibold text-primary-700">
+                          {account.password}
+                        </p>
+                      </div>
+
+                      <Button
+                        type="button"
+                        size="sm"
+                        disabled={loginMutation.isPending}
+                        onClick={() => handleDemoLogin(account)}
+                        className="mt-3 w-full"
+                      >
+                        Fill &amp; sign in as {account.label}
+                      </Button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="mt-5 flex items-start gap-3 rounded-2xl border border-accent-100 bg-accent-50/70 px-4 py-3.5">
                 <CheckCircle2
                   size={18}
                   className="mt-0.5 shrink-0 text-accent-700"
@@ -364,7 +425,7 @@ function Field({ label, id, icon: Icon, error, action, children }) {
       </div>
 
       {error && (
-        <p className="mt-2 text-xs font-semibold text-rose-600" role="alert">
+        <p className="mt-2 text-xs font-semibold text-red-600" role="alert">
           {error}
         </p>
       )}
@@ -373,10 +434,10 @@ function Field({ label, id, icon: Icon, error, action, children }) {
 }
 
 function getInputClass(hasError) {
-  return `min-h-13 w-full rounded-2xl border bg-white py-3 pl-11 pr-4 text-sm font-semibold text-primary-950 outline-none transition placeholder:font-medium placeholder:text-primary-300 disabled:cursor-not-allowed disabled:bg-primary-50 ${
+  return `min-h-12 w-full rounded-xl border bg-surface py-3 pl-11 pr-4 text-sm font-semibold text-primary-950 outline-none transition placeholder:font-medium placeholder:text-text-soft disabled:cursor-not-allowed disabled:bg-primary-50 ${
     hasError
-      ? "border-rose-300 focus:border-rose-500 focus:shadow-[0_0_0_4px_rgba(244,63,94,0.12)]"
-      : "border-border focus:border-accent-400 focus:shadow-[0_0_0_4px_rgba(53,196,172,0.13)]"
+      ? "border-red-300 focus:border-red-500 focus:ring-2 focus:ring-red-500/15"
+      : "border-border focus:border-accent-500 focus:ring-2 focus:ring-accent-500/20"
   }`;
 }
 

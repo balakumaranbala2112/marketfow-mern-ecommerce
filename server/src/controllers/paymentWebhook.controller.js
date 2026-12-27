@@ -1,13 +1,16 @@
-import Coupon from "../models/coupon.model.js";
+import createRazorpayInstance from "../config/razorpay.js";
 import Order from "../models/order.model.js";
-import Product from "../models/product.model.js";
 import WebhookEvent from "../models/webhookEvent.model.js";
 
 import env from "../config/env.js";
 import StatusCodes from "../constants/statusCodes.js";
 import AppError from "../utils/AppError.js";
 import sendResponse from "../utils/sendResponse.js";
-import { verifyRazorpayWebhookSignature } from "../utils/razorpay.js";
+import { markOrderPaidAtomically } from "../services/order.service.js";
+import {
+  convertRupeesToPaise,
+  verifyRazorpayWebhookSignature,
+} from "../utils/razorpay.js";
 
 function ensureWebhookConfigured(next) {
   const { webhookSecret } = env.payment.razorpay;
@@ -48,23 +51,33 @@ async function populateOrder(orderId) {
     .populate("orderItems.product", "name slug");
 }
 
-async function restoreOrderProductStock(order) {
-  if (order.stockRestoredAt) {
-    return false;
+async function flagAndRefundLatePayment({ order, payment, providerPaymentId }) {
+  order.latePaymentFlaggedAt = new Date();
+  order.paymentInfo.providerPaymentId = providerPaymentId;
+  order.paymentInfo.rawResponse = payment;
+
+  try {
+    const razorpay = createRazorpayInstance();
+    const refund = await razorpay.payments.refund(providerPaymentId, {
+      amount: payment.amount || convertRupeesToPaise(order.totalPrice),
+      notes: {
+        orderId: order._id.toString(),
+        reason: "Late payment captured for cancelled order",
+      },
+    });
+
+    order.paymentStatus = "refunded";
+    order.refundStatus = "processed";
+    order.refundId = refund?.id || "";
+    order.refundedAt = new Date();
+    order.paymentInfo.providerStatus = "late_payment_refunded";
+  } catch (error) {
+    order.refundStatus = "failed";
+    order.paymentFailureReason = `Late payment refund failed: ${error.error?.description || error.message || "Unknown gateway error"}`;
+    order.paymentInfo.providerStatus = "late_payment_refund_failed";
   }
 
-  for (const item of order.orderItems) {
-    const product = await Product.findById(item.product);
-
-    if (product) {
-      product.stock += item.quantity;
-      await product.save({ validateBeforeSave: false });
-    }
-  }
-
-  order.stockRestoredAt = new Date();
-
-  return true;
+  await order.save({ validateBeforeSave: false });
 }
 
 async function createWebhookEvent({
@@ -145,6 +158,40 @@ async function handlePaymentCaptured({ eventId, eventType, payment }) {
   }
 
   if (order.orderStatus === "cancelled") {
+    await flagAndRefundLatePayment({
+      order,
+      payment,
+      providerPaymentId,
+    });
+
+    await createWebhookEvent({
+      eventId,
+      eventType,
+      status: "processed",
+      order: order._id,
+      providerOrderId,
+      providerPaymentId,
+      errorMessage: "Late payment on cancelled order flagged and refund attempted",
+    });
+
+    return {
+      status: "processed",
+      flagged: true,
+      refundStatus: order.refundStatus,
+      refundId: order.refundId,
+      message: "Late payment on cancelled order flagged and refund attempted",
+    };
+  }
+
+  const paidOrder = await markOrderPaidAtomically({
+    orderId: order._id,
+    currentOrderStatus: order.orderStatus,
+    paymentId: providerPaymentId,
+    providerStatus: payment.status || "captured",
+    rawResponse: payment,
+  });
+
+  if (!paidOrder) {
     await createWebhookEvent({
       eventId,
       eventType,
@@ -152,46 +199,25 @@ async function handlePaymentCaptured({ eventId, eventType, payment }) {
       order: order._id,
       providerOrderId,
       providerPaymentId,
-      errorMessage: "Order already cancelled",
+      errorMessage: "Order already paid",
     });
 
     return {
       status: "ignored",
-      message: "Order already cancelled",
+      message: "Order already paid",
     };
-  }
-
-  order.paymentStatus = "paid";
-  order.paymentFailureReason = "";
-  order.paidAt = new Date();
-  order.paymentExpiresAt = null;
-  order.orderStatus =
-    order.orderStatus === "pending" ? "confirmed" : order.orderStatus;
-
-  order.paymentInfo.providerPaymentId = providerPaymentId;
-  order.paymentInfo.providerStatus = payment.status || "captured";
-  order.paymentInfo.rawResponse = payment;
-
-  await order.save({ validateBeforeSave: false });
-
-  if (order.coupon?.coupon) {
-    await Coupon.findByIdAndUpdate(order.coupon.coupon, {
-      $inc: {
-        usedCount: 1,
-      },
-    });
   }
 
   await createWebhookEvent({
     eventId,
     eventType,
     status: "processed",
-    order: order._id,
+    order: paidOrder._id,
     providerOrderId,
     providerPaymentId,
   });
 
-  const populatedOrder = await populateOrder(order._id);
+  const populatedOrder = await populateOrder(paidOrder._id);
 
   return {
     status: "processed",

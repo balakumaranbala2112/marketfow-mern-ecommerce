@@ -101,7 +101,7 @@ function OrdersPage() {
 
           <Link
             to={routePaths.products}
-            className="hidden items-center gap-1.5 text-sm font-bold text-blue-700 hover:text-blue-800 hover:underline sm:inline-flex"
+            className="hidden items-center gap-1.5 text-sm font-bold text-accent-700 hover:text-accent-800 hover:underline sm:inline-flex"
           >
             Continue shopping
             <ArrowRight size={16} aria-hidden="true" />
