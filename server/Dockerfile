@@ -13,8 +13,6 @@ FROM node:24-alpine AS runtime
 WORKDIR /app
 
 ENV NODE_ENV=production
-ENV MONGO_TLS_CA_FILE=/app/certs/global-bundle.pem
-ENV MONGO_RETRY_WRITES=false
 
 COPY --from=deps /app/node_modules ./node_modules
 COPY --from=deps /app/certs ./certs
